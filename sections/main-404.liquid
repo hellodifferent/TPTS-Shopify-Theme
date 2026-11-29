@@ -4,23 +4,11 @@
   if storefront_host == 'theplaytimestore.co.nz' or localization.country.iso_code == 'NZ'
     assign nz_storefront = true
   endif
-  assign nz_catalog_unavailable = false
-  assign nz_title_key = 'tps_nz_unavailable.product_title'
-  if nz_storefront
-    if request.path contains '/products/' or request.path contains '/collections/'
-      assign nz_catalog_unavailable = true
-      if request.path contains '/collections/'
-        unless request.path contains '/products/'
-          assign nz_title_key = 'tps_nz_unavailable.collection_title'
-        endunless
-      endif
-    endif
-  endif
 -%}
-{%- if nz_catalog_unavailable -%}
+{%- if nz_storefront -%}
   <div class="tps-nz-unavailable container">
     <div class="tps-nz-unavailable__intro">
-      <h1>{{ nz_title_key | t }}</h1>
+      <h1>{{ 'tps_nz_unavailable.catalog_title' | t }}</h1>
       <p>{{ 'tps_nz_unavailable.catalog_message' | t }}</p>
     </div>
     {%- if section.settings.nz_alternatives != blank -%}
