@@ -4,12 +4,24 @@
   if storefront_host == 'theplaytimestore.co.nz' or localization.country.iso_code == 'NZ'
     assign nz_storefront = true
   endif
+  assign nz_catalog_unavailable = false
+  assign nz_title_key = 'tps_nz_unavailable.product_title'
+  if nz_storefront
+    if request.path contains '/products/' or request.path contains '/collections/'
+      assign nz_catalog_unavailable = true
+      if request.path contains '/collections/'
+        unless request.path contains '/products/'
+          assign nz_title_key = 'tps_nz_unavailable.collection_title'
+        endunless
+      endif
+    endif
+  endif
 -%}
-{%- if nz_storefront and section.settings.nz_excluded_handles != blank -%}
-  <div class="tps-nz-unavailable container" data-nz-excluded="{{ section.settings.nz_excluded_handles | escape }}" hidden>
+{%- if nz_catalog_unavailable -%}
+  <div class="tps-nz-unavailable container">
     <div class="tps-nz-unavailable__intro">
-      <h1>{{ 'templates.404.nz_unavailable.title' | t }}</h1>
-      <p>{{ 'templates.404.nz_unavailable.message' | t }}</p>
+      <h1>{{ nz_title_key | t }}</h1>
+      <p>{{ 'tps_nz_unavailable.catalog_message' | t }}</p>
     </div>
     {%- if section.settings.nz_alternatives != blank -%}
       <h2>{{ 'templates.404.nz_unavailable.alternatives' | t }}</h2>
@@ -27,9 +39,9 @@
         {%- endfor -%}
       </ul>
     {%- endif -%}
-    <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'templates.404.nz_unavailable.shop' | t }}</a>
+    <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'tps_nz_unavailable.shop_all' | t }}</a>
   </div>
-{%- endif -%}
+{%- else -%}
 <div class="page-section-spacing" id="Default404-{{ section.id }}">
   <div class="page-header">
     <h1 class="majortitle">{{ 'templates.404.title' | t }}</h1>
@@ -39,18 +51,6 @@
     <a class="underline" href="{{ routes.root_url }}">{{ 'templates.404.link' | t }}</a>
   </div>
 </div>
-{%- if nz_storefront and section.settings.nz_excluded_handles != blank -%}
-  <script>
-    (() => {
-      const fallback = document.getElementById({{ section.id | prepend: 'Default404-' | json }});
-      const alternatives = fallback.previousElementSibling;
-      const handle = window.location.pathname.match(/\/products\/([a-z0-9-]+)\/?$/i)?.[1];
-      if (handle && alternatives.dataset.nzExcluded.split(/\r?\n/).some((entry) => entry.trim() === handle.toLowerCase())) {
-        fallback.hidden = true;
-        alternatives.hidden = false;
-      }
-    })();
-  </script>
 {%- endif -%}
 
 {% stylesheet %}
@@ -74,7 +74,7 @@
 {
   "name": "404 page",
   "settings": [
-    { "type": "textarea", "id": "nz_excluded_handles", "label": "Products unavailable in New Zealand", "info": "Enter one product handle per line. These product links show the New Zealand shipping message when they return a 404." },
+    { "type": "textarea", "id": "nz_excluded_handles", "label": "Products unavailable in New Zealand", "info": "Enter one product handle per line. Legacy reference list. All unavailable product and collection links now show the New Zealand message automatically." },
     { "type": "product_list", "id": "nz_alternatives", "label": "New Zealand alternatives", "limit": 4 }
   ]
 }

@@ -6,16 +6,38 @@
 {% enddoc %}
 {%- liquid
   assign recovery_collection = section.settings.empty_collection | default: collections['new-arrivals']
+  assign storefront_host = request.host | remove_first: 'www.'
+  assign nz_empty_collection = false
+  assign has_active_filters = false
+  if current_tags != blank
+    assign has_active_filters = true
+  endif
+  for filter in collection.filters
+    if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil
+      assign has_active_filters = true
+    endif
+  endfor
+  unless has_active_filters
+    if localization.country.iso_code == 'NZ' or storefront_host == 'theplaytimestore.co.nz'
+      assign nz_empty_collection = true
+    endif
+  endunless
 -%}
 <div class="tps-collection-empty">
   <div class="tps-collection-empty__message">
-    <h2 class="h3">{{ 'sections.collection.empty_heading' | t }}</h2>
-    <p>{{ 'sections.collection.empty_text' | t }}</p>
-    {%- unless recovery_collection.products.size > 0 -%}
-      <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'sections.collection.empty_shop_all' | t }}</a>
+    {%- if nz_empty_collection -%}
+      <h2 class="h3">{{ 'tps_nz_unavailable.collection_title' | t }}</h2>
+      <p>{{ 'tps_nz_unavailable.collection_message' | t }}</p>
+      <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'tps_nz_unavailable.shop_all' | t }}</a>
     {%- else -%}
-      <a class="btn btn--primary" href="{{ recovery_collection.url }}">{{ 'sections.collection.empty_view_arrivals' | t }}</a>
-    {%- endunless -%}
+      <h2 class="h3">{{ 'sections.collection.empty_heading' | t }}</h2>
+      <p>{{ 'sections.collection.empty_text' | t }}</p>
+      {%- unless recovery_collection.products.size > 0 -%}
+        <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'sections.collection.empty_shop_all' | t }}</a>
+      {%- else -%}
+        <a class="btn btn--primary" href="{{ recovery_collection.url }}">{{ 'sections.collection.empty_view_arrivals' | t }}</a>
+      {%- endunless -%}
+    {%- endif -%}
   </div>
   {%- if recovery_collection.products.size > 0 and hide_recovery != true -%}
     <section class="tps-collection-empty__arrivals" aria-label="{{ 'sections.collection.empty_view_arrivals' | t | escape }}">
