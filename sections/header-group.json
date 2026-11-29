@@ -8,7 +8,7 @@
         "announcement_dmPENM": {
           "type": "announcement",
           "settings": {
-            "text": "Up to 20% off • <strong>Sale ends tonight at 11:59pm</strong>",
+            "text": "Up to 20% off • <strong>Sale ends tonight!</strong>",
             "show_countdown": false,
             "hide_on_end": true,
             "end_date": "2026-11-30",
@@ -57,7 +57,7 @@
         "announcement_eYNEay": {
           "type": "announcement",
           "settings": {
-            "text": "<strong>Sale ends tonight at 11:59pm</strong>",
+            "text": "<strong>Sale ends tonight!</strong>",
             "show_countdown": false,
             "hide_on_end": true,
             "end_date": "2026-11-30",
