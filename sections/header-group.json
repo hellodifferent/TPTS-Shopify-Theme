@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "header",
   "name": "Header Group",
@@ -17,11 +8,11 @@
         "announcement_dmPENM": {
           "type": "announcement",
           "settings": {
-            "text": "Up to 20% off • Black Friday ends Monday!",
+            "text": "Up to 20% off • <strong>Sale ends tonight at 11:59pm</strong>",
             "show_countdown": false,
-            "hide_on_end": false,
-            "end_date": "",
-            "end_time": "",
+            "hide_on_end": true,
+            "end_date": "2026-11-30",
+            "end_time": "23:59",
             "number_font": "base",
             "countdown_separator": "box",
             "use_custom_colors": false,
@@ -66,11 +57,11 @@
         "announcement_eYNEay": {
           "type": "announcement",
           "settings": {
-            "text": "Black Friday Sale ends Monday 30 November",
+            "text": "<strong>Sale ends tonight at 11:59pm</strong>",
             "show_countdown": false,
-            "hide_on_end": false,
-            "end_date": "",
-            "end_time": "",
+            "hide_on_end": true,
+            "end_date": "2026-11-30",
+            "end_time": "23:59",
             "number_font": "base",
             "countdown_separator": "box",
             "use_custom_colors": false,

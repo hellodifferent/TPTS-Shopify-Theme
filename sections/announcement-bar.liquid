@@ -61,7 +61,7 @@
           <div class="announcement-bar__announcements">
             {%- for block in section.blocks -%}
               {%- liquid
-                if block.settings.show_countdown
+                if block.settings.show_countdown or block.settings.hide_on_end
                   assign now = "now" | date: '%Y-%m-%dT%H:%M'
                   if block.settings.end_date != blank
                     assign end_date = block.settings.end_date
