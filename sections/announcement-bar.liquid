@@ -95,7 +95,9 @@
               >
                 {%- assign first_announcement_found = true -%}
                 <div class="announcement__text">
-                  {{ block.settings.text }}
+                  {%- assign sale_ends_text = 'tps_product_badges.sale_ends' | t -%}
+                  {%- capture sale_deadline_markup -%}{% render 'tps-sale-deadline' %}{%- endcapture -%}
+                  {{ block.settings.text | replace: sale_ends_text, sale_deadline_markup }}
 
                   {% if block.settings.show_countdown and end_date > now %}
                     <script src="{{ 'countdown-timer.js' | asset_url }}" defer></script>

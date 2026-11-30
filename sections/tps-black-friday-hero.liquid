@@ -1,8 +1,6 @@
 {%- liquid
   assign hero_heading = section.settings.heading | default: collection.title
   assign hero_offer = section.settings.description
-  assign sale_deadline = '2026-12-01T00:00:00+11:00' | date: '%s' | plus: 0
-  assign now_seconds = 'now' | date: '%s' | plus: 0
 -%}
 <tps-sale-hero class="tps-sale-hero" style="--sale-hero-bg: {{ section.settings.background }};">
   <div class="container tps-sale-hero__inner">
@@ -11,9 +9,7 @@
       <a href="{{ pages.reviews.url | default: '/pages/reviews' }}" data-sale-read-reviews></a>
     </p>
     <div class="rte">{{ hero_offer | replace: 'with free shipping on orders over $250.', 'with<br>free shipping on orders over $250.' }}</div>
-    {%- if now_seconds < sale_deadline -%}
-      <p class="tps-sale-hero__deadline">{{ 'tps_product_badges.sale_ends' | t }}</p>
-    {%- endif -%}
+    <p class="tps-sale-hero__deadline">{% render 'tps-sale-deadline' %}</p>
     <a class="btn" href="#black-friday-products" data-sale-shop>{{ section.settings.button_text | escape }}</a>
   </div>
   <div data-sale-review-source hidden aria-hidden="true">

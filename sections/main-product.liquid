@@ -314,11 +314,8 @@
       assign afterpay_amount = afterpay_variant.price | divided_by: 100.0
       assign afterpay_sku = afterpay_variant.sku | default: afterpay_variant.id
       assign afterpay_categories = product.collections | map: 'title' | join: ','
-      # Show the sale deadline through 30 November in the store's Sydney time zone.
       assign sale_ends_label = ''
-      assign sale_message_ends = '2026-12-01T00:00:00+11:00' | date: '%s' | plus: 0
-      assign now_seconds = 'now' | date: '%s' | plus: 0
-      if request.page_type == 'product' and afterpay_variant.compare_at_price > afterpay_variant.price and now_seconds < sale_message_ends
+      if request.page_type == 'product' and afterpay_variant.compare_at_price > afterpay_variant.price
         assign sale_ends_label = 'tps_product_badges.sale_ends' | t
       endif
     -%}

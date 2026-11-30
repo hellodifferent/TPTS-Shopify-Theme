@@ -10,7 +10,7 @@
           "settings": {
             "text": "Up to 20% off • <strong>Sale ends tonight!</strong>",
             "show_countdown": false,
-            "hide_on_end": true,
+            "hide_on_end": false,
             "end_date": "2026-11-30",
             "end_time": "23:59",
             "number_font": "base",
@@ -59,7 +59,7 @@
           "settings": {
             "text": "<strong>Sale ends tonight!</strong>",
             "show_countdown": false,
-            "hide_on_end": true,
+            "hide_on_end": false,
             "end_date": "2026-11-30",
             "end_time": "23:59",
             "number_font": "base",

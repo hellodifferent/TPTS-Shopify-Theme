@@ -68,7 +68,7 @@
         </span>
       </span>
       {%- if sale_ends_label != blank -%}
-        <span class="tps-product-sale-ends">{{ sale_ends_label | escape }}</span>
+        <span class="tps-product-sale-ends">{% render 'tps-sale-deadline', label: sale_ends_label %}</span>
       {%- elsif castle_weekend_offer -%}
         <span class="tps-castle-weekend-label">{{ 'tps_product_badges.castle_weekend_offer' | t }}</span>
       {%- endif -%}

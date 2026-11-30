@@ -1,0 +1,15 @@
+{% doc %}
+  Renders the sale message with a countdown that disappears at Sydney midnight.
+  @param {string} [label] - Message to keep showing after the countdown ends.
+{% enddoc %}
+{%- assign fallback_label = 'tps_product_badges.sale_ends' | t -%}
+<tps-sale-deadline data-end="2026-12-01T00:00:00+11:00" data-countdown-label="{{ 'tps_product_badges.sale_countdown' | t: time: '__TIME__' | escape }}">
+  <span>{{ label | default: fallback_label | escape }}</span>
+  <span class="tps-sale-deadline__time" data-sale-countdown role="timer" aria-live="off" hidden></span>
+</tps-sale-deadline>
+
+{% stylesheet %}
+  tps-sale-deadline { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: 0.5em; }
+  .tps-sale-deadline__time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tps-sale-deadline__time[hidden] { display: none; }
+{% endstylesheet %}

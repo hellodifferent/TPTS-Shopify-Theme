@@ -651,7 +651,8 @@
     "limited_edition": "Limited edition",
     "new_arrival": "New Arrival",
     "castle_weekend_offer": "Sale ends tonight!",
-    "sale_ends": "Sale ends tonight!"
+    "sale_ends": "Sale ends tonight!",
+    "sale_countdown": "Time remaining: {{ time }} (hours:minutes:seconds)"
   },
   "tps_nz_unavailable": {
     "collection_title": "This collection isn’t currently available in New Zealand",
