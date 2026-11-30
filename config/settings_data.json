@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "presets": {
     "Symmetry": {
@@ -534,7 +525,7 @@
     "font_col_link": "#d2bca6",
     "font_col_heads": "#171717",
     "font_col_shoptitle": "#171717",
-    "prod_label_sale_text": "#c20000",
+    "prod_label_sale_text": "#6a5141",
     "prod_label_sold_text": "#171717",
     "prod_label_pre_text": "#3ea36a",
     "btn_color": "#d2bca6",
@@ -563,8 +554,8 @@
     "color_scheme_2_col": "#faf2e6",
     "color_scheme_2_btn_color": "#d2bca6",
     "color_scheme_2_btn_color_hover": "#d2bca6",
-    "prod_over_redu_text": "#ffffff",
-    "prod_over_redu_bg": "#c20000",
+    "prod_over_redu_text": "#6a5141",
+    "prod_over_redu_bg": "#f4ebe1",
     "prod_over_low_bg": "#09728c",
     "prod_over_new_text": "#ffffff",
     "prod_over_new_bg": "#c16452",
@@ -594,7 +585,8 @@
     "quickbuy_style": "off",
     "prod_block_label_loc": "top right",
     "prod_reduction_show": true,
-    "prod_reduction_type": "percent",
+    "prod_reduction_type": "value",
+    "tps_sale_message": "",
     "prod_stock_warn_show": false,
     "prod_stock_warn_limit_int": 5,
     "prod_new_show": false,
@@ -626,6 +618,7 @@
     "after_add_to_cart": "drawer",
     "cart_item_show_single_variant": true,
     "show_free_shipping_bar": false,
+    "free_shipping_amounts": "AUD:25000",
     "free_shipping_bar_col_under": "#171717",
     "cart_currency_code_enabled": true,
     "custom_html_head": "",
@@ -1003,10 +996,12 @@
         "disabled": false,
         "settings": {}
       },
-      "2567389343055140935": {
-        "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
-        "disabled": false,
-        "settings": {}
+      "13047258039897440615": {
+        "type": "shopify://apps/judge-me-reviews/blocks/cart_drawer_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": true,
+        "settings": {
+          "widget_type": "review-widget"
+        }
       },
       "12120936241911852800": {
         "type": "shopify://apps/judge-me-reviews/blocks/reviews_tab/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
@@ -1014,8 +1009,16 @@
         "settings": {
           "position": "right"
         }
+      },
+      "2567389343055140935": {
+        "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
+        "disabled": false,
+        "settings": {}
       }
-    }
+    },
+    "show_extra_play_cart_offer": false,
+    "tps_highlight_black_friday_nav": false,
+    "playtime_mini_pair_price": 180
   },
   "platform_customizations": {
     "custom_css": [

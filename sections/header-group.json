@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "header",
   "name": "Header Group",
@@ -17,7 +8,7 @@
         "announcement_dmPENM": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on all orders over $300",
+            "text": "Free shipping on all orders over $250",
             "show_countdown": false,
             "hide_on_end": false,
             "end_date": "",

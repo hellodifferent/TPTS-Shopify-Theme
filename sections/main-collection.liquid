@@ -194,7 +194,7 @@
   {%- endif -%}
 
   <div class="container{% if settings.use_fullwidth_layout %} container--no-max{% endif %}{% if show_header == false %} lightly-spaced-row-above{% endif %}">
-    <div class="utility-bar" data-ajax-container data-ajax-scroll-to>
+    <div class="utility-bar"{% if template.suffix == 'black-friday' %} id="black-friday-products" tabindex="-1"{% endif %} data-ajax-container data-ajax-scroll-to>
       <div class="utility-bar__left">
         {% if section.settings.show_sort or show_filters %}
           <a href="#" class="toggle-btn utility-bar__item{% if section.settings.collapse_tag_sidebar_by_default == false %} toggle-btn--revealed-desktop{% endif %}{% if show_filters == false %} mobile-only{% endif %}" data-toggle-filters>
@@ -289,9 +289,9 @@
 
       <div class="filters-adjacent collection-listing playtime-favourites tps-collection-cards" data-ajax-container>
         {% if collection.products.size == 0 %}
-          {% render 'tps-collection-empty', collection: collection, section: section %}
+          {% render 'tps-collection-empty', collection: collection, section: section, hide_recovery: section.settings.enable_small_collection_discovery %}
         {% else %}
-          <playtime-favourites class="product-grid product-grid--per-row-{{ section.settings.grid }} product-grid--per-row-mob-{{ settings.prod_thumb_mob_per_row }} product-grid--per-row-mob-{{ settings.prod_thumb_mob_per_row }}">
+          <playtime-favourites class="product-grid product-grid--per-row-{{ section.settings.grid }} product-grid--per-row-mob-{{ settings.prod_thumb_mob_per_row }}{% if paginate.items < 4 %} tps-collection-grid--centred{% endif %}">
             {%- liquid
               if settings.prod_thumb_shape == 'portrait-23'
                 assign chosen_aspect_ratio = 0.67
@@ -319,16 +319,27 @@
                 endfor
               endif
 
+              assign group_ball_pits = false
+              assign show_ball_pit_colour = false
+              if collection.handle == 'boucle-ball-pits'
+                assign show_ball_pit_colour = true
+              endif
+              if collection.handle == 'black-friday' or collection.handle == 'ball-pits' or collection.handle == 'boucle-ball-pits' or collection.handle == 'favourites'
+                assign group_ball_pits = true
+              endif
               for product in collection.products
                 assign prioritised_loading = false
                 if forloop.index0 < section.settings.grid
                   assign prioritised_loading = true
                 endif
-                render 'tps-collection-card', product: product, columns: section.settings.grid, show_vendor: section.settings.show_vendor, prioritised_loading: prioritised_loading
+                render 'tps-collection-card', product: product, columns: section.settings.grid, show_vendor: section.settings.show_vendor, prioritised_loading: prioritised_loading, group_ball_pits: group_ball_pits, show_ball_pit_colour: show_ball_pit_colour
               endfor
             -%}
           </playtime-favourites>
         {% endif %}
+        {%- if section.settings.enable_small_collection_discovery and collection.products.size < 6 -%}
+          {%- render 'tps-collection-discovery', collection: collection, section: section -%}
+        {%- endif -%}
       </div>
     </filter-container>
   </div>
@@ -362,6 +373,23 @@
       "id": "empty_collection",
       "label": "Empty collection recommendations",
       "info": "Shows up to 12 products when no products match. Uses New Arrivals when left blank."
+    },
+    {
+      "type": "header",
+      "content": "Keep exploring"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_small_collection_discovery",
+      "label": "Show suggestions when fewer than 6 cards",
+      "default": true,
+      "info": "Shows up to four available product families, excluding those already on this page. Replaces the larger empty-collection grid."
+    },
+    {
+      "type": "collection",
+      "id": "discovery_collection",
+      "label": "Recommendation collection",
+      "info": "Uses this collection first, then Shop All and New Arrivals to fill any gaps."
     },
     {
       "type": "header",

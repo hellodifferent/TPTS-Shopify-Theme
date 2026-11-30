@@ -43,6 +43,7 @@
 {%- endcapture -%}
 
 {{ 'tps-cart-drawer.css' | asset_url | stylesheet_tag }}
+{{ 'tps-cart-offer.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
 {%- if section.settings.show_order_note -%}
   <script src="{{ 'cart-note.js' | asset_url }}" defer="defer"></script>
@@ -63,6 +64,9 @@
             {% render 'icon-close' %}
           </button>
         </header>
+    <div class="tps-cart-drawer__offer" data-merge="extra-play-offer">
+      {%- render 'tps-cart-extra-play-offer', cart: cart, plain_text: true -%}
+    </div>
     {% render 'tps-shipping-offer', placement: 'cart' %}
     <div class="cart-drawer__content{% if cart.items == empty %} cart-drawer__content--hidden{% endif %}" data-merge-attributes="content-container">
       <div class="cart-drawer__content-upper">
@@ -101,7 +105,8 @@
         {%- endif -%}
       </div>
 
-      <div data-merge="cross-sells" data-merge-cache="{% if cart.items == blank %}blank{% else %}{{ cart.items.first.product.id }}{% endif %}">
+      {%- assign cart_product_ids = cart.items | map: 'product_id' | uniq -%}
+      <div class="tps-cart-drawer__recommendations" data-merge="cross-sells" data-merge-cache="{{ cart_product_ids | join: ',' }}">
         {%- liquid
           if section.settings.enable_cross_sells
             if cart.items == empty
@@ -116,10 +121,84 @@
               endif
             endif
           endif
+          if cross_sell_auto
+            for item in cart.items
+              assign item_handle = item.product.handle
+              if item_handle contains 'explorer' or item_handle contains 'step-slide'
+                assign climbing_set_in_cart = true
+                if climbing_colour == blank
+                  assign climbing_colour = item.product.metafields.custom.swatch_name.value | handleize
+                endif
+              elsif item_handle contains 'castle'
+                assign castle_in_cart = true
+                if complement_colour == blank
+                  assign complement_colour = item.product.metafields.custom.swatch_name.value | handleize
+                endif
+              elsif item_handle contains 'mini-play-blocks'
+                assign blocks_in_cart = true
+                if complement_colour == blank
+                  assign complement_colour = item.product.metafields.custom.swatch_name.value | handleize
+                endif
+              elsif item_handle contains 'foldable-ball-pit'
+                assign foldable_pit_in_cart = true
+              endif
+            endfor
+
+            if climbing_set_in_cart or castle_in_cart or blocks_in_cart
+              assign cross_sell_auto = false
+              assign preferred_colour = climbing_colour | default: complement_colour
+              assign complement_handles = ''
+              unless blocks_in_cart
+                assign complement_handles = complement_handles | append: 'mini-play-blocks-pastel,'
+              endunless
+              unless castle_in_cart
+                assign complement_handles = complement_handles | append: 'castle,'
+              endunless
+              unless climbing_set_in_cart
+                assign complement_handles = complement_handles | append: 'mini-step-slide-pastel,'
+              endunless
+              unless foldable_pit_in_cart
+                assign complement_handles = complement_handles | append: 'foldable-ball-pit-white,'
+              endunless
+              assign complement_handles = complement_handles | split: ','
+            endif
+          endif
         -%}
-        {%- if cross_sell_product_list or cross_sell_auto -%}
+        {%- capture complement_cards -%}
+          {%- assign complement_count = 0 -%}
+          {%- for handle in complement_handles -%}
+            {%- liquid
+              assign product = all_products[handle]
+              if handle == 'mini-play-blocks-pastel' or handle == 'castle'
+                assign family = product.metafields.custom.product_family.value
+                for sibling in family.products.value
+                  unless sibling.available and sibling.featured_media != blank
+                    continue
+                  endunless
+                  assign sibling_colour = sibling.metafields.custom.swatch_name.value | handleize
+                  if preferred_colour != blank and sibling_colour == preferred_colour
+                    assign product = sibling
+                    break
+                  endif
+                  if product.available == false or product.featured_media == blank
+                    assign product = sibling
+                  endif
+                endfor
+              endif
+            -%}
+            {%- if product.available and product.featured_media != blank -%}
+              <li class="slider__item">
+                {%- render 'product-block', product: product, manual_loading: true, no_quick_buy: true, no_swiping: true, custom_aspect_ratio: 1.0 -%}
+                {%- render 'tps-cart-quick-add', product: product, form_prefix: 'CartRecommendation' -%}
+              </li>
+              {%- assign complement_count = complement_count | plus: 1 -%}
+              {%- if complement_count == 2 -%}{%- break -%}{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if cross_sell_product_list or cross_sell_auto or complement_cards != blank -%}
           <div class="cart-item-upsells">
-            <cc-cart-cross-sell{% if cross_sell_auto %} data-from="{{ routes.product_recommendations_url }}?section_id=mini-related-products&limit=8&product_id={{ cart.items.first.product.id }}"{% endif %}>
+            <cc-cart-cross-sell{% if cross_sell_auto %} data-from="{{ routes.product_recommendations_url }}?section_id=mini-related-products&limit=8&product_id={{ cart.items.first.product.id }}" data-cart-product-ids="{{ cart_product_ids | join: ',' }}"{% endif %}>
               <carousel-slider class="carousel block collection-slider cart-drawer__content-item use-color-scheme use-color-scheme--{{ section.settings.croll_sell_color_scheme }}">
                 <div class="opposing-items opposing-items--valign-base very-lightly-spaced-row">
                   <div class="opposing-items__left product-info-label">{{ section.settings.cross_sell_title | escape }}</div>
@@ -136,6 +215,7 @@
                 </div>
                 <div class="slider slider--no-scrollbar slider--edge-peek">
                   <ul class="slider__grid product-grid product-grid--carousel product-grid--per-row-2 product-grid--per-row-mob-2">
+                    {{- complement_cards -}}
                     {%- if cross_sell_product_list -%}
                       {%- liquid
                         if settings.prod_thumb_shape == 'portrait-23'
@@ -188,9 +268,11 @@
 
       <div data-merge="footer">
         {% if cart.items != empty %}
-          {%- if cart.cart_level_discount_applications != blank -%}
-            <ul class="cart-discount-list">
-              {%- for discount_application in cart.cart_level_discount_applications -%}
+          {%- capture other_cart_discounts -%}
+            {%- for discount_application in cart.cart_level_discount_applications -%}
+              {%- if settings.show_extra_play_cart_offer and localization.country.iso_code == 'AU' and cart.currency.iso_code == 'AUD' and discount_application.title == 'Extra $25 off $450+' -%}
+                {%- continue -%}
+              {%- endif -%}
                 <li class="cart-discount cart-discount--inline">
                   <span class="cart-discount__label">
                       <span class="cart-discount__icon">{% render 'icon-label' %}</span>
@@ -198,30 +280,65 @@
                   </span>
                   <span class="cart-discount__amount theme-money">{{ discount_application.total_allocated_amount | money }}</span>
                 </li>
-              {%- endfor -%}
-            </ul>
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if other_cart_discounts != blank -%}
+            <ul class="cart-discount-list">{{ other_cart_discounts }}</ul>
           {%- endif -%}
-          <div class="subtotal h4 heading-font opposing-items">
-            {{ 'cart.drawer.cart_total' | t }}
-            <span class="theme-money">
-              {%- if settings.cart_currency_code_enabled -%}
-                {{- cart.total_price | money_with_currency -}}
-              {%- else -%}
-                {{- cart.total_price | money -}}
-              {%- endif -%}
-            </span>
+          {%- liquid
+            assign original_cart_total = cart.original_total_price
+            for item in cart.items
+              if item.selling_plan_allocation
+                continue
+              endif
+              if item.variant.compare_at_price > item.variant.price and item.variant.compare_at_price > item.original_price
+                assign compare_at_saving = item.variant.compare_at_price | minus: item.original_price | times: item.quantity
+                assign original_cart_total = original_cart_total | plus: compare_at_saving
+              endif
+            endfor
+            assign cart_savings = original_cart_total | minus: cart.total_price
+          -%}
+          <div class="tps-cart-totals">
+            <div class="subtotal">
+              <span>{{ 'cart.drawer.cart_total' | t }}</span>
+              <span class="tps-cart-totals__prices">
+                {%- if cart_savings > 0 -%}
+                  <span class="tps-cart-totals__original">
+                    <span class="visually-hidden">{{ 'cart.drawer.original_total' | t }}</span>
+                    <s class="theme-money">{{ original_cart_total | money }}</s>
+                  </span>
+                {%- endif -%}
+                <span class="tps-cart-totals__current theme-money">
+                  {%- if settings.cart_currency_code_enabled -%}
+                    {{- cart.total_price | money_with_currency -}}
+                  {%- else -%}
+                    {{- cart.total_price | money -}}
+                  {%- endif -%}
+                </span>
+              </span>
+            </div>
+            {%- if cart_savings > 0 -%}
+              <p class="tps-cart-totals__savings">
+                {{ 'cart.drawer.savings' | t }} <span class="theme-money">{{ cart_savings | money_without_trailing_zeros }}</span>
+              </p>
+            {%- endif -%}
+            {%- capture free_shipping_threshold -%}{%- render 'free-shipping-threshold' -%}{%- endcapture -%}
+            {%- assign free_shipping_threshold = free_shipping_threshold | plus: 0 -%}
+            {%- if cart.requires_shipping and free_shipping_threshold > 0 and cart.total_price >= free_shipping_threshold -%}
+              <p class="tps-cart-totals__shipping">{{ 'cart.drawer.free_shipping' | t }}</p>
+            {%- endif -%}
           </div>
 
-          <div class="lightly-spaced-row">
-            {% if section.settings.show_order_note %}
+          {%- if section.settings.show_order_note -%}
+            <div class="lightly-spaced-row">
               <toggle-target id="CartDrawerNoteToggle" role="button" tabindex="0" class="toggle-target-toggler--is-hidden link underline" data-toggle-target="#CartDrawerNote">{{ 'cart.note.label' | t }}</toggle-target>
               <div id="CartDrawerNote" class="cart-drawer__note toggle-target toggle-target--hidden">
                 <cart-note class="block toggle-target-container">
                   <textarea name="note" aria-labelledby="CartDrawerNoteToggle">{{ cart.note }}</textarea>
                 </cart-note>
               </div>
-            {% endif %}
-          </div>
+            </div>
+          {%- endif -%}
         {% endif %}
       </div>
 
@@ -239,6 +356,18 @@
           <a href="{{ routes.cart_url }}" class="btn btn--large btn--wide">{{ 'cart.summary.checkout' | t }}</a>
         {% endif %}
       </div>
+
+      {%- if section.settings.show_additional_checkout_buttons and section.settings.enable_direct_cart and section.settings.cart_terms_page == blank -%}
+        <div data-merge="express-checkout">
+          {%- if cart.items != empty and additional_checkout_buttons -%}
+            <tps-cart-express class="tps-cart-express">
+              <div class="additional-checkout-buttons" inert>
+                <template>{{ content_for_additional_checkout_buttons }}</template>
+              </div>
+            </tps-cart-express>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
 
       {%- if section.settings.show_payment_icons and shop.enabled_payment_types != empty -%}
         <ul class="tps-cart-payments" role="list" aria-label="{{ 'cart.drawer.accepted_payments' | t | escape }}">
@@ -317,6 +446,12 @@
       "id": "enable_direct_cart",
       "label": "Enable direct checkout",
       "info": "Disable to send customers to the cart page",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_additional_checkout_buttons",
+      "label": "Show express checkout",
       "default": true
     },
     {

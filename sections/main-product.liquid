@@ -2,6 +2,10 @@
 <script src="{{ 'tps-product-social-media.js' | asset_url }}" defer></script>
 <script src="{{ 'tps-gallery-more.js' | asset_url }}" defer></script>
 <script src="{{ 'tps-gallery-thumbnails.js' | asset_url }}" defer></script>
+{%- assign first_hosted_video = product.media | where: 'media_type', 'video' | first -%}
+{%- if first_hosted_video -%}
+  <script src="{{ 'tps-gallery-video.js' | asset_url }}" defer></script>
+{%- endif -%}
 {%- liquid
   assign tps_edition_title = product.title | split: ' + ' | first | downcase
   assign tps_limited_edition = false
@@ -291,7 +295,9 @@
           {% when 'title' %}
             <div class="title-row" data-dynamic-variant-content="{{ block.id }}" {{ block.shopify_attributes }}>
               {%- if tps_limited_edition -%}
-                <span class="tps-product-edition">{{ 'tps_product_badges.limited_edition' | t }}</span>
+                <span class="tps-product-edition{% if tps_edition_title contains 'castle' %} tps-product-edition--castle{% endif %}">{{ 'tps_product_badges.limited_edition' | t }}</span>
+              {%- elsif product.handle == 'play-mat-white' or product.handle == 'play-mat-soft-blue' -%}
+                <span class="tps-product-edition tps-product-edition--new-arrival">{{ 'tps_product_badges.new_arrival' | t }}</span>
               {%- endif -%}
               <h1 class="product-title">{{ product.title | escape }}</h1>
             </div>
@@ -303,19 +309,23 @@
     role="status"
     data-dynamic-variant-content="{{ block.id }}-price"
   >
-    {% render 'price',
-      product: product,
-      show_currency_code: settings.product_currency_code_enabled,
-      for_variant_picker: true,
-      current_variant: current_variant
-    %}
-
     {%- liquid
       assign afterpay_variant = current_variant | default: product.selected_or_first_available_variant
       assign afterpay_amount = afterpay_variant.price | divided_by: 100.0
       assign afterpay_sku = afterpay_variant.sku | default: afterpay_variant.id
       assign afterpay_categories = product.collections | map: 'title' | join: ','
     -%}
+
+    {%- if settings.tps_sale_message != blank and afterpay_variant.compare_at_price > afterpay_variant.price -%}
+      <p class="tps-product-sale-message">{{ settings.tps_sale_message | escape }}</p>
+    {%- endif -%}
+
+    {% render 'price',
+      product: product,
+      show_currency_code: settings.product_currency_code_enabled,
+      for_variant_picker: true,
+      current_variant: current_variant
+    %}
 
     <square-placement
       data-mpid="1cd545f1-5fde-429c-88b9-a6f15c53fa3e"
@@ -329,6 +339,13 @@
       data-is-eligible="true"
     >
     </square-placement>
+    {%- if request.page_type == 'product' and afterpay_variant.requires_shipping -%}
+      {%- capture free_shipping_threshold -%}{%- render 'free-shipping-threshold' -%}{%- endcapture -%}
+      {%- assign free_shipping_threshold = free_shipping_threshold | plus: 0 -%}
+      {%- if free_shipping_threshold > 0 and afterpay_variant.price >= free_shipping_threshold -%}
+        <p class="tps-product-free-shipping">{{ 'cart.drawer.free_shipping' | t }}</p>
+      {%- endif -%}
+    {%- endif -%}
   </div>
 
   <div class="price-descriptors">
@@ -624,7 +641,10 @@
 
                   assign enable_dynamic_payment_button = false
                   if block.settings.enable_payment_button and product.selling_plan_groups == empty and gift_card_recipient_feature_active == false
-                    unless product.template_suffix contains 'preorder'
+                    assign ball_product_ids = settings.playtime_ball_products | map: 'id'
+                    assign mini_blocks_product_ids = settings.playtime_mini_products | map: 'id'
+                    assign product_handle = product.handle
+                    unless product.template_suffix contains 'preorder' or ball_product_ids contains product.id or mini_blocks_product_ids contains product.id or product_handle contains 'balls-100-pack' or product_handle contains 'mini-play-blocks'
                       assign enable_dynamic_payment_button = true
                     endunless
                   endif
@@ -635,6 +655,12 @@
                 {% endif %}
 
                 {% render 'playtime-pack-selector', product: product, form_id: product_form_id, exclude_mini: true %}
+
+                <div class="tps-low-stock" data-dynamic-variant-content="{{ block.id }}-low-stock" role="status" aria-live="polite" aria-atomic="true">
+                  {%- if current_variant.available and current_variant.inventory_management != blank and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity < 5 -%}
+                    <span class="tps-low-stock__tag">{{ 'products.inventory.only_x_remaining' | t: quantity: current_variant.inventory_quantity }}</span>
+                  {%- endif -%}
+                </div>
 
                 <div class="quantity-submit-row input-row {% if enable_dynamic_payment_button %}has-spb{% endif %}">
                   {% if block.settings.show_quantity_selector %}
@@ -667,7 +693,7 @@
                   </div>
 
                   {% if enable_dynamic_payment_button %}
-                    <buy-buttons class="product-dynamic-payment-button">
+                    <buy-buttons class="product-dynamic-payment-button not-in-quickbuy">
                       <script class="dynamic-payment-button-template" type="text/template">
                         {{ form | payment_button }}
                       </script>

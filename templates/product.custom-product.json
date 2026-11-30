@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
@@ -118,7 +109,7 @@
           "type": "buy-buttons",
           "settings": {
             "show_quantity_selector": false,
-            "enable_payment_button": false,
+            "enable_payment_button": true,
             "show_backorder_text": false,
             "show_pickup_availability": false,
             "show_gift_card_recipient": false
@@ -128,11 +119,36 @@
           "type": "tps_delivery_links",
           "settings": {
             "shipping_text": "Dispatches next business day from Brisbane",
-            "free_shipping_text": "Free shipping on all orders over $300",
+            "free_shipping_text": "Free shipping on all orders over $250",
             "delivery_label": "",
             "delivery_url": "",
             "returns_label": "",
             "returns_url": ""
+          }
+        },
+        "judge_me_reviews_review_snippet_widget_aJajHM": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_snippet_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "reviews_selection": "current_product",
+            "products": [],
+            "filter_pinned": false,
+            "filter_featured": false,
+            "filter_custom_tags": "",
+            "min_star_rating": "4",
+            "show_review_media": true,
+            "max_reviews": 5,
+            "review_length": "small",
+            "text_size": "small",
+            "max_width": 1100,
+            "max_image_size": "small",
+            "arrows_visibility": "hidden_on_mobile",
+            "transition_speed": 7,
+            "corner_styling": "round",
+            "text_color": "#3c3a38",
+            "card_color": "#ffffff",
+            "stars_color": "#d2bca6",
+            "arrows_color": "#e5dfd8",
+            "arrows_background_color": ""
           }
         },
         "tps_product_benefits": {
@@ -262,31 +278,6 @@
           "disabled": true,
           "settings": {
             "show_in_quickbuy": false
-          }
-        },
-        "judge_me_reviews_review_snippet_widget_aJajHM": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_snippet_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "reviews_selection": "current_product",
-            "products": [],
-            "filter_pinned": false,
-            "filter_featured": false,
-            "filter_custom_tags": "",
-            "min_star_rating": "4",
-            "show_review_media": true,
-            "max_reviews": 5,
-            "review_length": "small",
-            "text_size": "small",
-            "max_width": 1100,
-            "max_image_size": "small",
-            "arrows_visibility": "hidden_on_mobile",
-            "transition_speed": 7,
-            "corner_styling": "round",
-            "text_color": "#3c3a38",
-            "card_color": "#ffffff",
-            "stars_color": "#d2bca6",
-            "arrows_color": "#e5dfd8",
-            "arrows_background_color": ""
           }
         },
         "loox_reviews_loox_snippets_widget_wdPRf7": {
@@ -450,7 +441,7 @@
           "settings": {
             "title": "Shipping & Delivery",
             "icon": "",
-            "content": "<p><strong>Free shipping for orders over $300 AUD. </strong>For orders under $300 AUD, shipping cost is $30 AUD.</p><p>We aim to dispatch your order within <strong>1-3 business days</strong> of placing your order for you to get your products as quickly as possible.</p><p>The delivery time is around 2-5 business days for most areas, but rural and regional areas can take up to 5-13 business days. </p><p>For more detailed information, please read our <a href=\"/policies/shipping-policy\" target=\"_blank\" title=\"Shipping Policy\">Shipping & Return Policy </a></p>",
+            "content": "<p><strong>Free shipping for orders over $250 AUD. </strong>For orders under $250 AUD, shipping cost is $30 AUD.</p><p>We aim to dispatch your order within <strong>1-3 business days</strong> of placing your order for you to get your products as quickly as possible.</p><p>The delivery time is around 2-5 business days for most areas, but rural and regional areas can take up to 5-13 business days. </p><p>For more detailed information, please read our <a href=\"/policies/shipping-policy\" target=\"_blank\" title=\"Shipping Policy\">Shipping & Return Policy </a></p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -495,6 +486,7 @@
         "tps_castle_stock_test",
         "buy_buttons_6Ukibb",
         "tps_delivery_links",
+        "judge_me_reviews_review_snippet_widget_aJajHM",
         "tps_product_benefits",
         "tps_benefits_step_slide",
         "tps_benefits_explorer",
@@ -506,7 +498,6 @@
         "tps_benefits_boucle_pit",
         "vendor",
         "divider",
-        "judge_me_reviews_review_snippet_widget_aJajHM",
         "loox_reviews_loox_snippets_widget_wdPRf7",
         "tps_social_media",
         "description",
@@ -875,7 +866,7 @@
             "title": "Our Story",
             "title_size": 84,
             "title_size_mobile": 46,
-            "text": "<p>Founded in 2020, The Playtime Store quickly became a leader in luxury ball pits and soft play designs across Australia and New Zealand. </p><p>As a mum of three, I struggled to find open-ended play equipment that was both functional and stylish, so I created a range that engages children at every developmental stage, while making parenting a little easier. Every piece is designed for durability, ease of cleaning, and long-lasting fun—making it the perfect investment for your home.</p>",
+            "text": "<p>Founded in 2020, The Playtime Store quickly became a leader in luxury ball pits and soft play designs across Australia and New Zealand. </p><p>As a mum of three, I struggled to find open-ended play equipment that was both functional and stylish, so I created a range that engages children at every developmental stage, while making parenting a little easier. Every piece is designed for durability, ease of cleaning, and long-lasting fun-making it the perfect investment for your home.</p>",
             "button_label": "",
             "button_link": "",
             "button_style": "primary"
@@ -899,10 +890,22 @@
         "show_space": true,
         "code": "<script>\nwindow.addEventListener('load', function() {\nvar _learnq = window._learnq || [];\nfunction addedToCart() {\n  fetch(`${window.location.origin}/cart.js`)\n  .then(res => res.clone().json().then(data => {\n    var cart = {\n      total_price: data.total_price/100,\n      $value: data.total_price/100,\n      total_discount: data.total_discount,\n      original_total_price: data.original_total_price/100,\n      items: data.items\n    }\n    if (item !== 'undefined') {\n      cart = Object.assign(cart, item)\n    }\n    if (klAjax) {\n        _learnq.push(['track', 'Added to Cart', cart]);\n        klAjax = false;\n      }\n  }))\n};\n(function (ns, fetch) {\n  ns.fetch = function() {\n    const response = fetch.apply(this, arguments);\n    response.then(res => {\n      if (`${window.location.origin}/cart/add.js`\n      \t.includes(res.url)) {\n        \taddedToCart()\n      }\n    });\n    return response\n  }\n}(window, window.fetch));\nvar klAjax = true;\nvar atcButtons = document.querySelectorAll(\"form[action*='/cart/add'] button[type='submit']\");\nfor (var i = 0; i < atcButtons.length; i++) {\n    atcButtons[i].addEventListener(\"click\", function() {\n      if (klAjax) {\n        _learnq.push(['track', 'Added to Cart', item]);\n        klAjax = false;\n      }\n    })\n}\n});\n</script>"
       }
+    },
+    "tps_eco_leather_care": {
+      "type": "tps-product-care",
+      "settings": {
+        "show_care_video": true,
+        "care_video_url": "https://cdn.shopify.com/videos/c/o/v/2cf6cd4de8f34fe7b0b7c5fadbfde043.mp4",
+        "care_heading": "Keeping your Soft Play Sets clean",
+        "care_text": "<p>For our soft play sets, a quick wipe helps keep them ready for the next adventure. Watch our short cleaning guide below.</p><ul><li>Wipe with a soft, damp cloth.</li><li>Avoid harsh chemicals and abrasive cleaners.</li><li>Allow the surface to dry completely before play.</li></ul>",
+        "eco_leather_only": true,
+        "padding_vertical": 24
+      }
     }
   },
   "order": [
     "main",
+    "tps_eco_leather_care",
     "product_template_product_list_zdCWFy",
     "review_testimonials_FE4FKe",
     "tps_customer_stories",

@@ -1,0 +1,25 @@
+.tps-cart-extra-play {
+  margin-block: 8px 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #f4ece3;
+  color: #49372b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.tps-cart-drawer__offer {
+  flex: none;
+}
+.tps-cart-extra-play--plain {
+  margin: 0;
+  padding: 7px var(--gutter-content, 20px);
+  border-bottom: 1px solid #ece9e4;
+  background: #f8f5f1;
+  color: #5f5146;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}

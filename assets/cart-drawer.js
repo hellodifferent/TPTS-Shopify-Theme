@@ -52,3 +52,46 @@ class CartDrawer extends SideDrawer {
 }
 
 window.customElements.define('cart-drawer', CartDrawer);
+
+class CartDrawerExpress extends HTMLElement {
+  connectedCallback() {
+    const buttons = this.firstElementChild;
+    if (!buttons) return;
+    const template = buttons.querySelector('template');
+    if (template) {
+      const content = template.content.cloneNode(true);
+      const wallet = content.querySelector('shopify-accelerated-checkout-cart[wallet-configs]');
+      if (!wallet) return;
+
+      // Filter before Shopify initializes its closed checkout component.
+      let allowedWallets;
+      try {
+        allowedWallets = JSON.parse(wallet.getAttribute('wallet-configs'))
+          .filter(({ name }) => name === 'shop_pay' || name === 'paypal');
+      } catch {
+        return;
+      }
+      if (!allowedWallets.length) return;
+
+      wallet.setAttribute('wallet-configs', JSON.stringify(allowedWallets));
+      buttons.replaceChildren(content);
+    }
+
+    this.observer = new ResizeObserver(() => {
+      const wallet = buttons.querySelector('shopify-accelerated-checkout-cart');
+      const height = wallet?.getBoundingClientRect().height || 0;
+      const rowHeight = wallet && parseFloat(getComputedStyle(wallet)
+        .getPropertyValue('--shopify-accelerated-checkout-button-block-size'));
+      const singleRow = height > 0 && height <= rowHeight + 1;
+      this.toggleAttribute('data-single-row', singleRow);
+      buttons.inert = !singleRow;
+    });
+    this.observer.observe(buttons);
+  }
+
+  disconnectedCallback() {
+    this.observer?.disconnect();
+  }
+}
+
+window.customElements.define('tps-cart-express', CartDrawerExpress);

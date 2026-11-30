@@ -1191,13 +1191,18 @@ const CCCartCrossSell = class extends HTMLElement {
           frag.appendChild(newContent);
           newContent.innerHTML = response;
 
-          const pl = newContent.querySelector('.product-grid');
-          if (pl) {
-            this.productList.innerHTML = pl.innerHTML;
-            this.querySelectorAll('carousel-slider').forEach((el) => el.refresh());
-          } else {
-            this.classList.add('hidden');
-          }
+          const recommendations = newContent.querySelector('.product-grid');
+          const seen = new Set((this.dataset.cartProductIds || '').split(','));
+          const cards = Array.from(recommendations?.children || []).filter((card) => {
+            const { productId } = card.dataset;
+            if (productId && seen.has(productId)) return false;
+            if (productId) seen.add(productId);
+            return true;
+          });
+
+          this.productList.replaceChildren(...cards);
+          this.classList.toggle('hidden', cards.length === 0);
+          if (cards.length) this.querySelectorAll('carousel-slider').forEach((el) => el.refresh());
         });
     }
   }
@@ -2761,8 +2766,8 @@ const MediaGallery = class extends HTMLElement {
 
       // video tag
       const playableMedia = mediaEl.querySelector('video');
-      if (playableMedia) {
-        playableMedia.play();
+      if (playableMedia && !playableMedia.closest('tps-gallery-video')) {
+        playableMedia.play().catch(() => {});
       }
 
       // models require interaction
@@ -3317,6 +3322,9 @@ if (theme.settings.quickbuyStyle !== 'off') {
         el.href = productUrl;
       });
       container.querySelectorAll('.not-in-quickbuy').forEach((el) => { el.remove(); });
+      container.querySelectorAll('.quantity-submit-row.has-spb').forEach((el) => {
+        if (!el.querySelector('.product-dynamic-payment-button')) el.classList.remove('has-spb');
+      });
       container.querySelectorAll('.only-in-quickbuy').forEach((el) => { el.classList.remove('only-in-quickbuy'); });
       container.querySelectorAll('.sticky-column-desktop').forEach((el) => { el.classList.remove('sticky-column-desktop'); });
       container.querySelectorAll('pickup-availability').forEach((el) => { el.remove(); });

@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "scrolling_banner_73cFJz": {
@@ -681,9 +672,9 @@
         "show_badge": true,
         "sold_out_label": "Restocking soon",
         "background": "#ffffff",
-        "custom_vertical_padding": false,
+        "custom_vertical_padding": true,
         "padding_top": 56,
-        "padding_bottom": 56
+        "padding_bottom": 16
       }
     },
     "rich_text_EKR8Ly": {
@@ -1522,6 +1513,101 @@
         "autoplay_speed": 7,
         "accessibility_info": ""
       }
+    },
+    "playtime_favourites_dgwdLG": {
+      "type": "playtime-favourites",
+      "blocks": {
+        "product_NgJhp3": {
+          "type": "product",
+          "settings": {
+            "product": "castle-beige",
+            "title": "Castle",
+            "description": "Build a little kingdom of their own"
+          }
+        },
+        "product_nEC7Nh": {
+          "type": "product",
+          "settings": {
+            "product": "boucle-soft-play-set",
+            "title": "Bouclé Soft Play Set",
+            "description": "Soft bouclé for little climbs and crawls"
+          }
+        },
+        "product_fN6ebq": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "castle-limited-edition",
+            "title": "Castle Soft Play",
+            "description": "Imagine a world of their own"
+          }
+        },
+        "product_e98ttU": {
+          "type": "product",
+          "settings": {
+            "product": "mini-step-slide-white",
+            "title": "Mini Step & Slide",
+            "description": "Little steps and first slides"
+          }
+        },
+        "product_KnEWjP": {
+          "type": "product",
+          "settings": {
+            "product": "step-slide-pastel",
+            "title": "Step & Slide",
+            "description": "Climb up, slide down, do it again"
+          }
+        },
+        "product_A4pYd9": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "mini-step-slide-pastel",
+            "title": "Mini Step & Slide",
+            "description": "Their own little happy place"
+          }
+        },
+        "product_YNiQnR": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "step-slide-white",
+            "title": "Step & Slide",
+            "description": "Their own little happy place"
+          }
+        },
+        "product_zBPfhQ": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "boucle-ball-pit-white-200-balls-cloud-mix",
+            "title": "Bouclé Ball Pit Bundles",
+            "description": "Their own little happy place"
+          }
+        }
+      },
+      "block_order": [
+        "product_NgJhp3",
+        "product_nEC7Nh",
+        "product_fN6ebq",
+        "product_e98ttU",
+        "product_KnEWjP",
+        "product_A4pYd9",
+        "product_YNiQnR",
+        "product_zBPfhQ"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "description": "",
+        "show_price": true,
+        "show_badge": true,
+        "sold_out_label": "Restocking soon",
+        "background": "#ffffff",
+        "custom_vertical_padding": true,
+        "padding_top": 8,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
@@ -1533,6 +1619,7 @@
     "collection_list_wgFicM",
     "collection_list_HLG6Uw",
     "16359278676808bea5",
+    "playtime_favourites_dgwdLG",
     "rich_text_EKR8Ly",
     "17518600637111cf4c",
     "collapsible_tabs_2_qb4CAd",
