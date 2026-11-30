@@ -255,6 +255,9 @@
         "image_FANBCL",
         "d8062a60-7b1c-468f-8c16-844960d098ba"
       ],
+      "custom_css": [
+        "a {background: #fff; border-color: #fff; color: #000;}"
+      ],
       "settings": {
         "height": "adapt",
         "height_desktop": 500,
