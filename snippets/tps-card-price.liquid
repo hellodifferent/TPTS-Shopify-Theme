@@ -31,7 +31,7 @@
   {%- assign eligible_mini_products = settings.playtime_mini_products | map: 'id' -%}
   {%- if eligible_mini_products contains product.id -%}
     {%- liquid
-      assign pair_price_cents = 16000
+      assign pair_price_cents = settings.playtime_mini_pair_price | default: 180 | times: 100 | round
       assign pair_price = pair_price_cents | money_without_trailing_zeros
       assign regular_set_price = product.compare_at_price | default: 0 | at_least: product.price
       assign regular_pair_price = regular_set_price | times: 2

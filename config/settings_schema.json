@@ -1889,10 +1889,16 @@
         "limit": 12
       },
       {
+        "type": "number",
+        "id": "playtime_mini_pair_price",
+        "label": "Mini Play Blocks price for two sets (AUD)",
+        "default": 180
+      },
+      {
         "type": "checkbox",
         "id": "playtime_mini_offer_ready",
         "label": "Mini blocks offer ready for checkout",
-        "info": "Enable only after the any-two-for-$190 checkout discount is active and tested.",
+        "info": "Enable only after the matching two-set checkout discount is active and tested.",
         "default": false
       },
       {

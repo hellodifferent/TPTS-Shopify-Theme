@@ -574,7 +574,7 @@
       "second_bag_heading": "200 balls for $66",
       "second_bag_body": "Mix any two colours. Save $12.",
       "mini_saved": "Twice the play. You saved {{ saving }}.",
-      "second_set_heading": "12 blocks for $190",
+      "second_set_heading": "12 blocks for {{ price }}",
       "adding": "Adding to your bag…",
       "added": "Your mix & match bundle is in your cart, and your discount has been applied.",
       "error": "We could not add this item. Please try again.",

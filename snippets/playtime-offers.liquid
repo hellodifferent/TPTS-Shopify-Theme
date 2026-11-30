@@ -49,7 +49,7 @@
   assign pt_balls = pt_balls_count | times: 100
   assign pt_ball_single = 3900 | money
   assign pt_ball_multi = 3300 | money
-  assign pt_pair_price = 19000 | money
+  assign pt_pair_price = settings.playtime_mini_pair_price | default: 180 | times: 100 | round | money_without_trailing_zeros
 -%}
 {%- if cart.currency.iso_code == 'AUD' -%}
   <div class="pt-offers" data-pt-offers data-merge="playtime-offers-{{ mode }}" data-pt-mode="{{ mode }}">
@@ -87,7 +87,7 @@
             <p class="pt-offer__success">{{ 'playtime.offers.mini_saved' | t: saving: pt_saving }}</p>
           {%- elsif pt_mini_count == 1 -%}
             <p class="pt-offer__eyebrow">{{ 'playtime.offers.mini_eyebrow' | t }}</p>
-            <h3 class="pt-offer__heading">{{ 'playtime.offers.second_set_heading' | t }}</h3>
+            <h3 class="pt-offer__heading">{{ 'playtime.offers.second_set_heading' | t: price: pt_pair_price }}</h3>
             <p>{{ 'playtime.offers.mini_body' | t: price: pt_pair_price }}</p>
             {% render 'playtime-offer-picker', kind: 'mini', ready: settings.playtime_mini_offer_ready %}
           {%- endif -%}

@@ -1028,7 +1028,8 @@
         "disabled": false,
         "settings": {}
       }
-    }
+    },
+    "playtime_mini_pair_price": 180
   },
   "platform_customizations": {
     "custom_css": [

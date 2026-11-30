@@ -39,7 +39,7 @@
   if product.compare_at_price > product.price
     assign single_regular_cents = product.compare_at_price
   endif
-  assign pair_price_cents = 16000
+  assign pair_price_cents = settings.playtime_mini_pair_price | default: 180 | times: 100 | round
   assign pair_price = pair_price_cents | money_without_trailing_zeros
   assign pair_regular_cents = single_regular_cents | times: 2
   assign saving_cents = pair_regular_cents | minus: pair_price_cents
