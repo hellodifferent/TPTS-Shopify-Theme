@@ -16,6 +16,7 @@
       "blocks": {
         "announcement_dmPENM": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Up to 20% off • <strong>Sale ends tonight!</strong>",
             "show_countdown": false,
@@ -65,6 +66,7 @@
         },
         "announcement_eYNEay": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "<strong>Sale ends tonight!</strong>",
             "show_countdown": false,
