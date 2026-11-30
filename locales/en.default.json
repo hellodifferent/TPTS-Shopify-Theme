@@ -655,9 +655,9 @@
   },
   "tps_nz_unavailable": {
     "collection_title": "This collection isn’t currently available in New Zealand",
-    "collection_message": "Unfortunately, we’re currently unable to ship the products in this collection to New Zealand. Some of our larger pieces are too bulky or costly to send affordably. We do have other playtime favourites available for delivery to New Zealand — explore the range below.",
+    "collection_message": "Unfortunately, we’re currently unable to ship the products in this collection to New Zealand. Some of our larger pieces are too bulky or costly to send affordably. We do have other playtime favourites available for delivery to New Zealand. Explore the range below.",
     "catalog_title": "This page isn’t available in our New Zealand store",
-    "catalog_message": "We couldn’t find this page in our New Zealand store. Some of our larger pieces can’t be shipped to New Zealand due to their size and shipping costs, so our available range is smaller. There’s still plenty to explore — shop the products available for delivery to New Zealand below.",
+    "catalog_message": "We couldn’t find this page in our New Zealand store. Some of our larger pieces can’t be shipped to New Zealand due to their size and shipping costs, so our available range is smaller. There’s still plenty to explore. Shop the products available for delivery to New Zealand below.",
     "shop_all": "Shop all available products"
   }
 }
