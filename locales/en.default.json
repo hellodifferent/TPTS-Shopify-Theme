@@ -727,6 +727,11 @@
     "grid_hint": "Choose a colour, then select a set. You can choose the same style twice.",
     "grid_label": "Choose a play set",
     "selected_set": "Selected",
-    "sold_out": "Sold out"
+    "sold_out": "Sold out",
+    "product_season": "Christmas at The Playtime Store",
+    "product_pick": "Choose one with this set. Pick your colour in the cart.",
+    "gift_or": "or",
+    "product_two_short": "Two play sets? Save 20% and keep your gift.",
+    "product_offers": "Explore the offers"
   }
 }
