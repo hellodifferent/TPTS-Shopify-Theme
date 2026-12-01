@@ -13,6 +13,9 @@
       "type": "main-collection",
       "disabled": true,
       "settings": {
+        "empty_collection": "",
+        "enable_small_collection_discovery": true,
+        "discovery_collection": "",
         "show_title": true,
         "show_image_behind_heading": true,
         "heading_image_height": "medium",
@@ -88,19 +91,29 @@
             "subheading": "",
             "button_label": "Shop Pink Blossom"
           }
+        },
+        "collection_4JacVj": {
+          "type": "collection",
+          "name": "Blossom",
+          "settings": {
+            "collection": "blue-soft-play",
+            "subheading": "",
+            "button_label": "Shop Blue Soft Play"
+          }
         }
       },
       "block_order": [
         "collection_iXhcqE",
         "collection_RxRkct",
         "collection_A4WxWB",
-        "collection_wcwMny"
+        "collection_wcwMny",
+        "collection_4JacVj"
       ],
       "name": "Collection list",
       "settings": {
         "title": "{{ collection.title }}",
         "enable_carousel": false,
-        "grid": 4,
+        "grid": 3,
         "color_scheme": "default",
         "full_width": true,
         "coll_grid_image_shape": "square",
@@ -111,7 +124,10 @@
         "coll_text_position_under_mobile": false,
         "coll_thumb_text_align_x": "center",
         "coll_thumb_text_align_y": "center",
-        "coll_button_style": "primary"
+        "coll_button_style": "primary",
+        "custom_vertical_padding": false,
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     }
   },
