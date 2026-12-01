@@ -321,3 +321,8 @@ test('original bundle total includes the free gift while payable total excludes 
   assert.deepEqual(plain(element.builderAmounts([product,product])),{subtotal:108000,saving:31200,total:76800});
   element.giftId='';assert.equal(element.builderAmounts([product]).subtotal,60000);
 });
+test('product gift colours stay within the selected card when switching gifts',()=>{
+  const {element,config}=harness();element.mode='product';config.strings.gift_blocks='Mini Play Blocks';config.strings.gift_mat='Quilted Play Mat';config.gifts=[{handle:'mini-play-blocks-white',title:'Mini Play Blocks - White',variants:[{id:201,price:12000,available:true}]},{handle:'play-mat-blue',title:'Quilted Play Mat - Soft Blue',variants:[{id:202,price:12000,available:true}]}];
+  element.giftId='201';let html=element.giftPicker();assert.equal((html.match(/tps-christmas-gift-colours/g)||[]).length,1);assert.match(html,/data-selected="true">[\s\S]*?Mini Play Blocks[\s\S]*?tps-christmas-gift-colours[\s\S]*?<\/div><div class="tps-christmas-product-gift" data-selected="false">/);
+  element.giftId='202';html=element.giftPicker();assert.match(html,/data-selected="false">[\s\S]*?Mini Play Blocks[\s\S]*?data-selected="true">[\s\S]*?Quilted Play Mat[\s\S]*?tps-christmas-gift-colours/);
+});

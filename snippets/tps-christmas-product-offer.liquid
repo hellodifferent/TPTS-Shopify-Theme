@@ -28,16 +28,10 @@
     <div class="tps-christmas-pdp not-in-quickbuy">
       <h3 class="tps-christmas-pdp__heading">{{ 'tps_christmas.product_gift_heading' | t }}</h3>
       <p class="tps-christmas-pdp__intro">{{ 'tps_christmas.product_gift_intro' | t }}</p>
-      <details class="tps-christmas-inline">
-        <summary class="tps-christmas-pdp__cta">
-          <span class="tps-christmas-pdp__label"><strong>{{ 'tps_christmas.product_cta' | t }}</strong><span data-product-gift-label hidden></span></span>
-          <svg class="tps-christmas-pdp__arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.2"/></svg>
-        </summary>
-        <tps-christmas-selector class="tps-christmas-inline-choices" data-mode="product">
-          {% render 'tps-christmas-data' %}
-          <div data-christmas-ui></div>
-        </tps-christmas-selector>
-      </details>
+      <tps-christmas-selector class="tps-christmas-inline-choices" data-mode="product">
+        {% render 'tps-christmas-data' %}
+        <div data-christmas-ui></div>
+      </tps-christmas-selector>
       <a class="tps-christmas-pdp__bundle" href="{{ gifting_url }}?set={{ product.handle | url_encode }}&amp;sets=2#ChristmasBuilder">{{ 'tps_christmas.product_bundle_cta' | t }}</a>
     </div>
   {%- endif -%}

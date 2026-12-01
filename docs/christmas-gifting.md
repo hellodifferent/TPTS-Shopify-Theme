@@ -76,3 +76,5 @@ The offer list stays fully visible after selection; choosing an offer smooth-scr
 The paid Blocks + Mat offer reuses the set grid's product cards, image aspect ratio, collection title size, component price and colour swatches. The purchase summary occupies the third desktop column and spans the grid below both cards on mobile.
 
 The product gift block introduces the promotion with a native serif heading and explanatory copy before the inline chooser. The cart offer begins as a compact disclosure; expanding it shows horizontal gift rows and colour swatches, preserving its open state while choosing. Card purchase controls in collections and drawer recommendations are white again. Main product/bundle Add to Cart and drawer Checkout remain burgundy.
+
+The product-page promotion is one outlined block. Both gift options are always visible, with no disclosure or repeated selected-product label. Colour choices are rendered inside the selected gift card, as sibling controls to the gift button so buttons are never nested. The cart and bundle-page selectors retain their existing layouts.
