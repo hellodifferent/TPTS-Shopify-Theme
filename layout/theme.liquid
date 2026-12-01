@@ -215,6 +215,7 @@
   <main id="content" role="main">
     <div class="container cf">
 
+      {% if template.name == 'index' and settings.tps_christmas_enabled %}{% section 'tps-christmas-bundles' %}{% endif %}
       {{ content_for_layout }}
 
     </div>
