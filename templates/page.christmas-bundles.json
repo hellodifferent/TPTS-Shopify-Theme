@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "christmas": {
+      "type": "tps-christmas-bundles",
+      "settings": {
+        "sets": "soft-play-all"
+      }
+    }
+  },
+  "order": [
+    "christmas"
+  ]
+}
