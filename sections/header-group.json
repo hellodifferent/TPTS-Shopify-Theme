@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header Group",
@@ -6,6 +15,22 @@
       "type": "announcement-bar",
       "blocks": {
         "announcement_dmPENM": {
+          "type": "announcement",
+          "settings": {
+            "text": "Shop our New Christmas Gifting Bundles",
+            "show_countdown": false,
+            "hide_on_end": false,
+            "end_date": "",
+            "end_time": "",
+            "number_font": "base",
+            "countdown_separator": "box",
+            "use_custom_colors": false,
+            "bg_color": "#4a4a4a",
+            "bg_gradient": "",
+            "text_color": "#ffffff"
+          }
+        },
+        "announcement_QtqcHc": {
           "type": "announcement",
           "settings": {
             "text": "Free shipping on all orders over $250",
@@ -42,23 +67,6 @@
           "type": "announcement",
           "settings": {
             "text": "<a href=\"/collections/all-products\" title=\"ALL PRODUCTS\">Shop original & award winning designs since <strong>2020&nbsp;</strong></a>",
-            "show_countdown": false,
-            "hide_on_end": false,
-            "end_date": "",
-            "end_time": "",
-            "number_font": "base",
-            "countdown_separator": "box",
-            "use_custom_colors": false,
-            "bg_color": "#4a4a4a",
-            "bg_gradient": "",
-            "text_color": "#ffffff"
-          }
-        },
-        "announcement_EVkaih": {
-          "type": "announcement",
-          "disabled": true,
-          "settings": {
-            "text": "<strong>ONLINE WAREHOUSE SALE ON NOW</strong>",
             "show_countdown": false,
             "hide_on_end": false,
             "end_date": "",
@@ -142,9 +150,9 @@
       },
       "block_order": [
         "announcement_dmPENM",
+        "announcement_QtqcHc",
         "announcement_FMgndB",
         "announcement_8LKewf",
-        "announcement_EVkaih",
         "announcement_M3rrAb",
         "announcement_VnYXGq",
         "announcement_FgWN7h",
@@ -152,9 +160,9 @@
       ],
       "settings": {
         "message_font_size": 14,
-        "announcement_bar_col": "#f5eddf",
+        "announcement_bar_col": "#8D0A07",
         "announcement_bar_gradient": "",
-        "announcement_text_col": "#171717",
+        "announcement_text_col": "#FFFFFF",
         "show_social_icons": false,
         "menu": "",
         "enable_country_selector": true,
