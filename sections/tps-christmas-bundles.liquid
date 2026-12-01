@@ -4,7 +4,7 @@
 {% assign corner = settings.tps_christmas_corner | default: section.settings.corner %}
 {% assign preview_gifts = false %}
 {% if gifts == blank %}
-  {% assign gifts = collections.all.products %}
+  {% assign gifts = collections.all.products | concat: settings.playtime_mini_products | uniq %}
   {% assign preview_gifts = true %}
 {% endif %}
 <div id="christmas-bundles"></div>
