@@ -288,7 +288,7 @@
       if (!choices.length) return `<p>${esc(s.empty_gifts)}</p>`;
       const selected = choices.find((product) => product.variants.some((variant) => String(variant.id) === this.giftId));
       const groups = [choices.filter((product) => product.handle.startsWith('mini-play-blocks')), choices.filter((product) => !product.handle.startsWith('mini-play-blocks'))].filter((group) => group.length);
-      if (this.mode === 'product') return this.productGiftPicker(groups, selected);
+      if (['product', 'cart'].includes(this.mode)) return this.productGiftPicker(groups, selected);
       return `<div class="tps-christmas-gift-choices" role="group" aria-label="${esc(s.gift_label)}">${groups.map((group) => {
         const active = selected && group.includes(selected);
         const product = active ? selected : group[0];
@@ -301,7 +301,6 @@
       const s = this.config.strings;
       const state = this.state;
       if (this.mode === 'product' && state.gift) this.giftId = '';
-      const cartOpen = this.mode === 'cart' && this.ui.querySelector('.tps-christmas-cart-disclosure')?.open;
       const focus = document.activeElement;
       const focusedField = this.contains(focus) ? focus.dataset.field : null;
       const focusedIndex = focus?.dataset?.index;
@@ -336,8 +335,8 @@
         <dl><div><dt>${esc(s.bundle_subtotal || s.subtotal)}</dt><dd>${esc(this.money(amounts.subtotal))}</dd></div>${amounts.saving ? `<div><dt>${esc(s.bundle_saving || s.saving)}</dt><dd>-${esc(this.money(amounts.saving))}</dd></div>` : ''}<div class="tps-christmas-total"><dt>${esc(s.bundle_price || s.total)}</dt><dd>${esc(this.money(amounts.total))}</dd></div></dl>
         <button type="button" class="btn btn--primary tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.add : s.soon)}</button></section></div>` : ''}</div></section>`;
       } else {
-        html = state.gift ? `<h3>${esc(s.cart_heading)}</h3>${giftSection}` : `<details class="tps-christmas-cart-disclosure"${cartOpen || this.giftId ? ' open' : ''}><summary><span class="tps-christmas-cart-title">${esc(s.cart_heading)}</span><span class="tps-christmas-cart-intro">${esc(s.cart_copy)}</span><span class="tps-christmas-cart-prompt">${esc(s.product_cta || s.select_gift)}</span></summary>${giftSection}
-        ${state.count ? `<button type="button" class="btn tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.gift_add : s.soon)}</button>` : ''}</details>`;
+        html = `<h3>${esc(s.cart_heading)}</h3>${state.gift ? '' : `<p class="tps-christmas-cart-intro">${esc(s.cart_copy)}</p>`}${giftSection}
+        ${!state.gift && state.count ? `<button type="button" class="btn tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.gift_add : s.soon)}</button>` : ''}`;
       }
       this.ui.innerHTML = `${html}<p class="tps-christmas-status" role="status" aria-live="polite">${esc(this.message || '')}</p>`;
       if (this.mode === 'product') this.updateProductPayments();

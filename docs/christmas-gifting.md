@@ -80,3 +80,5 @@ The product gift block introduces the promotion with a native serif heading and 
 The product-page promotion is one outlined block. Both gift options are always visible, with no disclosure or repeated selected-product label. Colour choices are rendered inside the selected gift card, as sibling controls to the gift button so buttons are never nested. The cart and bundle-page selectors retain their existing layouts.
 
 Drawer recommendations are temporarily off via the existing Cart drawer > Recommended products > Show recommended products checkbox (enable_cross_sells). Product selections and automatic recommendation settings are retained for re-enabling. Small collection and drawer recommendation Add to Cart controls use uppercase underlined text without a background or border. Main purchase and drawer Checkout buttons remain burgundy.
+
+Product and cart gift selectors share the same contained card renderer. Both use a near-white selected background (#FDFCF9), a subtle selected border, and colour choices inside the active card. The cart offer is always visible in an outlined block rather than a disclosure.

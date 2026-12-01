@@ -254,7 +254,7 @@ tps-christmas-selector.tps-christmas-cart .tps-christmas-gift-choice { display: 
 .tps-christmas-pdp .tps-christmas-inline-choices { padding: 0; }
 .tps-christmas-pdp .tps-christmas-gift-choices { margin-bottom: 0; }
 .tps-christmas-product-gift { border: 1px solid #ddd; border-radius: 3px; overflow: hidden; }
-.tps-christmas-product-gift[data-selected="true"] { border-color: #d2bca6; background: #f7f5f1; }
+.tps-christmas-product-gift[data-selected="true"] { border-color: #d2bca6; background: #fdfcf9; }
 tps-christmas-selector.tps-christmas-inline-choices .tps-christmas-product-gift .tps-christmas-gift-choice { border: 0; border-radius: 0; background: transparent; }
 .tps-christmas-product-gift .tps-christmas-gift-colours { margin: 0; padding: 0 10px 8px 66px; }
 .tps-christmas-product-gift .tps-christmas-gift-colours p { margin: 0 0 4px; font-size: 12px; }
@@ -266,3 +266,13 @@ tps-christmas-selector.tps-christmas-inline-choices .tps-christmas-product-gift 
  .tps-christmas-product-gift .tps-christmas-gift-value { max-width: 80px; justify-content: flex-end; gap: 4px; }
 }
 tps-christmas-selector.tps-christmas-inline-choices .tps-christmas-product-gift .tps-christmas-gift-choice { width: 100%; }
+
+tps-christmas-selector .tps-christmas-gift-choice[aria-pressed="true"] { background: #fdfcf9; }
+.tps-christmas-cart { padding: 14px; border: 1px solid #e1ddd6; border-radius: 4px; }
+.tps-christmas-cart .tps-christmas-cart-intro { margin: 0 0 12px; }
+.tps-christmas-cart .tps-christmas-gift-choices { margin-top: 0; }
+tps-christmas-selector.tps-christmas-cart .tps-christmas-product-gift .tps-christmas-gift-choice { width: 100%; border: 0; border-radius: 0; background: transparent; }
+.tps-christmas-cart .tps-christmas-product-gift .tps-christmas-gift-colours { margin: 0; padding: 0 8px 8px 58px; }
+@media (max-width: 767px) {
+ .tps-christmas-cart .tps-christmas-product-gift .tps-christmas-gift-colours { padding-left: 8px; }
+}
