@@ -1,14 +1,16 @@
 <section class="tps-christmas-page" aria-labelledby="ChristmasHeading-{{ section.id }}">
   <header class="tps-christmas-hero">
+    <div class="tps-christmas-hero__decoration tps-christmas-hero__decoration--left" aria-hidden="true"><img src="{{ 'tps-christmas-wreath-bow.svg' | asset_url }}" width="99" height="38" alt="" fetchpriority="low"></div>
+    <div class="tps-christmas-hero__decoration tps-christmas-hero__decoration--right" aria-hidden="true"><img src="{{ 'tps-christmas-wreath-bow.svg' | asset_url }}" width="99" height="38" alt="" fetchpriority="low"></div>
+    <div class="tps-christmas-hero__bow" aria-hidden="true"><img src="{{ 'tps-christmas-wreath-bow.svg' | asset_url }}" width="99" height="38" alt="" fetchpriority="low"></div>
+    <span class="tps-christmas-hero__stars tps-christmas-hero__stars--left" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 1 2.7 5.7 6.3.9-4.5 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L1 7.6l6.3-.9Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 1 2.7 5.7 6.3.9-4.5 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L1 7.6l6.3-.9Z" fill="currentColor"/></svg></span>
+    <span class="tps-christmas-hero__stars tps-christmas-hero__stars--right" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 1 2.7 5.7 6.3.9-4.5 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L1 7.6l6.3-.9Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 1 2.7 5.7 6.3.9-4.5 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L1 7.6l6.3-.9Z" fill="currentColor"/></svg></span>
     <div class="tps-christmas-hero__copy">
-      <p class="tps-christmas-eyebrow">{{ 'tps_christmas.eyebrow' | t }}</p>
-      <h1 id="ChristmasHeading-{{ section.id }}"><span>{{ 'tps_christmas.heading_first' | t }}</span> <span>{{ 'tps_christmas.heading_second' | t }}</span></h1>
-      <p>{{ 'tps_christmas.intro' | t }}</p>
-      <a class="tps-christmas-editorial-link" href="#ChristmasBuilder">{{ 'tps_christmas.explore_builder' | t }} <span aria-hidden="true">↓</span></a>
+      <h1 id="ChristmasHeading-{{ section.id }}">{{ 'tps_christmas.hero_title' | t }}</h1>
+      <p><span>{{ 'tps_christmas.hero_intro_first' | t }}</span> <span>{{ 'tps_christmas.hero_intro_second' | t }}</span></p>
     </div>
-    {% assign hero_product = all_products['explorer-white-1'] %}
-    {% if hero_product.featured_image %}<div class="tps-christmas-hero__image">{{ hero_product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', alt: hero_product.title }}</div>{% endif %}
   </header>
+  <div class="tps-christmas-content">
   <div class="tps-christmas-offers">
     <article>{% assign offer_one = all_products['explorer-limited-edition'] %}{% if offer_one.featured_image %}{{ offer_one.featured_image | image_url: width: 640 | image_tag: class: 'tps-christmas-offer-image', loading: 'lazy', alt: offer_one.title }}{% endif %}<h2>{{ 'tps_christmas.one' | t }}</h2><p>{{ 'tps_christmas.one_copy' | t }}</p><a href="#ChristmasBuilder" data-christmas-mode="1">{{ 'tps_christmas.choose_one' | t }} <span aria-hidden="true">↓</span></a></article>
     <article>{% assign offer_two = all_products['step-slide-pastel'] %}{% if offer_two.featured_image %}{{ offer_two.featured_image | image_url: width: 640 | image_tag: class: 'tps-christmas-offer-image', loading: 'lazy', alt: offer_two.title }}{% endif %}<h2>{{ 'tps_christmas.two' | t }}</h2><p>{{ 'tps_christmas.two_copy' | t }}</p><a href="#ChristmasBuilder" data-christmas-mode="2">{{ 'tps_christmas.choose_two' | t }} <span aria-hidden="true">↓</span></a></article>
@@ -32,6 +34,7 @@
     </tps-christmas-selector>
   </div>
   <p class="tps-christmas-terms">{{ 'tps_christmas.terms' | t }}</p>
+  </div>
 </section>
 {% schema %}
 {"name":"Christmas gifting","settings":[],"presets":[{"name":"Christmas gifting"}]}
