@@ -9,6 +9,14 @@
    endunless
  endif
  assign eligible_count = 0
+ assign configured_corner = settings.tps_christmas_corner
+ assign corner_match = false
+ if product and configured_corner != blank and product.id == configured_corner.id
+   assign corner_match = true
+ endif
+ if product.handle contains 'play-corner'
+   assign corner_match = true
+ endif
  assign existing_price = 0
  if placement == 'cart'
    for item in cart.items
@@ -23,8 +31,8 @@
    endfor
  endif
 %}
-{% if settings.tps_christmas_enabled %}{% if eligible or eligible_count > 0 %}
-<div data-form-id="{{ form_id }}" class="tps-christmas-context" style="background:#f5f0e9;padding:16px;border-radius:6px;margin:12px 0;color:#3c3a38">
+{% if settings.tps_christmas_enabled %}{% if placement == 'product' and corner_match %}<div class="tps-christmas-context" style="background:#f5f0e9;padding:16px;border-radius:6px;margin:12px 0"><strong>The Bouclé Play Corner</strong><p>Our Bouclé Soft Play Set, Bouclé Ball Pit and 200 balls, thoughtfully paired together.</p><p>Exclusive Christmas bundle pricing. The complimentary gift and two-set discount do not apply to this bundle.</p></div>{% elsif eligible or eligible_count > 0 %}
+<div data-form-id="{{ form_id }}" data-xmas-eligible-count="{{ eligible_count }}" class="tps-christmas-context" style="background:#f5f0e9;padding:16px;border-radius:6px;margin:12px 0;color:#3c3a38">
   {% if placement == 'cart' and eligible_count >= 2 %}
     <strong>Double the Play</strong><p>Two eligible sets selected. Preview the 20% offer and choose your Christmas gift.</p>
   {% elsif placement == 'cart' %}
@@ -49,7 +57,7 @@
   <div class="tps-xmas-gift-picker" data-xmas-gift-picker data-placement="{{ placement }}">
   <h4>Choose your Christmas gift</h4>
   {% assign gift_products = settings.tps_christmas_gifts %}
-  {% if gift_products == blank %}{% assign gift_products = collections.all.products %}{% endif %}
+  {% if gift_products == blank %}{% assign gift_products = collections.all.products | concat: settings.playtime_mini_products | uniq %}{% endif %}
   <div class="tps-xmas-gift-grid">
   {% for g in gift_products %}
     {% assign gt = g.title | downcase %}
