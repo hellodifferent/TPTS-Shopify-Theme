@@ -1,6 +1,6 @@
 {% liquid
  assign eligible = false
- assign set_collection = collections['soft-play-all']
+ assign set_collection = settings.tps_christmas_sets | default: collections['soft-play-all']
  assign set_ids = set_collection.products | map: 'id'
  if product and set_ids contains product.id
    assign title = product.title | downcase
@@ -17,22 +17,23 @@
        unless title contains 'ball pit' or title contains 'bundle' or title contains 'play corner' or title contains 'mini play blocks' or title contains 'play mat'
          assign eligible_count = eligible_count | plus: item.quantity
          assign existing_price = item.original_price
+         assign eligible_product_id = item.product_id
        endunless
      endif
    endfor
  endif
 %}
-{% if eligible or eligible_count > 0 %}
+{% if settings.tps_christmas_enabled %}{% if eligible or eligible_count > 0 %}
 <div class="tps-christmas-context" style="background:#f5f0e9;padding:16px;border-radius:6px;margin:12px 0;color:#3c3a38">
   {% if placement == 'cart' and eligible_count >= 2 %}
     <strong>Double the Play</strong><p>Two eligible sets selected. Preview the 20% offer and choose your Christmas gift.</p>
   {% elsif placement == 'cart' %}
     <strong>You're one set away from 20% off both.</strong><p>Choose another Soft Play Set and keep your complimentary gift.</p>
-    {% assign first_item = cart.items | first %}
+    
     {% for p in set_collection.products limit: 50 %}
       {% assign title = p.title | downcase %}
       {% unless title contains 'ball pit' or title contains 'bundle' or title contains 'play corner' or title contains 'mini play blocks' or title contains 'play mat' %}
-        {% if p.available and p.id != first_item.product_id %}
+        {% if p.available and p.id != eligible_product_id %}
           {% assign variant = p.selected_or_first_available_variant %}
           {% assign additional = variant.price | times: 0.8 | minus: 0 | round %}
           {% assign existing_saving = existing_price | times: 0.2 | round %}
@@ -45,7 +46,25 @@
   {% else %}
     <strong>A Christmas gift from us</strong><p>Choose complimentary Mini Play Blocks or a Quilted Play Mat, worth $120, with an eligible set.</p><strong>Double the Play</strong><p>Choose a second set and preview 20% off both.</p>
   {% endif %}
-  <a href="{{ routes.root_url }}#christmas-bundles" style="text-decoration:underline">Explore Christmas bundles</a>
-  <small style="display:block;margin-top:6px">Theme preview — promotional discounts are not yet enabled.</small>
+  <div class="tps-xmas-gift-picker" data-xmas-gift-picker>
+  <h4>Choose your Christmas gift</h4>
+  {% assign gift_products = settings.tps_christmas_gifts | default: settings.playtime_mini_products %}
+  {% if gift_products == blank %}{% assign gift_products = collections.all.products %}{% endif %}
+  <div class="tps-xmas-gift-grid">
+  {% for g in gift_products %}
+    {% assign gt = g.title | downcase %}
+    {% unless gt contains 'mini play blocks' or gt contains 'quilted play mat' %}{% continue %}{% endunless %}
+    {% if g.available %}
+      <article>{% if g.featured_image %}{{ g.featured_image | image_url: width: 240 | image_tag: loading: 'lazy' }}{% endif %}
+      <strong>{{ g.title | escape }}</strong><span>FREE · {{ g.price | money }} value</span>
+      <select aria-label="{{ g.title | escape }} colour" data-xmas-gift-variant>{% for v in g.variants %}{% if v.available %}<option value="{{ v.id }}">{{ v.title | escape }}</option>{% endif %}{% endfor %}</select>
+      <button type="button" class="btn btn--secondary" data-xmas-gift-button aria-pressed="false">Choose gift</button></article>
+    {% endif %}
+  {% endfor %}
+  </div>
+  <p data-xmas-gift-status role="status">Select a gift to preview your choice.</p>
 </div>
-{% endif %}
+<a class="btn btn--secondary" href="{{ routes.root_url }}#christmas-bundles" data-xmas-builder-link {% if placement == 'product' %}data-product-id="{{ product.id }}"{% endif %}>Build your bundle</a>
+  <small style="display:block;margin-top:6px">Preview pricing; discounts must be configured in Shopify.</small>
+</div>
+{% endif %}{% endif %}
