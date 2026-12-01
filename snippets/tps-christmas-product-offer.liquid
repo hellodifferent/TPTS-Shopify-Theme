@@ -26,30 +26,15 @@
   {%- if blocks_gift or mat_gift -%}
     {%- assign gifting_url = settings.tps_christmas_url | default: '/pages/christmas-gifting' -%}
     <aside class="tps-christmas-pdp">
-      <div class="tps-christmas-pdp__intro">
-        <p class="tps-christmas-pdp__eyebrow"><svg width="14" height="16" viewBox="0 0 18 20" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h14v4H2zM3 12v6h12v-6M9 8v10M9 8C3 8 2 5 4 3c2-2 5 2 5 5Zm0 0c6 0 7-3 5-5-2-2-5 2-5 5Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>{{ 'tps_christmas.product_season' | t }}</p>
-        <strong>{{ 'tps_christmas.product_heading' | t }}</strong>
-        <p class="tps-christmas-pdp__copy">{{ 'tps_christmas.product_pick' | t }}</p>
-      </div>
-      <div class="tps-christmas-pdp__gifts">
-        {%- if blocks_gift -%}
-          <figure>
-            {% if blocks_gift.featured_image %}{{ blocks_gift.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: blocks_gift.title }}{% endif %}
-            <figcaption>{{ 'tps_christmas.gift_blocks' | t }}</figcaption>
-          </figure>
-        {%- endif -%}
-        {%- if blocks_gift and mat_gift -%}<span class="tps-christmas-pdp__or">{{ 'tps_christmas.gift_or' | t }}</span>{%- endif -%}
-        {%- if mat_gift -%}
-          <figure>
-            {% if mat_gift.featured_image %}{{ mat_gift.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: mat_gift.title }}{% endif %}
-            <figcaption>{{ 'tps_christmas.gift_mat' | t }}</figcaption>
-          </figure>
-        {%- endif -%}
-      </div>
-      <div class="tps-christmas-pdp__footer">
-        <p>{{ 'tps_christmas.product_two_short' | t }}</p>
-        <a href="{{ gifting_url }}?set={{ product.handle | url_encode }}#ChristmasBuilder">{{ 'tps_christmas.product_offers' | t }} <span aria-hidden="true">↗</span></a>
-      </div>
+      <a class="tps-christmas-pdp__cta" href="{{ gifting_url }}?set={{ product.handle | url_encode }}#ChristmasGift">
+        <span class="tps-christmas-pdp__thumbnails" aria-hidden="true">
+          {% if blocks_gift.featured_image %}{{ blocks_gift.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
+          {% if mat_gift.featured_image %}{{ mat_gift.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
+        </span>
+        <span class="tps-christmas-pdp__label"><strong>{{ 'tps_christmas.product_cta' | t }}</strong><span>{% if blocks_gift %}{{ 'tps_christmas.gift_blocks' | t }}{% endif %}{% if blocks_gift and mat_gift %} {{ 'tps_christmas.gift_or' | t }} {% endif %}{% if mat_gift %}{{ 'tps_christmas.gift_mat' | t }}{% endif %}</span></span>
+        <svg class="tps-christmas-pdp__arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="tps-christmas-pdp__bundle" href="{{ gifting_url }}?set={{ product.handle | url_encode }}&amp;sets=2#ChristmasBuilder">{{ 'tps_christmas.product_bundle_cta' | t }} <span aria-hidden="true">→</span></a>
     </aside>
   {%- endif -%}
 {%- endif -%}

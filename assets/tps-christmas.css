@@ -1,216 +1,140 @@
-/* Prata, supplied by Google Fonts under the SIL Open Font License. */
-@font-face {
-  font-family: 'TPS Prata';
-  src: url('./tps-prata-regular.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-/* Use the store's own typography and warm neutral palette. */
-.tps-christmas-page {
-  --xmas-ink: #272522;
-  --xmas-muted: #706b65;
-  --xmas-line: #e5ded6;
-  --xmas-accent: #755d49;
-  --xmas-paper: #fffaf6;
-  color: var(--xmas-ink);
-  background: var(--xmas-paper);
-  font-family: var(--base-font-family, sans-serif);
-  font-weight: var(--base-font-weight, 400);
-  padding: 0;
-}
+/* Prata is bundled under the SIL Open Font License in docs/Prata-OFL.txt. */
+@font-face { font-family: 'TPS Prata'; src: url('./tps-prata-regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+.tps-christmas-page { --xmas-display: 'TPS Prata', 'Prata', serif; --xmas-ink: #293827; --xmas-line: #dcd7cc; background: #fffaf6; color: #57564e; font-family: var(--base-font-family, sans-serif); font-size: 13px; }
 .tps-christmas-page *, tps-christmas-selector * { box-sizing: border-box; }
-.tps-christmas-page h1, .tps-christmas-page h2, tps-christmas-selector h3 {
-  font-family: var(--heading-font-family, 'Times New Roman', serif);
-  font-weight: var(--heading-font-weight, 400);
-  font-style: var(--heading-font-style, normal);
-  letter-spacing: -.025em;
-  text-transform: none;
-  color: #272522;
-}
+.tps-christmas-page h1, .tps-christmas-page h2, .tps-christmas-page h3 { font-family: var(--xmas-display); font-weight: 400; font-synthesis: none; font-style: normal; letter-spacing: -.02em; text-transform: none; color: #293827; }
 .tps-christmas-page p { line-height: 1.7; }
-.tps-christmas-eyebrow { font-family: var(--base-font-family, sans-serif); text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 400; margin: 0 0 24px; color: #786754; }
-.tps-christmas-page h1 { font-size: clamp(36px, 4.1vw, 58px); line-height: 1.08; margin: 0 0 26px; }
-.tps-christmas-page h1 span { display: block; }
-.tps-christmas-editorial-link, .tps-christmas-offers a { display: inline-flex; gap: 20px; align-items: center; color: #5f4b3b; font-size: 12px; line-height: 1.6; border-bottom: 1px solid #bcaa96; padding-bottom: 4px; text-decoration: none; }
-.tps-christmas-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-bottom: 64px; border-bottom: 1px solid var(--xmas-line); }
-.tps-christmas-offers article { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.tps-christmas-page .tps-christmas-offers h2 { font-size: clamp(23px, 2vw, 28px); line-height: 1.15; margin: 24px 0 12px; }
-.tps-christmas-offers p { font-size: 13px; color: #706b65; margin: 0 0 20px; max-width: 330px; }
-.tps-christmas-offers a { margin-top: auto; }
-.tps-christmas-offer-image { width: 100%; aspect-ratio: 1.36; height: auto; object-fit: cover; display: block; }
-.tps-christmas-corner__images { display: flex; gap: 3px; width: 100%; aspect-ratio: 1.36; overflow: hidden; }
-.tps-christmas-corner__images img { width: calc(50% - 1.5px); height: 100%; object-fit: cover; display: block; }
-.tps-christmas-corner .tps-christmas-corner__price { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin: 0 0 12px; font-size: 16px; color: #4d443b; }
-.tps-christmas-corner__price s { font-size: 13px; color: #928a82; }
-.tps-christmas-corner__price span { font-size: 11px; color: #786754; }
-.tps-christmas-corner small { font-size: 10px; line-height: 1.6; margin-top: 14px; color: #80776e; max-width: 290px; }
-.tps-christmas-muted { color: #80776e; font-size: 11px; letter-spacing: .02em; }
-.tps-christmas-builder { padding-top: 64px; scroll-margin-top: 40px; }
-.tps-christmas-builder > header { margin-bottom: 36px; }
-.tps-christmas-builder > header .tps-christmas-eyebrow { margin-bottom: 16px; }
-.tps-christmas-builder header h2 { font-size: clamp(32px, 3vw, 42px); line-height: 1.12; margin: 0 0 14px; }
-.tps-christmas-builder header > p:last-child { font-size: 13px; color: #706b65; margin: 0; }
-tps-christmas-selector { display: block; font-family: var(--base-font-family, sans-serif); color: #57514b; }
-tps-christmas-selector h3 { font-size: 27px; line-height: 1.15; margin: 0 0 12px; }
-tps-christmas-selector p { font-size: 12px; line-height: 1.65; margin: 0 0 20px; }
-.tps-christmas-modes { border: 0; padding: 0; margin: 0 0 40px; display: flex; gap: 30px; min-width: 0; }
-.tps-christmas-modes legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-tps-christmas-selector .tps-christmas-modes label { position: relative; font-size: 13px; color: #797269; min-height: 44px; padding: 10px 0 12px; border-bottom: 1px solid transparent; cursor: pointer; margin: 0; }
-.tps-christmas-modes label:has(:checked) { color: #48392c; border-color: #806a54; }
-.tps-christmas-modes input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.tps-christmas-modes label:has(:focus-visible) { outline: 2px solid #806a54; outline-offset: 5px; }
-.tps-christmas-build-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 80px); align-items: start; }
-.tps-christmas-set { border: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; margin: 0 0 34px; min-width: 0; }
-.tps-christmas-set legend { padding: 0; margin-bottom: 18px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: #817163; }
-.tps-christmas-set__image { width: 100%; height: auto; aspect-ratio: .84; object-fit: cover; display: block; }
-.tps-christmas-set__fields { min-width: 0; align-self: center; }
-tps-christmas-selector label { display: block; font-size: 10px; letter-spacing: .03em; }
-tps-christmas-selector select {
-  appearance: none;
-  width: 100%; max-width: 100%; min-height: 48px;
-  border: 0; border-bottom: 1px solid #cfc4b8; border-radius: 0;
-  padding: 10px 25px 10px 0; margin: 3px 0 26px;
-  font-family: var(--base-font-family, sans-serif); font-size: 16px; font-weight: 400;
-  color: #423b35; background: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23776a5d' stroke-width='1'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 3px center;
-  box-shadow: none;
-}
-tps-christmas-selector .tps-christmas-colours p, tps-christmas-selector .tps-christmas-gift-colours p { font-size: 11px; margin: 0 0 8px; }
-.tps-christmas-colours p span, .tps-christmas-gift-colours p span { margin-left: 8px; color: #847b72; }
-.tps-christmas-swatches { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -7px; }
-tps-christmas-selector .tps-christmas-swatch { display: inline-grid; place-items: center; appearance: none; background: transparent; border: 0; border-radius: 0; padding: 7px; width: 44px; height: 44px; min-width: 44px; cursor: pointer; box-shadow: none; }
-.tps-christmas-swatch__dot { display: block; width: 27px; height: 27px; border-radius: 50%; border: 1px solid #cac5bd; background-size: cover; background-position: center; }
-.tps-christmas-swatch[aria-pressed="true"] .tps-christmas-swatch__dot { outline: 1px solid #514337; outline-offset: 3px; }
+.tps-christmas-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #d9d3c7; }
+.tps-christmas-offers article { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 28px; }
+.tps-christmas-offers article + article { border-left: 1px solid #e2dcd1; }
+.tps-christmas-offers h2 { font-size: 21px; line-height: 1.35; margin: 0 0 12px; }
+.tps-christmas-offers p { font-size: 12px; margin: 0 0 18px; color: #6c6b61; }
+.tps-christmas-offers a { display: inline-flex; align-items: center; gap: 18px; margin-top: auto; padding-block: 4px; font-size: 11px; color: #344b35; text-decoration: underline; text-underline-offset: 5px; }
+.tps-christmas-corner .tps-christmas-corner__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; font-size: 20px; color: #293827; margin-bottom: 12px; }
+.tps-christmas-corner__price s { font-family: var(--base-font-family, sans-serif); color: #89857d; font-size: 12px; }
+.tps-christmas-corner__price span, .tps-christmas-muted { font-size: 10px; color: #6c7564; }
+.tps-christmas-corner small { margin-top: 10px; color: #8a857a; font-size: 10px; line-height: 1.6; }
+.tps-christmas-builder { padding-top: 58px; scroll-margin-top: 28px; }
+.tps-christmas-builder > header { margin-bottom: 28px; }
+.tps-christmas-builder > header h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.25; margin: 0 0 12px; }
+.tps-christmas-builder > header p { font-size: 13px; color: #727165; margin: 0; }
+tps-christmas-selector { display: block; color: #5c5d52; font-family: var(--base-font-family, sans-serif); }
+tps-christmas-selector p { font-size: 12px; line-height: 1.65; margin: 0 0 18px; }
+tps-christmas-selector h3 { font-family: 'TPS Prata', 'Prata', serif; font-weight: 400; font-size: 22px; line-height: 1.35; color: #293827; margin: 0 0 10px; }
+.tps-christmas-build-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 32px; padding: 28px; border: 1px solid #d9d3c7; background: #fffdf9; border-radius: 3px; }
+.tps-christmas-stage { min-width: 0; scroll-margin-top: 28px; }
+.tps-christmas-stage__header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+.tps-christmas-step { color: #8e3438; font-size: 10px; letter-spacing: .1em; flex: 0 0 18px; }
+tps-christmas-selector .tps-christmas-stage__header h3 { font-size: 23px; margin-bottom: 8px; }
+tps-christmas-selector .tps-christmas-stage__header p { font-size: 11px; margin: 0; color: #777568; }
+.tps-christmas-sidebar { min-width: 0; padding-left: 28px; border-left: 1px solid #e1dbd0; }
+.tps-christmas-summary { border-top: 1px solid #ddd7cc; padding-top: 24px; margin-top: 26px; }
+.tps-christmas-summary .tps-christmas-stage__header { margin-bottom: 18px; }
+tps-christmas-selector .tps-christmas-summary h3 { font-size: 21px; margin: 0; }
+.tps-christmas-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+tps-christmas-selector .tps-christmas-slot { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 82px; padding: 12px; border: 1px solid #ded9cf; border-radius: 2px; box-shadow: none; background: #fff; color: #6e7162; text-align: left; font: inherit; text-transform: none; letter-spacing: 0; cursor: pointer; }
+tps-christmas-selector .tps-christmas-slot[aria-pressed="true"] { border-color: #72806a; background: #f2f4ec; color: #293827; }
+.tps-christmas-slot img { flex: none; width: 34px; height: 42px; object-fit: cover; }
+.tps-christmas-slot > span { min-width: 0; }
+.tps-christmas-slot span span { display: block; font-size: 12px; margin: 4px 0; line-height: 1.4; }
+.tps-christmas-slot small { display: block; font-size: 10px; line-height: 1.4; font-weight: 400; }
+.tps-christmas-slot small:first-child { color: #3b5039; }
+.tps-christmas-slot--optional small:first-child { font-size: 12px; }
+.tps-christmas-slot--optional span span { font-size: 10px; }
+.tps-christmas-slot__plus { display: block; flex: 0 0 18px; font-size: 23px; font-weight: 300; color: #758165; }
+tps-christmas-selector .tps-christmas-text-button { min-height: 28px; padding: 0; border: 0; background: none; color: #5b6b4e; font: inherit; font-size: 11px; text-transform: none; letter-spacing: 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tps-christmas-remove-second { display: block; margin: -14px 0 16px auto; }
+tps-christmas-selector .tps-christmas-grid-heading p { font-size: 11px; color: #7c7c6d; margin: 0 0 6px; }
+.tps-christmas-grid-heading small { display: block; font-size: 10px; color: #969181; margin-bottom: 12px; line-height: 1.6; }
+.tps-christmas-grid-heading { margin-bottom: 14px; }
+.tps-christmas-set-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tps-christmas-family-card { min-width: 0; padding: 10px; border: 1px solid #e0dcd3; background: #fff; border-radius: 2px; }
+.tps-christmas-family-card[data-selected="true"] { background: #f6f7f0; border-color: #abb49c; }
+.tps-christmas-family-card[data-active="true"] { background: #f0f3e9; border-color: #72806a; }
+tps-christmas-selector .tps-christmas-family-choice { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; color: #344733; font: inherit; letter-spacing: 0; text-transform: none; text-align: left; cursor: pointer; }
+.tps-christmas-family-card__photo { display: block; position: relative; aspect-ratio: 1; background: #f6f4ef; }
+.tps-christmas-family-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tps-christmas-family-card__badges { position: absolute; top: 6px; left: 6px; right: 6px; display: flex; flex-wrap: wrap; gap: 3px; }
+.tps-christmas-family-card__badges span { font-size: 9px; line-height: 1.4; padding: 3px 6px; background: #fffdf6; color: #334b32; }
+.tps-christmas-family-card__name { display: block; font-family: 'TPS Prata', 'Prata', serif; font-size: 15px; font-weight: 400; line-height: 1.4; min-height: 42px; margin: 12px 0 7px; letter-spacing: -.015em; }
+.tps-christmas-family-card__price { display: block; font-size: 12px; color: #707366; }
+.tps-christmas-family-card__select { display: inline-block; min-height: 26px; margin-top: 10px; font-size: 10px; color: #4f6946; text-decoration: underline; text-underline-offset: 4px; }
+tps-christmas-selector .tps-christmas-family-card__colour { font-size: 10px; color: #8a877b; margin: 6px 0 2px; }
+.tps-christmas-swatches { display: flex; flex-wrap: wrap; gap: 0; margin-left: -4px; }
+tps-christmas-selector .tps-christmas-swatch { display: inline-grid; place-items: center; width: 34px; min-width: 34px; height: 38px; padding: 5px; border: 0; border-radius: 0; box-shadow: none; background: none; cursor: pointer; }
+.tps-christmas-swatch__dot { display: block; width: 23px; height: 23px; border: 1px solid #cfcec5; border-radius: 50%; background-position: center; background-size: cover; }
+.tps-christmas-swatch[aria-pressed="true"] .tps-christmas-swatch__dot { outline: 1px solid #65755a; outline-offset: 3px; }
 .tps-christmas-swatch__dot--white { background-color: #fff; }
 .tps-christmas-swatch__dot--beige { background-color: #e8ddc2; }
 .tps-christmas-swatch__dot--blue { background-color: #bed6e3; }
 .tps-christmas-swatch__dot--pastel { background-image: linear-gradient(90deg, #b7d9e1 33%, #f6d4d6 33%, #f6d4d6 66%, #d9eee5 66%); }
 .tps-christmas-swatch__dot--blossom { background-color: #fff5f3; background-image: radial-gradient(ellipse at 25% 30%, #efc4cc 2px, transparent 3px), radial-gradient(ellipse at 60% 70%, #e7bbc4 2px, transparent 3px); background-size: 12px 14px; }
-.tps-christmas-price { display: block; font-size: 15px; margin-top: 24px; color: #685544; }
-.tps-christmas-summary { padding: 0 0 0 32px; border-left: 1px solid #e5ded6; }
-.tps-christmas-gift-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
-tps-christmas-selector .tps-christmas-gift-choice { display: block; padding: 0 0 12px; border: 0; border-bottom: 1px solid #ded6cd; background: transparent; color: #655b51; font: inherit; font-size: 12px; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; text-align: left; cursor: pointer; border-radius: 0; box-shadow: none; }
-.tps-christmas-gift-choice img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; margin-bottom: 12px; }
-.tps-christmas-gift-choice span { display: block; }
-.tps-christmas-gift-choice small { display: block; font-size: 10px; color: #857b70; margin-top: 4px; }
-.tps-christmas-gift-choice[aria-pressed="true"] { border-bottom-color: #755d49; }
-.tps-christmas-gift-choice[aria-pressed="true"] img { outline: 1px solid #9d8770; outline-offset: -1px; }
-.tps-christmas-summary dl { margin: 28px 0 12px; font-size: 12px; }
-.tps-christmas-summary dl div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; }
-.tps-christmas-summary dd { margin: 0; white-space: nowrap; }
-.tps-christmas-summary .tps-christmas-total { border-top: 1px solid #ded6cd; margin-top: 14px; padding-top: 18px; font-size: 15px; color: #423b35; }
-.tps-christmas-summary > small { display: block; color: #81776d; font-size: 10px; line-height: 1.6; }
-tps-christmas-selector .tps-christmas-button { display: block; width: 100%; min-height: 48px; margin-top: 24px; padding: 14px 18px; font-family: var(--base-font-family, sans-serif); font-weight: 400; font-size: 12px; line-height: 1.5; background: #755d49; color: #fff; border: 1px solid #755d49; border-radius: 2px; cursor: pointer; text-transform: uppercase; letter-spacing: .08em; box-shadow: none; }
-tps-christmas-selector .tps-christmas-button:disabled { background: #ede5db; border-color: #ede5db; color: #736457; cursor: default; }
-.tps-christmas-terms { max-width: 720px; text-align: center; color: #80766b; font-size: 10px; margin: 40px auto 0; }
-.tps-christmas-status:empty { display: none; }
-tps-christmas-selector .tps-christmas-status { font-size: 12px; margin-top: 14px; }
-.tps-christmas-cart:not(:has([data-christmas-ui]:empty)) { padding: 22px 0; margin: 6px 0; border-top: 1px solid #e9e0d6; }
-.tps-christmas-cart h3 { font-size: 23px; }
-.tps-christmas-cart .tps-christmas-gift-choices { gap: 14px; }
-.tps-christmas-cart .tps-christmas-gift-choice img { aspect-ratio: 1.3; }
-.tps-christmas-cart .tps-christmas-button { margin-top: 16px; }
-.tps-christmas-cart__more { font-size: 11px; display: block; margin-top: 18px; color: #78614c; text-decoration: underline; text-underline-offset: 4px; }
-tps-christmas-selector .tps-christmas-text-button { border: 0; background: none; padding: 0; min-height: 32px; font: inherit; font-size: 11px; text-decoration: underline; color: inherit; cursor: pointer; text-transform: none; letter-spacing: 0; }
-.tps-christmas-page :focus-visible, tps-christmas-selector :focus-visible { outline: 2px solid #806a54; outline-offset: 4px; }
-@media (hover: hover) {
- .tps-christmas-editorial-link:hover, .tps-christmas-offers a:hover { color: #272522; border-color: #5f4b3b; }
- .tps-christmas-gift-choice:hover img { outline: 1px solid #c4b29f; outline-offset: -1px; }
-}
-@media (max-width: 767px) {
- .tps-christmas-page { padding: 0; }
- .tps-christmas-eyebrow { font-size: 9px; margin-bottom: 20px; }
- .tps-christmas-page h1 { font-size: clamp(36px, 9vw, 46px); line-height: 1.08; margin-bottom: 20px; }
- .tps-christmas-offers { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-bottom: 40px; }
- .tps-christmas-offer-image, .tps-christmas-corner__images { aspect-ratio: 1.5; }
- .tps-christmas-page .tps-christmas-offers h2 { margin-top: 20px; font-size: 27px; }
- .tps-christmas-offers p { max-width: none; margin-bottom: 16px; }
- .tps-christmas-builder { padding-top: 40px; }
- .tps-christmas-builder > header { margin-bottom: 28px; }
- .tps-christmas-builder header h2 { font-size: 33px; }
- .tps-christmas-modes { margin-bottom: 30px; }
- .tps-christmas-build-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
- .tps-christmas-set { grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 18px; margin-bottom: 30px; }
- .tps-christmas-set__image { aspect-ratio: .72; }
- .tps-christmas-set legend { margin-bottom: 14px; font-size: 9px; }
- tps-christmas-selector select { font-size: 16px; margin-bottom: 16px; }
- .tps-christmas-price { margin-top: 14px; font-size: 14px; }
- .tps-christmas-summary { padding: 28px 0 0; border-left: 0; border-top: 1px solid #e5ded6; }
- .tps-christmas-gift-choices { gap: 18px; }
- .tps-christmas-summary dl { margin-top: 24px; }
- .tps-christmas-terms { text-align: left; margin-top: 30px; }
-}
-/* Six visible styles, with a separate choice for each set in the offer. */
-.tps-christmas-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
-tps-christmas-selector .tps-christmas-slot { display: flex; align-items: center; gap: 12px; min-height: 80px; padding: 0 0 14px; background: transparent; border: 0; border-bottom: 1px solid #ded6cd; border-radius: 0; box-shadow: none; text-align: left; color: #746a60; cursor: pointer; font: inherit; text-transform: none; letter-spacing: 0; }
-.tps-christmas-slot[aria-pressed="true"] { border-bottom-color: #755d49; color: #42362a; }
-.tps-christmas-slot img { width: 48px; height: 56px; object-fit: cover; }
-.tps-christmas-slot > span { min-width: 0; }
-.tps-christmas-slot span span { display: block; font-size: 12px; line-height: 1.4; margin: 5px 0; }
-.tps-christmas-slot small { display: block; font-size: 10px; line-height: 1.4; font-weight: 400; }
-.tps-christmas-slot small:first-child { text-transform: uppercase; letter-spacing: .1em; }
-.tps-christmas-grid-heading { margin-bottom: 20px; }
-.tps-christmas-grid-heading p { font-family: var(--heading-font-family, 'Times New Roman', serif); font-size: 24px; line-height: 1.2; margin: 0 0 8px; color: #423b35; }
-.tps-christmas-grid-heading small { font-size: 11px; color: #81766b; line-height: 1.6; }
-.tps-christmas-set-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
-.tps-christmas-family-card { min-width: 0; }
-tps-christmas-selector .tps-christmas-family-choice { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; color: #423b35; text-align: left; cursor: pointer; font: inherit; letter-spacing: 0; text-transform: none; }
-.tps-christmas-family-card__photo { display: block; position: relative; aspect-ratio: .95; background: #f1ede6; }
-.tps-christmas-family-card__photo > img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tps-christmas-family-choice[aria-pressed="true"] .tps-christmas-family-card__photo { outline: 1px solid #9d8770; outline-offset: -1px; }
-.tps-christmas-family-card__badges { display: flex; flex-wrap: wrap; gap: 4px; position: absolute; top: 8px; left: 8px; right: 8px; }
-.tps-christmas-family-card__badges span { padding: 4px 8px; font-size: 9px; line-height: 1.4; color: #5f4b3b; background: #fffaf6; }
-.tps-christmas-family-card__name { display: block; margin: 14px 0 8px; min-height: 44px; font-family: var(--heading-font-family, 'Times New Roman', serif); font-size: 21px; font-weight: var(--heading-font-weight, 400); line-height: 1.1; letter-spacing: -.02em; }
-.tps-christmas-family-card__price { display: block; font-size: 13px; color: #685544; }
-.tps-christmas-family-card__select { display: inline-block; margin-top: 12px; min-height: 28px; font-size: 10px; color: #7b6550; text-decoration: underline; text-underline-offset: 4px; }
-tps-christmas-selector .tps-christmas-family-card__colour { font-size: 10px; margin: 7px 0 2px; color: #847b72; }
-.tps-christmas-family-card .tps-christmas-swatches { margin-left: -5px; gap: 0; }
-tps-christmas-selector .tps-christmas-family-card .tps-christmas-swatch { width: 38px; height: 40px; min-width: 38px; padding: 5px; }
-.tps-christmas-family-card .tps-christmas-swatch__dot { width: 23px; height: 23px; }
 .tps-christmas-family-choice:disabled { opacity: .55; cursor: default; }
-@media (max-width: 1050px) and (min-width: 768px) {
- .tps-christmas-build-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; }
- .tps-christmas-set-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
- .tps-christmas-summary { padding-left: 24px; }
-}
+.tps-christmas-gift-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+tps-christmas-selector .tps-christmas-gift-choice { display: block; min-width: 0; padding: 9px; border: 1px solid #e0dcd3; border-radius: 2px; box-shadow: none; background: #fff; color: #4f5c45; text-align: left; font: inherit; font-size: 12px; text-transform: none; letter-spacing: 0; cursor: pointer; }
+tps-christmas-selector .tps-christmas-gift-choice[aria-pressed="true"] { background: #f0f3e9; border-color: #72806a; }
+.tps-christmas-gift-choice img { display: block; width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; margin-bottom: 12px; }
+.tps-christmas-gift-choice span { display: block; line-height: 1.4; min-height: 34px; }
+.tps-christmas-gift-choice small { display: block; font-size: 10px; margin-top: 4px; color: #8b8b77; }
+tps-christmas-selector .tps-christmas-gift-colours p { margin: 0 0 6px; font-size: 11px; }
+.tps-christmas-gift-colours p span { color: #969181; margin-left: 8px; }
+.tps-christmas-summary dl { margin: 0 0 12px; font-size: 12px; }
+.tps-christmas-summary dl div { display: flex; justify-content: space-between; gap: 15px; padding: 6px 0; }
+.tps-christmas-summary dd { margin: 0; white-space: nowrap; color: #45533e; }
+.tps-christmas-summary .tps-christmas-total { border-top: 1px solid #ddd7cc; margin-top: 12px; padding-top: 18px; font-size: 16px; color: #293827; }
+.tps-christmas-summary > small { display: block; font-size: 10px; line-height: 1.7; color: #969181; }
+tps-christmas-selector .tps-christmas-button { display: block; width: 100%; min-height: 46px; padding: 13px 18px; margin-top: 20px; border: 1px solid #344d35; border-radius: 2px; box-shadow: none; background: #344d35; color: white; font-family: var(--base-font-family, sans-serif); font-weight: 400; font-size: 12px; line-height: 1.6; text-transform: none; letter-spacing: .015em; cursor: pointer; }
+tps-christmas-selector .tps-christmas-button:disabled { background: #eceee4; border-color: #dce0cf; color: #7e856d; cursor: default; }
+.tps-christmas-status:empty { display: none; }
+tps-christmas-selector .tps-christmas-status, tps-christmas-selector .tps-christmas-pending { font-size: 11px; margin-top: 14px; color: #788265; }
+.tps-christmas-terms { max-width: 740px; font-size: 10px; line-height: 1.7; color: #969181; text-align: center; margin: 28px auto 0; }
+.tps-christmas-cart:not(:has([data-christmas-ui]:empty)) { border-top: 1px solid #e1dbd0; padding: 20px 0; margin-top: 8px; }
+.tps-christmas-cart h3 { font-size: 20px; }
+.tps-christmas-cart__more { display: block; margin-top: 14px; color: #657452; font-size: 11px; text-decoration: underline; text-underline-offset: 4px; }
+tps-christmas-selector select { width: 100%; padding: 10px; border: 1px solid #d9d6ca; font: inherit; font-size: 16px; color: #344d35; background: #fff; }
+.tps-christmas-page :focus-visible, tps-christmas-selector :focus-visible, .tps-christmas-pdp a:focus-visible { outline: 2px solid #667b55; outline-offset: 4px; }
+/* Same direct, full-row interaction as the product's ball-pit setup choices. */
+.tps-christmas-pdp, .tps-christmas-pdp * { box-sizing: border-box; }
+.tps-christmas-pdp { margin: 0 0 22px; font-family: var(--base-font-family, sans-serif); }
+.tps-christmas-pdp__cta { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 14px; border: 1px solid #b4bda8; border-radius: 4px; background: #fbfcf7; color: #344d35; text-decoration: none; }
+.tps-christmas-pdp__thumbnails { display: flex; align-items: center; flex: none; gap: 4px; }
+.tps-christmas-pdp__thumbnails img { width: 32px; height: 42px; object-fit: cover; display: block; border-radius: 2px; }
+.tps-christmas-pdp__label { flex: 1; min-width: 0; }
+.tps-christmas-pdp__label strong { display: block; margin-bottom: 4px; font-family: var(--base-font-family, sans-serif); font-size: 14px; font-weight: 500; line-height: 1.45; color: #344d35; }
+.tps-christmas-pdp__label > span { display: block; font-size: 11px; line-height: 1.5; color: #858773; }
+.tps-christmas-pdp__arrow { flex: none; }
+.tps-christmas-pdp__bundle { display: inline-flex; align-items: center; gap: 12px; min-height: 32px; padding-top: 5px; color: #667651; font-size: 11px; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .tps-christmas-family-card:hover, .tps-christmas-gift-choice:hover, .tps-christmas-pdp__cta:hover { border-color: #72806a; } .tps-christmas-pdp__cta:hover { color: #293827; background: #f2f4ec; } }
+@media (max-width: 1050px) and (min-width: 768px) { .tps-christmas-build-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; padding: 22px; } .tps-christmas-set-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tps-christmas-sidebar { padding-left: 22px; } .tps-christmas-slots { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 767px) {
- .tps-christmas-set-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
- .tps-christmas-slots { gap: 14px; margin-bottom: 24px; }
- .tps-christmas-slot img { width: 38px; height: 48px; }
- .tps-christmas-slot span span { font-size: 11px; }
- .tps-christmas-slot small { font-size: 9px; }
- .tps-christmas-family-card__name { font-size: 20px; }
- .tps-christmas-family-card__photo { aspect-ratio: .94; }
- .tps-christmas-family-card__badges { top: 6px; left: 6px; right: 6px; }
- .tps-christmas-family-card__badges span { font-size: 8px; padding: 4px 6px; }
- .tps-christmas-summary { margin-top: 30px; }
+ .tps-christmas-offers { grid-template-columns: minmax(0, 1fr); }
+ .tps-christmas-offers article { padding: 24px 0; }
+ .tps-christmas-offers article + article { border-left: 0; border-top: 1px solid #e2dcd1; }
+ .tps-christmas-offers h2 { font-size: 21px; }
+ .tps-christmas-builder { padding-top: 38px; }
+ .tps-christmas-builder > header h2 { font-size: 27px; }
+ .tps-christmas-builder > header p { font-size: 12px; }
+ .tps-christmas-build-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 16px; }
+ .tps-christmas-sidebar { padding: 26px 0 0; border-left: 0; border-top: 1px solid #ddd7cc; }
+ .tps-christmas-stage__header { margin-bottom: 20px; gap: 10px; }
+ tps-christmas-selector .tps-christmas-stage__header h3 { font-size: 22px; }
+ .tps-christmas-slots { gap: 10px; }
+ tps-christmas-selector .tps-christmas-slot { padding: 10px 8px; gap: 7px; min-height: 90px; }
+ .tps-christmas-slot img { width: 24px; height: 32px; }
+ .tps-christmas-slot small, .tps-christmas-slot span span { font-size: 10px; }
+ .tps-christmas-slot--optional small:first-child { font-size: 11px; }
+ .tps-christmas-slot--optional span span { font-size: 9px; }
+ .tps-christmas-slot__plus { flex-basis: 14px; font-size: 20px; }
+ .tps-christmas-set-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+ .tps-christmas-family-card { padding: 8px; }
+ .tps-christmas-family-card__name { font-size: 14px; min-height: 40px; }
+ tps-christmas-selector .tps-christmas-swatch { width: 30px; min-width: 30px; height: 36px; padding: 5px; }
+ .tps-christmas-swatch__dot { width: 21px; height: 21px; }
+ .tps-christmas-terms { text-align: left; }
+ .tps-christmas-pdp__cta { padding: 12px; gap: 10px; }
+ .tps-christmas-pdp__label strong { font-size: 13px; }
+ .tps-christmas-pdp__thumbnails img { width: 28px; height: 38px; }
 }
-
-/* A small gift edit for the product page, with the actual eligible gift imagery. */
-.tps-christmas-pdp { padding: 20px; margin: 0 0 22px; background: #faf5ef; border-radius: 3px; color: #74695f; font-family: var(--base-font-family, sans-serif); font-size: 12px; line-height: 1.5; }
-.tps-christmas-pdp .tps-christmas-pdp__eyebrow { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 9px; line-height: 1.4; text-transform: uppercase; letter-spacing: .12em; color: #8a7058; }
-.tps-christmas-pdp__eyebrow svg { flex: none; }
-.tps-christmas-pdp strong { display: block; font-family: var(--heading-font-family, 'Times New Roman', serif); font-size: 24px; line-height: 1.15; font-weight: var(--heading-font-weight, 400); letter-spacing: -.02em; color: #4d3f33; }
-.tps-christmas-pdp .tps-christmas-pdp__copy { margin: 8px 0 0; font-size: 11px; line-height: 1.6; }
-.tps-christmas-pdp__gifts { display: flex; align-items: center; gap: 10px; margin: 18px 0; }
-.tps-christmas-pdp__gifts figure { display: flex; flex: 1 1 0; align-items: center; gap: 10px; margin: 0; min-width: 0; }
-.tps-christmas-pdp__gifts img { display: block; width: 66px; height: 72px; object-fit: cover; border-radius: 2px; flex: none; }
-.tps-christmas-pdp__gifts figcaption { font-family: var(--heading-font-family, 'Times New Roman', serif); font-size: 17px; line-height: 1.15; color: #594a3d; }
-.tps-christmas-pdp__or { flex: none; font-size: 10px; font-style: italic; color: #938476; }
-.tps-christmas-pdp__footer { border-top: 1px solid #e9ded1; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 16px; row-gap: 8px; }
-.tps-christmas-pdp__footer p { margin: 0; font-size: 11px; line-height: 1.5; color: #6e5b49; }
-.tps-christmas-pdp__footer a { display: inline-flex; align-items: center; gap: 9px; min-height: 26px; font-size: 10px; line-height: 1.5; color: #78614b; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 450px) {
- .tps-christmas-pdp { padding: 18px 16px; }
- .tps-christmas-pdp__gifts { gap: 8px; }
- .tps-christmas-pdp__gifts figure { gap: 8px; }
- .tps-christmas-pdp__gifts img { width: 52px; height: 60px; }
- .tps-christmas-pdp__gifts figcaption { font-size: 15px; }
- .tps-christmas-pdp__or { align-self: center; }
-}
-
 /* Centred festive hero, using the supplied wreath-and-bow artwork. */
 .tps-christmas-content { max-width: 1296px; margin: 0 auto; padding: 0 28px 40px; }
 .tps-christmas-hero { position: relative; isolation: isolate; overflow: hidden; display: block; padding: 68px 28px 20px; margin: 0 0 36px; text-align: center; background: #fffaf6; }
@@ -241,70 +165,6 @@ tps-christmas-selector .tps-christmas-family-card .tps-christmas-swatch { width:
  .tps-christmas-hero__stars--left { left: 20%; }
  .tps-christmas-hero__stars--right { right: 20%; }
 }
-/* One continuous bundle flow, with clear stages and quiet selection states. */
-.tps-christmas-offers article { border: 1px solid #e2d8cb; border-radius: 4px; padding: 18px; background: #fffdfa; }
-.tps-christmas-page .tps-christmas-offers h2 { font-size: 25px; }
-.tps-christmas-builder .tps-christmas-build-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; }
-.tps-christmas-stage { min-width: 0; padding: 24px; border: 1px solid #dfd4c7; border-radius: 4px; background: #fffdfa; }
-.tps-christmas-stage__header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #ece4da; }
-.tps-christmas-stage__header .tps-christmas-step { display: inline-grid; place-items: center; flex: 0 0 26px; height: 26px; margin-top: 2px; border-radius: 50%; background: #f1e7da; font-size: 11px; color: #755d49; }
-tps-christmas-selector .tps-christmas-stage__header h3 { font-size: 25px; margin: 0 0 8px; }
-tps-christmas-selector .tps-christmas-stage__header p { font-size: 11px; line-height: 1.6; margin: 0; color: #807366; }
-.tps-christmas-sidebar { display: grid; gap: 20px; min-width: 0; }
-.tps-christmas-builder .tps-christmas-summary { padding: 24px; border: 1px solid #dfd4c7; margin: 0; }
-.tps-christmas-summary .tps-christmas-stage__header { align-items: center; }
-tps-christmas-selector .tps-christmas-summary .tps-christmas-stage__header h3 { margin: 0; }
-.tps-christmas-summary dl { margin-top: 0; }
-.tps-christmas-builder .tps-christmas-slots { gap: 12px; margin-bottom: 22px; }
-.tps-christmas-builder .tps-christmas-slot { border: 1px solid #e1d8cd; padding: 12px; border-radius: 3px; background: #fff; min-height: 98px; gap: 10px; }
-.tps-christmas-builder .tps-christmas-slot[aria-pressed="true"] { background: #f5ede3; border-color: #a78b6d; }
-.tps-christmas-builder .tps-christmas-slot--optional { border-color: #d5c3ad; background: #fbf7f1; }
-.tps-christmas-slot--optional small:first-child { font-size: 11px; text-transform: none; letter-spacing: 0; color: #5f4937; }
-.tps-christmas-slot--optional span span { font-size: 10px; line-height: 1.6; }
-.tps-christmas-slot__plus { display: inline-grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 50%; background: #eee2d3; color: #80654b; font-size: 20px; font-weight: 400; }
-.tps-christmas-remove-second { display: block; margin: -14px 0 18px auto; }
-.tps-christmas-grid-heading p { font-size: 21px; }
-.tps-christmas-set-grid { gap: 16px; }
-.tps-christmas-family-card { border: 1px solid #e2d9cf; border-radius: 4px; padding: 12px; background: #fff; }
-.tps-christmas-family-card[data-selected="true"] { background: #f7f0e7; border-color: #c7b096; }
-.tps-christmas-family-card[data-active="true"] { background: #f4ebdf; border-color: #a78b6d; }
-.tps-christmas-family-choice[aria-pressed="true"] .tps-christmas-family-card__photo { outline: none; }
-.tps-christmas-family-card__name { font-size: 20px; margin-top: 12px; }
-.tps-christmas-family-card__select { margin-top: 10px; }
-.tps-christmas-builder .tps-christmas-gift-choice { border: 1px solid #e2d9cf; padding: 10px; border-radius: 4px; background: #fff; }
-.tps-christmas-builder .tps-christmas-gift-choice[aria-pressed="true"] { border-color: #a78b6d; background: #f4ebdf; }
-.tps-christmas-builder .tps-christmas-gift-choice[aria-pressed="true"] img { outline: none; }
-tps-christmas-selector .tps-christmas-pending { font-size: 11px; margin-bottom: 16px; color: #80654b; }
-@media (hover: hover) {
- .tps-christmas-family-card:hover { border-color: #c5b096; }
- .tps-christmas-builder .tps-christmas-gift-choice:hover { border-color: #c5b096; }
-}
-@media (max-width: 1050px) and (min-width: 768px) {
- .tps-christmas-builder .tps-christmas-build-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; }
- .tps-christmas-stage, .tps-christmas-builder .tps-christmas-summary { padding: 18px; }
- .tps-christmas-builder .tps-christmas-slots { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 767px) {
- .tps-christmas-content { padding-inline: 16px; }
- .tps-christmas-offers article { padding: 16px; }
- .tps-christmas-builder .tps-christmas-build-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
- .tps-christmas-stage, .tps-christmas-builder .tps-christmas-summary { padding: 16px; }
- .tps-christmas-stage__header { gap: 10px; margin-bottom: 18px; padding-bottom: 16px; }
- tps-christmas-selector .tps-christmas-stage__header h3 { font-size: 24px; }
- .tps-christmas-builder .tps-christmas-slots { gap: 10px; }
- .tps-christmas-builder .tps-christmas-slot { padding: 10px; min-height: 112px; gap: 7px; }
- .tps-christmas-slot img { width: 28px; height: 36px; }
- .tps-christmas-slot__plus { flex-basis: 22px; height: 22px; font-size: 17px; }
- .tps-christmas-slot--optional small:first-child { font-size: 10px; }
- .tps-christmas-slot span span { font-size: 10px; }
- .tps-christmas-family-card { padding: 10px; }
- .tps-christmas-set-grid { gap: 14px 12px; }
- .tps-christmas-family-card__name { font-size: 19px; }
- .tps-christmas-family-card__select { font-size: 9px; }
- tps-christmas-selector .tps-christmas-family-card .tps-christmas-swatch { width: 32px; min-width: 32px; height: 38px; padding: 5px; }
- .tps-christmas-family-card .tps-christmas-swatch__dot { width: 21px; height: 21px; }
-}
-
 .tps-christmas-hero__art { width: min(220px, 100%); margin: 28px auto 0; }
 .tps-christmas-hero__art img { display: block; width: 100%; height: auto; }
 @media (max-width: 767px) {
