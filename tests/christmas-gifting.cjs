@@ -262,3 +262,34 @@ test('an in-flight native product submission cannot be submitted again with a gi
   const { element, requests, attributes } = productHarness();attributes.set('aria-disabled','true');
   await element.addWithProduct();assert.equal(requests.length,0);assert.equal(attributes.get('aria-disabled'),'true');
 });
+
+test('offer selection resets incompatible selections and fixes the set count', () => {
+  const {element}=harness(); element.ui={querySelector:()=>null}; element.miniIds=['201','202'];element.selections[1]={};element.selectOffer('two');
+  assert.equal(element.count,2);assert.equal(element.offer,'two');assert.equal(element.selections[1],null);assert.equal(element.giftId,'');
+  element.selectOffer('one');assert.equal(element.count,1);assert.equal(element.activeSlot,0);
+  element.selectOffer('unknown');assert.equal(element.offer,'one');
+});
+test('prices follow the store money format and keep its decimal precision',()=>{
+  const {element}=harness();element.config.moneyFormat='${{amount}}';assert.equal(element.money(46000),'$460.00');assert.equal(element.money(123456),'$1,234.56');
+  element.config.moneyFormat='${{ amount_no_decimals }}';assert.equal(element.money(18000),'$180');
+  element.config.moneyFormat='{{ amount_with_comma_separator }} €';assert.equal(element.money(123456),'1.234,56 €');
+});
+test('paid Blocks + Mat bundle is disabled until its separate discount is ready',async()=>{
+  const {element,requests}=harness();element.offer='mini';element.config.miniReady=false;await element.add();assert.equal(requests.length,0);
+});
+test('paid bundle adds both selected colours without free-gift properties',async()=>{
+  const {element,config,requests}=harness();config.miniReady=true;config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,available:true}]},{handle:'play-mat-soft-blue',variants:[{id:202,available:true}]}];
+  element.offer='mini';element.miniIds=['201','202'];await element.add();assert.deepEqual(requests[1].body.items,[{id:201,quantity:1},{id:202,quantity:1}]);
+});
+test('paid bundle requires both colours and rejects a removed or unavailable colour',async()=>{
+  const {element,config,requests}=harness();config.miniReady=true;config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,available:true}]},{handle:'play-mat-white',variants:[{id:202,available:false}]}];
+  element.offer='mini';element.miniIds=['201','202'];await element.add();assert.equal(requests.length,0);
+});
+test('no offer selection and Play Corner cannot use the set-and-gift add action',async()=>{
+  const {element,requests}=harness();element.offer='';await element.add();element.offer='corner';await element.add();assert.equal(requests.length,0);
+});
+test('paid bundle checks current market before adding and recovers from network failure',async()=>{
+  const {element,config,context,requests,Selector}=harness();config.miniReady=true;config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,available:true}]},{handle:'play-mat-white',variants:[{id:202,available:true}]}];element.offer='mini';element.miniIds=['201','202'];
+  context.fetch=async()=>({ok:true,json:async()=>({currency:'NZD'})});await element.add();assert.equal(requests.length,0);assert.equal(element.message,'error');assert.equal(element.busy,false);assert.equal(Selector.mutating,false);
+  context.fetch=async()=>{throw new Error('offline')};await element.add();assert.equal(element.message,'error');assert.equal(element.busy,false);assert.equal(Selector.mutating,false);assert.deepEqual(element.miniIds,['201','202']);
+});

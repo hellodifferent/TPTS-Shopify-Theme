@@ -1962,6 +1962,13 @@
         "info": "Enable only after the free gift and two-set automatic discounts have been tested together. Play Corner must be excluded from both."
       },
       {
+        "type": "checkbox",
+        "id": "tps_christmas_mini_ready",
+        "label": "Enable Blocks + Mat bundle add-to-cart",
+        "default": false,
+        "info": "Enable after testing the $180 Mini Play Blocks + Quilted Play Mat discount in Shopify. This is a paid bundle, separate from the free gift offer."
+      },
+      {
         "type": "url",
         "id": "tps_christmas_url",
         "label": "Gifting page link"

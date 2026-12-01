@@ -50,3 +50,12 @@ The existing draft `boucle-soft-play-ball-pit-set` is $420 but its compare-at pr
 - Local Liquid-rendered page and components preview uses the same section/snippets, styles and JavaScript with catalog snapshots. This validates responsive layout and UI logic; it does not replace a Shopify checkout test.
 
 Inline product submission is covered by unit tests and a separate local cart fixture. These verify one request containing the set and gift, quantity/property preservation, stock errors, and payment-button state. The fixture does not verify Shopify automatic discount amounts. Discount rules and catalog prices are not changed by this implementation.
+
+
+## Offer-first page
+
+The white Christmas page opens with a four-offer Christmas list. No builder is shown until an offer is selected. The one-set and two-set offers display their matching catalogue and free-gift choices; the Play Corner displays only its existing bundle product; Blocks + Mat displays separate paid colour choices. Switching offers clears the previous gift, second set and paid-bundle selections.
+
+Prices use the store money format and the theme price classes. The six-style catalogue uses the existing collection-card price size. Christmas links and buttons contain no decorative arrows. The hero keeps the supplied wreath and Prata title, without stars.
+
+The new Mini Play Blocks + Quilted Play Mat offer is $180. It adds one of each as ordinary paid cart items, without a Christmas free-gift property. Configure and test its matching discount in Shopify, then enable **Enable Blocks + Mat bundle add-to-cart** in the Christmas gifting theme settings. Until enabled, customers can explore colours but the purchase control says Coming soon. Existing free-gift and two-set readiness is independent and unchanged. Theme code does not create or enforce Shopify discounts.
