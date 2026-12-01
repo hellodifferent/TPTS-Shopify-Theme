@@ -4,7 +4,6 @@
 <script type="application/json" data-christmas-config>
 {
   "ready": {{ settings.tps_christmas_checkout_ready | default: false | json }},
-  "miniReady": {{ settings.tps_christmas_mini_ready | default: false | json }},
   "moneyFormat": {{ shop.money_format | strip_html | json }},
   "currency": {{ cart.currency.iso_code | json }},
   "cartUrl": {{ routes.cart_url | json }},
@@ -15,6 +14,7 @@
   {%- endfor -%}],
   "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "strings": {
+    "saving_prefix": {{ 'tps_christmas.saving_prefix' | t | json }},
     "offer_list": {{ 'tps_christmas.offer_list' | t | json }},
     "offer_prompt": {{ 'tps_christmas.offer_prompt' | t | json }},
     "offer_one": {{ 'tps_christmas.offer_one' | t | json }},
@@ -28,7 +28,6 @@
     "mini_blocks": {{ 'tps_christmas.mini_blocks' | t | json }},
     "mini_mat": {{ 'tps_christmas.mini_mat' | t | json }},
     "mini_total": {{ 'tps_christmas.mini_total' | t | json }},
-    "mini_pending": {{ 'tps_christmas.mini_pending' | t | json }},
     "offer_selection": {{ 'tps_christmas.offer_selection' | t | json }},
     "offer_change": {{ 'tps_christmas.offer_change' | t | json }},
     "one_step": {{ 'tps_christmas.one_step' | t | json }},

@@ -274,22 +274,25 @@ test('prices follow the store money format and keep its decimal precision',()=>{
   element.config.moneyFormat='${{ amount_no_decimals }}';assert.equal(element.money(18000),'$180');
   element.config.moneyFormat='{{ amount_with_comma_separator }} €';assert.equal(element.money(123456),'1.234,56 €');
 });
-test('paid Blocks + Mat bundle is disabled until its separate discount is ready',async()=>{
-  const {element,requests}=harness();element.offer='mini';element.config.miniReady=false;await element.add();assert.equal(requests.length,0);
-});
-test('paid bundle adds both selected colours without free-gift properties',async()=>{
-  const {element,config,requests}=harness();config.miniReady=true;config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,available:true}]},{handle:'play-mat-soft-blue',variants:[{id:202,available:true}]}];
+test('paid bundle adds both selected colours without a readiness switch or free-gift properties',async()=>{
+  const {element,config,requests}=harness();config.ready=false;config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,available:true}]},{handle:'play-mat-soft-blue',variants:[{id:202,available:true}]}];
   element.offer='mini';element.miniIds=['201','202'];await element.add();assert.deepEqual(requests[1].body.items,[{id:201,quantity:1},{id:202,quantity:1}]);
 });
 test('paid bundle requires both colours and rejects a removed or unavailable colour',async()=>{
-  const {element,config,requests}=harness();config.miniReady=true;config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,available:true}]},{handle:'play-mat-white',variants:[{id:202,available:false}]}];
+  const {element,config,requests}=harness();config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,available:true}]},{handle:'play-mat-white',variants:[{id:202,available:false}]}];
   element.offer='mini';element.miniIds=['201','202'];await element.add();assert.equal(requests.length,0);
 });
 test('no offer selection and Play Corner cannot use the set-and-gift add action',async()=>{
   const {element,requests}=harness();element.offer='';await element.add();element.offer='corner';await element.add();assert.equal(requests.length,0);
 });
 test('paid bundle checks current market before adding and recovers from network failure',async()=>{
-  const {element,config,context,requests,Selector}=harness();config.miniReady=true;config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,available:true}]},{handle:'play-mat-white',variants:[{id:202,available:true}]}];element.offer='mini';element.miniIds=['201','202'];
+  const {element,config,context,requests,Selector}=harness();config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,available:true}]},{handle:'play-mat-white',variants:[{id:202,available:true}]}];element.offer='mini';element.miniIds=['201','202'];
   context.fetch=async()=>({ok:true,json:async()=>({currency:'NZD'})});await element.add();assert.equal(requests.length,0);assert.equal(element.message,'error');assert.equal(element.busy,false);assert.equal(Selector.mutating,false);
   context.fetch=async()=>{throw new Error('offline')};await element.add();assert.equal(element.message,'error');assert.equal(element.busy,false);assert.equal(Selector.mutating,false);assert.deepEqual(element.miniIds,['201','202']);
+});
+
+test('fixed bundle savings use current product prices and selected colours',()=>{
+  const {element,config}=harness();config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,price:12000,available:true}]},{handle:'play-mat-white',variants:[{id:202,price:12000,available:true}]}];element.miniIds=['201','202'];config.strings.saving_prefix='Save';
+  assert.deepEqual(plain(element.miniAmounts()),{subtotal:24000,saving:6000});assert.equal(element.savingLabel(6000),'Save $60');
+  config.gifts[1].variants[0].price=13000;assert.equal(element.miniAmounts().saving,7000);
 });

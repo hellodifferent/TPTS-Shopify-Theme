@@ -772,13 +772,12 @@
     "offer_two": "Two play sets, 20% off both",
     "offer_two_copy": "Choose any two eligible sets and a free gift.",
     "offer_corner": "The Bouclé Play Corner",
-    "offer_corner_copy": "Bouclé Soft Play Set + Bouclé Ball Pit. Save $140.",
+    "offer_corner_copy": "Bouclé Soft Play Set + Bouclé Ball Pit.",
     "offer_mini": "Mini Play Blocks + Quilted Play Mat",
     "offer_mini_copy": "A little bundle for everyday play. Choose a colour for each.",
-    "mini_blocks": "Choose your Mini Play Blocks",
-    "mini_mat": "Choose your Quilted Play Mat",
+    "mini_blocks": "Mini Play Blocks",
+    "mini_mat": "Quilted Play Mat",
     "mini_total": "Blocks + Mat bundle",
-    "mini_pending": "This bundle is coming soon.",
     "offer_selection": "Selected offer",
     "offer_change": "Choose another offer above",
     "one_step": "Choose your play set",
@@ -787,6 +786,7 @@
     "two_step_copy": "Choose your first and second sets below, then your free gift.",
     "bundle_subtotal": "Original total",
     "bundle_saving": "Savings",
-    "bundle_price": "Bundle total"
+    "bundle_price": "Bundle total",
+    "saving_prefix": "Save"
   }
 }
