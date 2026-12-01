@@ -1,71 +1,9 @@
 {
   "sections": {
     "scrolling_banner_73cFJz": {
-      "type": "scrolling-banner",
-      "blocks": {
-        "text_zfXy7C": {
-          "type": "text",
-          "settings": {
-            "text": "Same day dispatch before 10am",
-            "color": "rgba(0,0,0,0)",
-            "link": "",
-            "use_h1": false,
-            "stencil_all_text": false,
-            "stencil_text": ""
-          }
-        },
-        "text_8jzbBb": {
-          "type": "text",
-          "settings": {
-            "text": "AFTERPAY AVAILABLE",
-            "color": "rgba(0,0,0,0)",
-            "link": "",
-            "use_h1": false,
-            "stencil_all_text": false,
-            "stencil_text": ""
-          }
-        },
-        "text_fiHrcM": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "WAREHOUSE SALE ONLINE NOW",
-            "color": "rgba(0,0,0,0)",
-            "link": "shopify://collections/all-products",
-            "use_h1": false,
-            "stencil_all_text": false,
-            "stencil_text": ""
-          }
-        },
-        "text_d3dpw4": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "BOXING DAY SALE ON NOW",
-            "color": "rgba(0,0,0,0)",
-            "link": "shopify://collections/all",
-            "use_h1": false,
-            "stencil_all_text": false,
-            "stencil_text": ""
-          }
-        }
-      },
-      "block_order": [
-        "text_zfXy7C",
-        "text_8jzbBb",
-        "text_fiHrcM",
-        "text_d3dpw4"
-      ],
-      "disabled": true,
+      "type": "tps-christmas-bundles",
       "settings": {
-        "full_width": true,
-        "color_scheme": "default",
-        "text_size": 18,
-        "vertical_padding": 23,
-        "speed": 21,
-        "direction": "left",
-        "font": "heading",
-        "space": 110
+        "sets": "soft-play-all"
       }
     },
     "tps_split_hero_Kp4TqE": {
@@ -1611,8 +1549,8 @@
     }
   },
   "order": [
-    "scrolling_banner_73cFJz",
     "tps_split_hero_Kp4TqE",
+    "scrolling_banner_73cFJz",
     "16359276425da8ce46",
     "cross_page_promos_RYBAir",
     "collection_slider_9Rd7Fi",
