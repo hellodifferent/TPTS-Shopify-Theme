@@ -68,3 +68,6 @@ After an offer is selected, the list becomes a compact selected-offer summary wi
 Each product card has a centred Add set control below its swatches. Adding a single set collapses the catalogue to a selected-set summary and focuses the gift choices immediately below. Two-set offers advance to the second set before opening the gift step. Change set reopens the catalogue. Gift cards show their actual selected variant value crossed out beside Free Gift.
 
 Christmas-page Reviews suppression targets the whole Judge.me floating widget, including instances added after page load, in both CSS and the review script. It does not suppress reviews on other templates.
+
+
+The offer list stays fully visible after selection; choosing an offer smooth-scrolls to its matching section. Mobile list headings are reduced by 20%. Set controls read ADD TO BUNDLE. Original totals include the free gift's selected variant value (lowest available gift value before choosing), while payable totals exclude the gift. The checkout-pricing note appears only in the bottom terms beneath Add to Cart. Purchase buttons across the theme and drawer Checkout use announcement burgundy #8D0A07.

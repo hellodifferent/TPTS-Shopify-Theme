@@ -692,7 +692,7 @@
     "subtotal": "Play sets",
     "saving": "Two-set saving (20%)",
     "total": "Your bundle total",
-    "estimate": "Offer total. Final pricing is confirmed at checkout.",
+    "estimate": "Final pricing is confirmed at checkout.",
     "add": "Add to cart",
     "adding": "Adding…",
     "added": "Added to your cart",
@@ -789,6 +789,6 @@
     "bundle_price": "Bundle total",
     "change_offer": "Change offer",
     "change_set": "Change set",
-    "add_set": "Add set"
+    "add_set": "ADD TO BUNDLE"
   }
 }

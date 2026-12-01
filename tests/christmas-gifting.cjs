@@ -296,10 +296,9 @@ test('fixed bundle savings use current product prices and selected colours',()=>
   assert.deepEqual(plain(element.miniAmounts()),{subtotal:24000,saving:6000});assert.ok(element.fixedPrice('mini').includes('$240.00'));assert.ok(!element.fixedPrice('mini').includes('Save'));
   config.gifts[1].variants[0].price=13000;assert.equal(element.miniAmounts().saving,7000);
 });
-test('a selected offer collapses to its summary and retains a change control',()=>{
-  const {element,config}=harness();config.gifts[0].handle='mini-play-blocks-white';config.strings.offer_one='A set and gift';config.strings.change_offer='Change offer';element.offer='one';element.offerExpanded=false;
-  assert.match(element.offerList(),/Change offer/);assert.doesNotMatch(element.offerList(),/tps-christmas-offer-list/);
-  element.offerExpanded=true;assert.match(element.offerList(),/tps-christmas-offer-list/);
+test('a selected offer keeps the full list visible',()=>{
+  const {element,config}=harness();config.gifts[0].handle='mini-play-blocks-white';element.offer='one';
+  assert.match(element.offerList(),/tps-christmas-offer-list/);assert.doesNotMatch(element.offerList(),/change-offer/);
 });
 test('adding one set collapses the catalogue and focuses the gift step',()=>{
   const {element}=harness();let focused=0;const selected=element.selections[0];selected.handle='explorer';element.sets=[selected];element.editingSet=true;element.ui={querySelector:()=>({focus(){focused++},scrollIntoView(){}}),querySelectorAll:()=>[]};
@@ -314,4 +313,11 @@ test('gift cards show the actual variant value crossed out beside Free Gift',()=
   const {element,config}=harness();config.gifts=[{handle:'mini-play-blocks-white',title:'Mini Play Blocks - White',variants:[{id:201,price:12000,available:true}]}];config.strings.free='Free Gift';
   const html=element.giftPicker();assert.match(html,/<s>\$120\.00<\/s><span>Free Gift<\/span>/);
   config.gifts[0].variants[0].price=13000;assert.match(element.giftPicker(),/<s>\$130\.00<\/s>/);
+});
+
+test('original bundle total includes the free gift while payable total excludes it',()=>{
+  const {element,config}=harness();const product={variants:[{id:101,price:48000,available:true}]};config.gifts[0].variants[0].price=12000;
+  assert.deepEqual(plain(element.builderAmounts([product])),{subtotal:60000,saving:12000,total:48000});
+  assert.deepEqual(plain(element.builderAmounts([product,product])),{subtotal:108000,saving:31200,total:76800});
+  element.giftId='';assert.equal(element.builderAmounts([product]).subtotal,60000);
 });

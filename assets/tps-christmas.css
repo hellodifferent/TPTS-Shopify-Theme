@@ -203,3 +203,9 @@ tps-christmas-selector .tps-christmas-family-card__select { display: block; widt
  .tps-christmas-sidebar { margin-top: 22px; padding-top: 22px; }
  .tps-christmas-gift-value { gap: 5px; }
 }
+
+.tps-christmas-checkout-terms { display: block; margin-top: 6px; }
+@media (max-width: 767px) {
+ .tps-christmas-list h2 { font-size: 20.8px; }
+ .tps-christmas-offer-list strong { font-size: 14.4px; }
+}

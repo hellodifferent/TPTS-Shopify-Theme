@@ -100,16 +100,16 @@
 .tps-cart-drawer .checkout-buttons { padding-top: 10px; }
 .tps-cart-drawer .checkout-buttons .btn {
   min-height: 48px;
-  border-color: #a98d75;
-  background: #a98d75;
+  border-color: #8d0a07;
+  background: #8d0a07;
   color: #fff;
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 0.035em;
 }
 .tps-cart-drawer .checkout-buttons .btn:hover {
-  border-color: #997c65;
-  background: #997c65;
+  border-color: #740806;
+  background: #740806;
 }
 .tps-cart-express { display: block; position: relative; }
 .tps-cart-express .additional-checkout-buttons {
@@ -180,7 +180,7 @@
 .tps-cart-quick-add { margin-top: 2px; }
 .tps-cart-quick-add product-form { display: block; }
 .tps-cart-quick-add__link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: 11px; letter-spacing: .02em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; box-shadow: none; cursor: pointer; }
-.tps-cart-quick-add__link:hover { background: transparent; color: #171717; }
+.tps-cart-quick-add__link:hover { background: #740806; color: #fff; }
 .tps-cart-quick-add__link[aria-disabled="true"], .tps-cart-quick-add__link:disabled { opacity: .5; cursor: default; }
 .tps-cart-drawer .collection-slider .product-block { flex-grow: 0; }
 .tps-cart-drawer .collection-slider .block-inner { flex-grow: 0; min-height: 0; }
@@ -203,3 +203,5 @@ body:has(.tps-cart-drawer[open]) #gorgias-chat-container {
   .tps-cart-drawer .tps-cart-payments { display: none; }
   .tps-cart-drawer .cart-item-upsells { margin-top: 24px; }
 }
+
+.tps-cart-quick-add__link { padding-inline: 12px; background: #8d0a07; color: #fff; border-radius: 3px; text-decoration: none; }

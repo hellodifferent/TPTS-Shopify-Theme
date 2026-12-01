@@ -1,0 +1,12 @@
+.btn[name="add"], .btn.add-to-cart, .tps-christmas-button[data-action="add"] {
+  background-color: #8d0a07 !important;
+  border-color: #8d0a07 !important;
+  color: #fff !important;
+}
+@media (hover: hover) {
+ .btn[name="add"]:hover, .btn.add-to-cart:hover, .tps-christmas-button[data-action="add"]:hover {
+   background-color: #740806 !important;
+   border-color: #740806 !important;
+   color: #fff !important;
+ }
+}
