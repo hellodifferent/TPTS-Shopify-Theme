@@ -1,0 +1,6 @@
+{% doc %}
+  Serializes a market-visible product without embedding executable markup.
+  @param {product} choice - Product selected in campaign settings.
+{% enddoc %}
+{%- capture family -%}{%- render 'tps-product-family-key', product: choice -%}{%- endcapture -%}
+{"handle": {{ choice.handle | json }}, "title": {{ choice.title | json }}, "family": {{ family | strip | json }}, "image": {% if choice.featured_image %}{{ choice.featured_image | image_url: width: 640 | json }}{% else %}""{% endif %}, "variants": [{% for variant in choice.variants %}{% unless forloop.first %},{% endunless %}{"id": {{ variant.id | json }}, "title": {{ variant.title | json }}, "price": {{ variant.price | json }}, "available": {{ variant.available | json }}}{% endfor %}]}

@@ -37,6 +37,8 @@
       </div>
     {% endif %}
 
+    <div data-merge="christmas-offers">{% render 'tps-christmas-cart-offer' %}</div>
+
     {%- if settings.show_free_shipping_bar -%}
       <div class="slim-container align-center" {%- render 'animation-attrs', attrs: 'data-cc-animate' -%}>
         {%- render 'free-shipping-bar' -%}

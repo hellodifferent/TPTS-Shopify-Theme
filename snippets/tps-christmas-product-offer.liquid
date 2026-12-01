@@ -1,0 +1,14 @@
+{% doc %}
+  Quiet Christmas offer beside a qualifying product's purchase controls.
+  @param {product} product - Current product.
+{% enddoc %}
+{%- assign eligible_ids = settings.tps_christmas_sets | map: 'id' -%}
+{%- if settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' and eligible_ids contains product.id and product.handle != 'boucle-soft-play-ball-pit-set' -%}
+  {%- assign gifting_url = settings.tps_christmas_url | default: '/pages/christmas-gifting' -%}
+  <aside class="tps-christmas-pdp">
+    <strong>{{ 'tps_christmas.product_heading' | t }}</strong>
+    <p>{{ 'tps_christmas.product_copy' | t }}</p>
+    <p>{{ 'tps_christmas.product_two' | t }}</p>
+    <a href="{{ gifting_url }}?set={{ product.handle | url_encode }}#ChristmasBuilder">{{ 'tps_christmas.explore' | t }} <span aria-hidden="true">↗</span></a>
+  </aside>
+{%- endif -%}

@@ -1944,5 +1944,47 @@
         "info": "ISO date and time with timezone. This offer ends at midnight Sunday 8 November, Sydney time. Leave blank for no expiry."
       }
     ]
+  },
+  {
+    "name": "Christmas gifting",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "tps_christmas_enabled",
+        "label": "Show Christmas offers",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "tps_christmas_checkout_ready",
+        "label": "Enable offer add-to-cart",
+        "default": false,
+        "info": "Enable only after the free gift and two-set automatic discounts have been tested together. Play Corner must be excluded from both."
+      },
+      {
+        "type": "url",
+        "id": "tps_christmas_url",
+        "label": "Gifting page link"
+      },
+      {
+        "type": "product_list",
+        "id": "tps_christmas_sets",
+        "label": "Eligible play sets",
+        "limit": 50,
+        "info": "Include each eligible colour. Exclude ball pits, gifts and the Play Corner bundle."
+      },
+      {
+        "type": "product_list",
+        "id": "tps_christmas_gifts",
+        "label": "Gift choices",
+        "limit": 12,
+        "info": "Mini Play Blocks and Quilted Play Mats only. One per order."
+      },
+      {
+        "type": "product",
+        "id": "tps_christmas_corner",
+        "label": "Boucl\u00e9 Play Corner bundle"
+      }
+    ]
   }
 ]

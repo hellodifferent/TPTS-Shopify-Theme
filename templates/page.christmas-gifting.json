@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "tps-christmas-gifting",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

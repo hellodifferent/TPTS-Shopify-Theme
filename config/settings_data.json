@@ -1018,7 +1018,40 @@
     },
     "show_extra_play_cart_offer": false,
     "tps_highlight_black_friday_nav": false,
-    "playtime_mini_pair_price": 180
+    "playtime_mini_pair_price": 180,
+    "tps_christmas_enabled": true,
+    "tps_christmas_checkout_ready": false,
+    "tps_christmas_url": "/pages/christmas-gifting",
+    "tps_christmas_sets": [
+      "boucle-soft-play-set",
+      "wave-climb-white",
+      "explorer",
+      "mini-step-slide-white",
+      "castle",
+      "step-slide-white",
+      "explorer-limited-edition",
+      "mini-step-slide-pink-blossom",
+      "castle-limited-edition",
+      "step-slide-pastel",
+      "mini-step-slide-pastel",
+      "explorer-white-1",
+      "castle-white",
+      "castle-beige",
+      "explorer-beige",
+      "step-slide-beige",
+      "mini-step-slide-beige",
+      "wave-climb-beige",
+      "wave-climb-pastel"
+    ],
+    "tps_christmas_gifts": [
+      "mini-play-blocks-pastel",
+      "mini-play-blocks-pink-blossom",
+      "mini-play-blocks-white",
+      "mini-play-blocks-beige",
+      "play-mat-white",
+      "play-mat-soft-blue"
+    ],
+    "tps_christmas_corner": "boucle-soft-play-ball-pit-set"
   },
   "platform_customizations": {
     "custom_css": [

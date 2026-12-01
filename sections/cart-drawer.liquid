@@ -98,6 +98,8 @@
           </div>
         </div>
 
+        <div class="cart-drawer__content-item" data-merge="christmas-offers">{% render 'tps-christmas-cart-offer' %}</div>
+
         {%- if section.settings.show_announcement and section.settings.announcement_position == 'below-items' -%}
           <div class="cart-drawer__content-item">
             <div class="cart-info-block cart-info-block--lmtb">{{- announcement -}}</div>

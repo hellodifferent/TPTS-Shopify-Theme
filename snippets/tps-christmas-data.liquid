@@ -1,0 +1,77 @@
+{% doc %}
+  Current-market Christmas selections and translated interface copy.
+{% enddoc %}
+<script type="application/json" data-christmas-config>
+{
+  "ready": {{ settings.tps_christmas_checkout_ready | default: false | json }},
+  "currency": {{ cart.currency.iso_code | json }},
+  "cartUrl": {{ routes.cart_url | json }},
+  "sets": [{%- assign comma = false -%}{%- for choice in settings.tps_christmas_sets -%}
+    {%- unless choice.handle == 'boucle-soft-play-ball-pit-set' -%}
+      {%- if comma -%},{%- endif -%}{%- render 'tps-christmas-product-data', choice: choice -%}{%- assign comma = true -%}
+    {%- endunless -%}
+  {%- endfor -%}],
+  "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
+  "strings": {
+    "eyebrow": {{ 'tps_christmas.eyebrow' | t | json }},
+    "heading": {{ 'tps_christmas.heading' | t | json }},
+    "intro": {{ 'tps_christmas.intro' | t | json }},
+    "one": {{ 'tps_christmas.one' | t | json }},
+    "one_copy": {{ 'tps_christmas.one_copy' | t | json }},
+    "two": {{ 'tps_christmas.two' | t | json }},
+    "two_copy": {{ 'tps_christmas.two_copy' | t | json }},
+    "corner": {{ 'tps_christmas.corner' | t | json }},
+    "corner_copy": {{ 'tps_christmas.corner_copy' | t | json }},
+    "corner_price": {{ 'tps_christmas.corner_price' | t | json }},
+    "corner_original": {{ 'tps_christmas.corner_original' | t | json }},
+    "corner_saving": {{ 'tps_christmas.corner_saving' | t | json }},
+    "corner_link": {{ 'tps_christmas.corner_link' | t | json }},
+    "choose_one": {{ 'tps_christmas.choose_one' | t | json }},
+    "choose_two": {{ 'tps_christmas.choose_two' | t | json }},
+    "soon": {{ 'tps_christmas.soon' | t | json }},
+    "build": {{ 'tps_christmas.build' | t | json }},
+    "build_copy": {{ 'tps_christmas.build_copy' | t | json }},
+    "set_one": {{ 'tps_christmas.set_one' | t | json }},
+    "set_two": {{ 'tps_christmas.set_two' | t | json }},
+    "family": {{ 'tps_christmas.family' | t | json }},
+    "colour": {{ 'tps_christmas.colour' | t | json }},
+    "gift": {{ 'tps_christmas.gift' | t | json }},
+    "gift_copy": {{ 'tps_christmas.gift_copy' | t | json }},
+    "gift_label": {{ 'tps_christmas.gift_label' | t | json }},
+    "select_gift": {{ 'tps_christmas.select_gift' | t | json }},
+    "free": {{ 'tps_christmas.free' | t | json }},
+    "subtotal": {{ 'tps_christmas.subtotal' | t | json }},
+    "saving": {{ 'tps_christmas.saving' | t | json }},
+    "total": {{ 'tps_christmas.total' | t | json }},
+    "estimate": {{ 'tps_christmas.estimate' | t | json }},
+    "add": {{ 'tps_christmas.add' | t | json }},
+    "adding": {{ 'tps_christmas.adding' | t | json }},
+    "added": {{ 'tps_christmas.added' | t | json }},
+    "error": {{ 'tps_christmas.error' | t | json }},
+    "unavailable": {{ 'tps_christmas.unavailable' | t | json }},
+    "terms": {{ 'tps_christmas.terms' | t | json }},
+    "product_heading": {{ 'tps_christmas.product_heading' | t | json }},
+    "product_copy": {{ 'tps_christmas.product_copy' | t | json }},
+    "product_two": {{ 'tps_christmas.product_two' | t | json }},
+    "explore": {{ 'tps_christmas.explore' | t | json }},
+    "cart_heading": {{ 'tps_christmas.cart_heading' | t | json }},
+    "cart_copy": {{ 'tps_christmas.cart_copy' | t | json }},
+    "cart_two": {{ 'tps_christmas.cart_two' | t | json }},
+    "cart_ready": {{ 'tps_christmas.cart_ready' | t | json }},
+    "gift_present": {{ 'tps_christmas.gift_present' | t | json }},
+    "gift_pending": {{ 'tps_christmas.gift_pending' | t | json }},
+    "gift_ineligible": {{ 'tps_christmas.gift_ineligible' | t | json }},
+    "remove": {{ 'tps_christmas.remove' | t | json }},
+    "existing_gift": {{ 'tps_christmas.existing_gift' | t | json }},
+    "empty": {{ 'tps_christmas.empty' | t | json }},
+    "browse": {{ 'tps_christmas.browse' | t | json }},
+    "gift_add": {{ 'tps_christmas.gift_add' | t | json }},
+    "availability": {{ 'tps_christmas.availability' | t | json }},
+    "empty_gifts": {{ 'tps_christmas.empty_gifts' | t | json }},
+    "cart_changed": {{ 'tps_christmas.cart_changed' | t | json }},
+    "corner_terms": {{ 'tps_christmas.corner_terms' | t | json }},
+    "mode": {{ 'tps_christmas.mode' | t | json }},
+    "rating_note": {{ 'tps_christmas.rating_note' | t | json }}
+  }
+}
+</script>

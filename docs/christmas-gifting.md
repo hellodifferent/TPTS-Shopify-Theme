@@ -1,0 +1,46 @@
+# Christmas gifting UX
+
+Branch: `feature/christmas-gifting-ux`, based on main `205497ebc5edbee3e55f2236088d6eba72df39cb`.
+
+## Offers
+
+- One eligible play set: one free Mini Play Blocks or Quilted Play Mat gift.
+- Two eligible play sets: 20% off the two sets, with the same single free gift.
+- Bouclé Play Corner: one existing bundle product, $420, advertised saving $140 against $560. Excluded from the other two offers.
+
+The curated eligible list contains the six play-set families and their colours. Ball pits, Mini Play Blocks and play mats are not qualifying sets. Unavailable colours are omitted from the builder. Products resolve through Shopify's current-market resource settings. This first campaign is AUD only.
+
+## Included
+
+- `page.christmas-gifting` template and section, three offer cards and a simple set/colour/gift builder.
+- Product callout between the pack/variant choices and purchase controls, linking to the builder with the current product selected.
+- Gift selection in the cart drawer and full cart. Existing gift choices are preserved. Removing qualifying sets leaves an explicit message and a remove-gift control, never an automatic removal of paid merchandise.
+- Multi-item Ajax add, duplicate set quantities combined, current-cart gift check, shared request lock, stock/error handling and existing cart refresh events.
+- Theme settings for campaign visibility, page link, eligible sets, gifts, bundle and readiness. All content is translated through locale keys.
+
+## Before a storefront trial
+
+Theme changes must go through GitHub. Connect this branch to a separate unpublished theme. Do not change the live theme or main branch to preview it. Create a Shopify page with handle `christmas-gifting` and assign the `christmas-gifting` template when ready to make it accessible in that preview.
+
+Campaign visibility is on in this branch to review the widgets. **Enable offer add-to-cart is off.** The builder can be explored, but offer actions say Coming soon. Keep that off until the actual Shopify automatic discounts are configured and verified. Frontend properties never make an item free.
+
+The merchant needs automatic discount rules that:
+
+1. Give one configured gift per order only with an eligible set.
+2. Apply 20% to two qualifying play sets, including two of the same variant.
+3. Allow the free gift and two-set saving to combine.
+4. Exclude the Play Corner and other non-eligible products.
+5. Recalculate correctly after quantities change or sets are removed.
+
+Check Shopify discount combination support for these exact rules before enabling. Test checkout and cart totals with a gift plus two sets, an existing paid gift product, duplicate sets, quantity removal, sold-out stock, and the Play Corner in a mixed cart. The existing Mini Play Blocks pair offer remains $180 and needs a stacking test as well. The builder total covers the selected sets and assumes the configured campaign; checkout remains the source of truth. It does not claim the gift or saving is applied without evidence.
+
+## Catalog issue to resolve
+
+The existing draft `boucle-soft-play-ball-pit-set` is $420 but its compare-at price is **$690**, not the **$560** implied by the supplied $140 saving. Confirm and correct that catalog price before launch. It also has no featured image; the offer card currently uses photos of its two component products. The bundle remains draft and its link is unavailable until Shopify exposes an available product and offer readiness is enabled.
+
+## Verification
+
+- `node --test tests/christmas-gifting.cjs`
+- `node --check assets/tps-christmas.js`
+- Shopify Liquid/theme validation on all changed theme files.
+- Local Liquid-rendered page and components preview uses the same section/snippets, styles and JavaScript with catalog snapshots. This validates responsive layout and UI logic; it does not replace a Shopify checkout test.
