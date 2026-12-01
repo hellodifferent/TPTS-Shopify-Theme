@@ -1,11 +1,5 @@
 {
   "sections": {
-    "scrolling_banner_73cFJz": {
-      "type": "tps-christmas-bundles",
-      "settings": {
-        "sets": "soft-play-all"
-      }
-    },
     "tps_split_hero_Kp4TqE": {
       "type": "tps-split-hero",
       "blocks": {
@@ -1546,11 +1540,18 @@
         "padding_top": 8,
         "padding_bottom": 56
       }
+    },
+    "tps_christmas_bundles": {
+      "type": "tps-christmas-bundles",
+      "name": "Christmas bundles",
+      "settings": {
+        "sets": "soft-play-all"
+      }
     }
   },
   "order": [
+    "tps_christmas_bundles",
     "tps_split_hero_Kp4TqE",
-    "scrolling_banner_73cFJz",
     "16359276425da8ce46",
     "cross_page_promos_RYBAir",
     "collection_slider_9Rd7Fi",
