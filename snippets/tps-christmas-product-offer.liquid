@@ -26,10 +26,11 @@
   {%- if blocks_gift or mat_gift -%}
     {%- assign gifting_url = settings.tps_christmas_url | default: '/pages/christmas-gifting' -%}
     <div class="tps-christmas-pdp not-in-quickbuy">
+      <h3 class="tps-christmas-pdp__heading">{{ 'tps_christmas.product_gift_heading' | t }}</h3>
+      <p class="tps-christmas-pdp__intro">{{ 'tps_christmas.product_gift_intro' | t }}</p>
       <details class="tps-christmas-inline">
         <summary class="tps-christmas-pdp__cta">
-          <span class="tps-christmas-pdp__thumbnails" aria-hidden="true">{% if blocks_gift.featured_image %}{{ blocks_gift.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}{% if mat_gift.featured_image %}{{ mat_gift.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}</span>
-          <span class="tps-christmas-pdp__label"><strong>{{ 'tps_christmas.product_cta' | t }}</strong><span data-product-gift-label>{{ 'tps_christmas.gift_blocks' | t }} {{ 'tps_christmas.gift_or' | t }} {{ 'tps_christmas.gift_mat' | t }}</span></span>
+          <span class="tps-christmas-pdp__label"><strong>{{ 'tps_christmas.product_cta' | t }}</strong><span data-product-gift-label hidden></span></span>
           <svg class="tps-christmas-pdp__arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.2"/></svg>
         </summary>
         <tps-christmas-selector class="tps-christmas-inline-choices" data-mode="product">

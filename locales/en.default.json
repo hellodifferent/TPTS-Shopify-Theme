@@ -703,8 +703,8 @@
     "product_copy": "Receive Mini Play Blocks or a Quilted Play Mat with this play set. Choose your gift here.",
     "product_two": "Choosing two play sets? Save 20% and still receive your gift.",
     "explore": "Explore Christmas gifting",
-    "cart_heading": "A little Christmas extra",
-    "cart_copy": "Your play set qualifies for a gift. Choose one below.",
+    "cart_heading": "A little Christmas gift from us",
+    "cart_copy": "Mini Play Blocks or a Quilted Play Mat, free with your play set.",
     "cart_two": "Choosing a second play set? Enjoy 20% off both, plus your gift.",
     "cart_ready": "Two play sets, one lovely gift. Your offer is calculated at checkout.",
     "gift_present": "Your Christmas gift is in the cart. One gift per order.",
@@ -753,9 +753,9 @@
     "second_choose": "Choose a set below",
     "second_remove": "Remove second set",
     "second_pending": "Choose your second set to see the 20% saving.",
-    "product_cta": "Choose your free Christmas gift",
+    "product_cta": "Choose your free gift",
     "product_bundle_cta": "Save 20% with 2 play sets + your free gift",
-    "inline_hint": "Choose a gift and colour, then add your play set to the cart.",
+    "inline_hint": "Choose your gift and colour below.",
     "inline_selected": "Your gift will be added with this play set.",
     "inline_clear": "Continue without a gift",
     "inline_soon": "Christmas gifts are coming soon. Clear your gift choice to add this play set.",
@@ -789,6 +789,8 @@
     "bundle_price": "Bundle total",
     "change_offer": "Change offer",
     "change_set": "Change set",
-    "add_set": "ADD TO BUNDLE"
+    "add_set": "ADD TO BUNDLE",
+    "product_gift_heading": "A little Christmas gift from us",
+    "product_gift_intro": "Receive a free set of Mini Play Blocks or a Quilted Play Mat with selected soft play sets. Our gift to you this Christmas."
   }
 }

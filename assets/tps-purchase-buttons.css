@@ -10,3 +10,24 @@
    color: #fff !important;
  }
 }
+
+.tps-collection-action .btn[name="add"],
+.product-block .btn[name="add"],
+.tps-cart-drawer .btn[name="add"],
+.tps-cart-quick-add__link,
+.tps-christmas-cart .tps-christmas-button[data-action="add"] {
+  background-color: #fff !important;
+  border-color: #ddd !important;
+  color: #171717 !important;
+}
+@media (hover: hover) {
+ .tps-collection-action .btn[name="add"]:hover,
+ .product-block .btn[name="add"]:hover,
+ .tps-cart-drawer .btn[name="add"]:hover,
+ .tps-cart-quick-add__link:hover,
+ .tps-christmas-cart .tps-christmas-button[data-action="add"]:hover {
+   background-color: #f7f5f1 !important;
+   border-color: #ccc !important;
+   color: #171717 !important;
+ }
+}

@@ -71,3 +71,8 @@ Christmas-page Reviews suppression targets the whole Judge.me floating widget, i
 
 
 The offer list stays fully visible after selection; choosing an offer smooth-scrolls to its matching section. Mobile list headings are reduced by 20%. Set controls read ADD TO BUNDLE. Original totals include the free gift's selected variant value (lowest available gift value before choosing), while payable totals exclude the gift. The checkout-pricing note appears only in the bottom terms beneath Add to Cart. Purchase buttons across the theme and drawer Checkout use announcement burgundy #8D0A07.
+
+
+The paid Blocks + Mat offer reuses the set grid's product cards, image aspect ratio, collection title size, component price and colour swatches. The purchase summary occupies the third desktop column and spans the grid below both cards on mobile.
+
+The product gift block introduces the promotion with a native serif heading and explanatory copy before the inline chooser. The cart offer begins as a compact disclosure; expanding it shows horizontal gift rows and colour swatches, preserving its open state while choosing. Card purchase controls in collections and drawer recommendations are white again. Main product/bundle Add to Cart and drawer Checkout remain burgundy.

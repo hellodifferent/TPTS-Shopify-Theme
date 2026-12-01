@@ -14,6 +14,7 @@
   {%- endfor -%}],
   "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "strings": {
+    "product_cta": {{ 'tps_christmas.product_cta' | t | json }},
     "change_offer": {{ 'tps_christmas.change_offer' | t | json }},
     "change_set": {{ 'tps_christmas.change_set' | t | json }},
     "add_set": {{ 'tps_christmas.add_set' | t | json }},
