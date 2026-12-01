@@ -213,12 +213,12 @@ tps-christmas-selector .tps-christmas-family-card .tps-christmas-swatch { width:
 
 /* Centred festive hero, using the supplied wreath-and-bow artwork. */
 .tps-christmas-content { max-width: 1296px; margin: 0 auto; padding: 0 28px 40px; }
-.tps-christmas-hero { position: relative; isolation: isolate; overflow: hidden; display: block; padding: 36px 28px 28px; margin: 0 0 48px; text-align: center; background: #fffaf6; }
+.tps-christmas-hero { position: relative; isolation: isolate; overflow: hidden; display: block; padding: 68px 28px 20px; margin: 0 0 36px; text-align: center; background: #fffaf6; }
 .tps-christmas-hero__copy { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
 .tps-christmas-page .tps-christmas-hero h1 { margin: 0 0 18px; font-family: 'TPS Prata', 'Prata', serif; font-weight: 400; font-style: normal; font-synthesis: none; color: #293827; font-size: clamp(38px, 4.3vw, 62px); line-height: 1.08; letter-spacing: -.025em; }
 .tps-christmas-hero__copy p { max-width: 800px; margin: 0 auto; color: #5c554d; font-size: 15px; line-height: 1.65; }
 .tps-christmas-hero__copy p span { display: block; }
-.tps-christmas-hero__stars { position: absolute; top: 54px; display: block; width: 55px; height: 65px; color: #b79a66; pointer-events: none; }
+.tps-christmas-hero__stars { position: absolute; top: 86px; display: block; width: 55px; height: 65px; color: #b79a66; pointer-events: none; }
 .tps-christmas-hero__stars svg { position: absolute; width: 15px; height: 15px; }
 .tps-christmas-hero__stars svg:first-child { top: 0; width: 10px; height: 10px; }
 .tps-christmas-hero__stars svg:last-child { bottom: 0; }
@@ -232,11 +232,11 @@ tps-christmas-selector .tps-christmas-family-card .tps-christmas-swatch { width:
 }
 @media (max-width: 767px) {
  .tps-christmas-content { padding: 0 22px 28px; }
- .tps-christmas-hero { padding: 28px 22px 24px; margin-bottom: 30px; }
+ .tps-christmas-hero { padding: 44px 22px 20px; margin-bottom: 24px; }
  .tps-christmas-page .tps-christmas-hero h1 { font-size: clamp(32px, 8vw, 42px); margin-bottom: 14px; }
  .tps-christmas-hero__copy p { max-width: 460px; font-size: 13px; line-height: 1.65; }
  .tps-christmas-hero__copy p span { display: inline; }
- .tps-christmas-hero__stars { top: 170px; width: 15px; height: 16px; }
+ .tps-christmas-hero__stars { top: 192px; width: 15px; height: 16px; }
  .tps-christmas-hero__stars svg:last-child { display: none; }
  .tps-christmas-hero__stars--left { left: 20%; }
  .tps-christmas-hero__stars--right { right: 20%; }
@@ -305,8 +305,8 @@ tps-christmas-selector .tps-christmas-pending { font-size: 11px; margin-bottom: 
  .tps-christmas-family-card .tps-christmas-swatch__dot { width: 21px; height: 21px; }
 }
 
-.tps-christmas-hero__art { width: min(220px, 100%); margin: 20px auto 0; }
+.tps-christmas-hero__art { width: min(220px, 100%); margin: 28px auto 0; }
 .tps-christmas-hero__art img { display: block; width: 100%; height: auto; }
 @media (max-width: 767px) {
- .tps-christmas-hero__art { width: min(180px, 100%); margin: 16px auto 0; }
+ .tps-christmas-hero__art { width: min(180px, 100%); margin: 22px auto 0; }
 }
