@@ -43,6 +43,7 @@
       </div>
     {%- endif -%}
 
+    <div data-merge="christmas-bundle-offer">{% render 'tps-christmas-context', placement: 'cart' %}</div>
     <form action="{{ routes.cart_url }}" method="post" id="cartform" class="cart-form">
       <div class="cart-item-list">
         <div class="cart-item-list__body" data-merge-list="cart-items">
