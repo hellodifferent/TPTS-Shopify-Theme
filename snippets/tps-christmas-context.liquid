@@ -24,7 +24,7 @@
  endif
 %}
 {% if settings.tps_christmas_enabled %}{% if eligible or eligible_count > 0 %}
-<div class="tps-christmas-context" style="background:#f5f0e9;padding:16px;border-radius:6px;margin:12px 0;color:#3c3a38">
+<div data-form-id="{{ form_id }}" class="tps-christmas-context" style="background:#f5f0e9;padding:16px;border-radius:6px;margin:12px 0;color:#3c3a38">
   {% if placement == 'cart' and eligible_count >= 2 %}
     <strong>Double the Play</strong><p>Two eligible sets selected. Preview the 20% offer and choose your Christmas gift.</p>
   {% elsif placement == 'cart' %}
@@ -38,7 +38,7 @@
           {% assign additional = variant.price | times: 0.8 | minus: 0 | round %}
           {% assign existing_saving = existing_price | times: 0.2 | round %}
           {% assign additional = additional | minus: existing_saving %}
-          <div style="display:flex;gap:12px;align-items:center;margin:12px 0">{% if p.featured_image %}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 72 }}{% endif %}<div><strong>{{ p.title | escape }}</strong><br>Estimated {{ additional | money }} more with bundle pricing.<br><a href="{{ p.url }}">View set</a></div></div>
+          <div style="display:flex;gap:12px;align-items:center;margin:12px 0">{% if p.featured_image %}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 72 }}{% endif %}<div><strong>{{ p.title | escape }}</strong><br>Estimated {{ additional | money }} more with bundle pricing.<br><a href="{{ p.url }}">View set</a><div data-xmas-upsell><select aria-label="Choose second set colour">{% for v in p.variants %}{% if v.available %}<option value="{{ v.id }}">{{ v.title | escape }} — {{ v.price | money }}</option>{% endif %}{% endfor %}</select><button type="button" class="btn btn--secondary" data-xmas-add-set>{% if settings.tps_christmas_checkout_ready %}Add second set{% else %}Test add second set{% endif %}</button><p role="status" data-status></p></div></div></div>
           {% break %}
         {% endif %}
       {% endunless %}
@@ -46,9 +46,9 @@
   {% else %}
     <strong>A Christmas gift from us</strong><p>Choose complimentary Mini Play Blocks or a Quilted Play Mat, worth $120, with an eligible set.</p><strong>Double the Play</strong><p>Choose a second set and preview 20% off both.</p>
   {% endif %}
-  <div class="tps-xmas-gift-picker" data-xmas-gift-picker>
+  <div class="tps-xmas-gift-picker" data-xmas-gift-picker data-placement="{{ placement }}">
   <h4>Choose your Christmas gift</h4>
-  {% assign gift_products = settings.tps_christmas_gifts | default: settings.playtime_mini_products %}
+  {% assign gift_products = settings.tps_christmas_gifts %}
   {% if gift_products == blank %}{% assign gift_products = collections.all.products %}{% endif %}
   <div class="tps-xmas-gift-grid">
   {% for g in gift_products %}
@@ -62,9 +62,10 @@
     {% endif %}
   {% endfor %}
   </div>
-  <p data-xmas-gift-status role="status">Select a gift to preview your choice.</p>
+  <p data-xmas-gift-status role="status">Select one gift per order. {% unless settings.tps_christmas_checkout_ready %}Test mode: cart prices remain unchanged until discounts are configured.{% endunless %}</p>
 </div>
+{% if placement == 'product' %}<button type="button" class="btn btn--primary" data-xmas-add-pdp>{% if settings.tps_christmas_checkout_ready %}Add set &amp; gift to cart{% else %}Test set &amp; gift in cart{% endif %}</button>{% endif %}
 <a class="btn btn--secondary" href="{{ routes.root_url }}#christmas-bundles" data-xmas-builder-link {% if placement == 'product' %}data-product-id="{{ product.id }}"{% endif %}>Build your bundle</a>
-  <small style="display:block;margin-top:6px">Preview pricing; discounts must be configured in Shopify.</small>
+  {% unless settings.tps_christmas_checkout_ready %}<small style="display:block;margin-top:6px">Test mode: no discounts are applied by this theme. Do not check out expecting promotional prices.</small>{% endunless %}
 </div>
 {% endif %}{% endif %}
