@@ -1944,5 +1944,39 @@
         "info": "ISO date and time with timezone. This offer ends at midnight Sunday 8 November, Sydney time. Leave blank for no expiry."
       }
     ]
+  },
+  {
+    "name": "Christmas bundles",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "tps_christmas_enabled",
+        "label": "Show Christmas bundle experiences",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "tps_christmas_sets",
+        "label": "Eligible individual Soft Play Sets"
+      },
+      {
+        "type": "product_list",
+        "id": "tps_christmas_gifts",
+        "label": "Eligible Christmas gift products",
+        "limit": 20
+      },
+      {
+        "type": "product",
+        "id": "tps_christmas_corner",
+        "label": "Bouclé Play Corner bundle product"
+      },
+      {
+        "type": "checkbox",
+        "id": "tps_christmas_checkout_ready",
+        "label": "Enable promotional cart additions",
+        "default": false,
+        "info": "Only enable after verifying the 20% discount, one complimentary gift, and exclusions in Shopify checkout."
+      }
+    ]
   }
 ]
