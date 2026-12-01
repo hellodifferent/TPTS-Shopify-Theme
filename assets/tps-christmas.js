@@ -25,6 +25,23 @@
       if (!hasGift && gift) items.push({ id: gift.id, quantity: 1, properties: { _tps_christmas_gift: '1' } });
       return items;
     }
+    static productItems(data, gift, hasGift) {
+      const id = Number(data.get('id'));
+      const quantity = Number(data.get('quantity') || 1);
+      if (!Number.isSafeInteger(id) || id <= 0 || !Number.isSafeInteger(quantity) || quantity < 1) throw new Error('Invalid product');
+      const item = { id, quantity };
+      const properties = {};
+      for (const [key, value] of data.entries()) {
+        const match = key.match(/^properties\[(.+)\]$/);
+        if (match) { if (typeof value !== 'string') throw new Error('Unsupported file property'); properties[match[1]] = value; }
+      }
+      if (Object.keys(properties).length) item.properties = properties;
+      const plan = data.get('selling_plan');
+      if (plan) { const planId = Number(plan); if (!Number.isSafeInteger(planId) || planId <= 0) throw new Error('Invalid selling plan'); item.selling_plan = planId; }
+      const items = [item];
+      if (!hasGift && gift?.available) items.push({ id: gift.id, quantity: 1, properties: { _tps_christmas_gift: '1' } });
+      return items;
+    }
     connectedCallback() {
       if (this.controller) return;
       this.config = JSON.parse(this.querySelector('[data-christmas-config]').textContent);
@@ -46,12 +63,17 @@
       if (this.mode === 'builder' && parameters.get('sets') === '2') { this.count = 2; this.activeSlot = 1; }
       this.selections[0] = this.sets.find((product) => product.handle === requested) || this.sets.find((product) => product.handle === 'explorer') || this.sets[0];
       this.selections[1] = null;
+      if (this.mode === 'product') {
+        this.form = this.closest('form');
+        this.paymentStates = new Map();
+        this.form?.addEventListener('submit', (event) => this.handleProductSubmit(event), { ...options, capture: true });
+      }
       this.addEventListener('change', (event) => this.change(event), options);
       this.addEventListener('click', (event) => {
         const button = event.target.closest('[data-action]');
         if (button?.dataset.action === 'add') this.add();
         if (button?.dataset.action === 'remove') this.removeGift();
-        if (['colour', 'gift', 'slot', 'set', 'preview-colour', 'add-second', 'remove-second'].includes(button?.dataset.action)) this.choose(button);
+        if (['clear-gift', 'colour', 'gift', 'slot', 'set', 'preview-colour', 'add-second', 'remove-second'].includes(button?.dataset.action)) this.choose(button);
       }, options);
       document.addEventListener('click', (event) => {
         const link = event.target.closest('[data-christmas-mode]');
@@ -66,7 +88,10 @@
         else window.addEventListener('load', scrollToGift, { ...options, once: true });
       }
     }
-    disconnectedCallback() { this.controller?.abort(); this.controller = null; }
+    disconnectedCallback() {
+      this.controller?.abort(); this.controller = null;
+      this.paymentStates?.forEach((hidden, element) => { element.hidden = hidden; });
+    }
     money(amount) { return new Intl.NumberFormat(document.documentElement.lang || 'en-AU', { style: 'currency', currency: this.config.currency || 'AUD', maximumFractionDigits: amount % 100 ? 2 : 0 }).format(amount / 100); }
     async loadCart() {
       const request = (this.request || 0) + 1;
@@ -113,7 +138,7 @@
     choose(button) {
       if (this.busy) return;
       let nextFocus = button.dataset.focus;
-      if (button.dataset.action === 'add-second') {
+      if (button.dataset.action === 'clear-gift') { this.giftId = ''; } else if (button.dataset.action === 'add-second') {
         this.count = 2;
         this.activeSlot = 1;
       } else if (button.dataset.action === 'remove-second') {
@@ -142,6 +167,7 @@
       this.message = '';
       this.render();
       Array.from(this.ui.querySelectorAll('[data-focus]')).find((item) => item.dataset.focus === nextFocus)?.focus();
+      if (this.mode === 'product' && button.dataset.action === 'clear-gift') this.closest('details')?.querySelector('summary')?.focus();
     }
     selectionSlots() {
       const s = this.config.strings;
@@ -187,6 +213,7 @@
     render() {
       const s = this.config.strings;
       const state = this.state;
+      if (this.mode === 'product' && state.gift) this.giftId = '';
       const focus = document.activeElement;
       const focusedField = this.contains(focus) ? focus.dataset.field : null;
       const focusedIndex = focus?.dataset?.index;
@@ -199,16 +226,18 @@
       if (this.mode === 'cart' && (!this.cart || (!state.count && !state.gift))) { this.ui.innerHTML = ''; return; }
       const ready = this.config.ready && this.cart && !this.busy;
       const giftSection = state.gift
-        ? `<p class="tps-christmas-gift-note">${esc(!state.count && this.mode === 'cart' ? s.gift_ineligible : state.gift.final_line_price === 0 ? s.gift_present : s.gift_pending)}</p>${state.gift.properties?._tps_christmas_gift === '1' ? `<button type="button" class="tps-christmas-text-button" data-action="remove"${this.busy ? ' disabled' : ''}>${esc(s.remove)}</button>` : ''}`
+        ? `<p class="tps-christmas-gift-note">${esc(!state.count && this.mode === 'cart' ? s.gift_ineligible : state.gift.final_line_price === 0 ? s.gift_present : s.gift_pending)}</p>${this.mode !== 'product' && state.gift.properties?._tps_christmas_gift === '1' ? `<button type="button" class="tps-christmas-text-button" data-action="remove"${this.busy ? ' disabled' : ''}>${esc(s.remove)}</button>` : ''}`
         : this.giftPicker();
       const chosenSets = this.selections.slice(0, this.count).filter(Boolean);
       const canAdd = ready && (state.gift || this.gift) && (this.mode === 'builder' ? chosenSets.length === this.count : state.count > 0);
       let html = '';
-      if (this.mode === 'builder') {
+      if (this.mode === 'product') {
+        html = `<p class="tps-christmas-inline-hint">${esc(s.inline_hint)}</p>${giftSection}${this.giftId ? `<p class="tps-christmas-inline-selected">${esc(this.config.ready ? s.inline_selected : s.inline_soon)}</p><button type="button" class="tps-christmas-text-button" data-action="clear-gift" data-focus="clear-gift">${esc(s.inline_clear)}</button>` : ''}`;
+      } else if (this.mode === 'builder') {
         const amounts = ChristmasSelector.total(chosenSets.map((product) => this.selectedVariant(product).price));
-        html = `<div class="tps-christmas-build-grid"><section class="tps-christmas-stage tps-christmas-stage--sets" aria-label="${esc(s.stage_sets)}"><header class="tps-christmas-stage__header"><span class="tps-christmas-step" aria-hidden="true">01</span><div><h3>${esc(s.stage_sets)}</h3><p>${esc(s.stage_sets_copy)}</p></div></header>${this.selectionSlots()}${this.setGrid()}</section>
-        <div class="tps-christmas-sidebar"><section id="ChristmasGift" class="tps-christmas-stage tps-christmas-stage--gift" aria-label="${esc(s.gift)}"><header class="tps-christmas-stage__header"><span class="tps-christmas-step" aria-hidden="true">02</span><div><h3>${esc(s.gift)}</h3><p>${esc(s.gift_copy)}</p></div></header>${giftSection}</section>
-        <section class="tps-christmas-stage tps-christmas-summary" aria-label="${esc(s.stage_review)}"><header class="tps-christmas-stage__header"><span class="tps-christmas-step" aria-hidden="true">03</span><h3>${esc(s.stage_review)}</h3></header>
+        html = `<div class="tps-christmas-build-grid"><section class="tps-christmas-stage tps-christmas-stage--sets" aria-label="${esc(s.stage_sets)}">${this.selectionSlots()}${this.setGrid()}</section>
+        <div class="tps-christmas-sidebar"><section id="ChristmasGift" class="tps-christmas-stage tps-christmas-stage--gift" aria-label="${esc(s.gift)}"><header class="tps-christmas-stage__header"><div><h3>${esc(s.builder_gift_title)}</h3><p>${esc(s.gift_copy)}</p></div></header>${giftSection}</section>
+        <section class="tps-christmas-stage tps-christmas-summary" aria-label="${esc(s.stage_review)}"><header class="tps-christmas-stage__header"><h3>${esc(s.builder_summary_title)}</h3></header>
         ${this.count === 2 && chosenSets.length < 2 ? `<p class="tps-christmas-pending" role="status">${esc(s.second_pending)}</p>` : ''}
         <dl><div><dt>${esc(s.subtotal)}</dt><dd>${esc(this.money(amounts.subtotal))}</dd></div>${amounts.saving ? `<div><dt>${esc(s.saving)}</dt><dd>-${esc(this.money(amounts.saving))}</dd></div>` : ''}<div class="tps-christmas-total"><dt>${esc(s.total)}</dt><dd>${esc(this.money(amounts.total))}</dd></div></dl><small>${esc(s.estimate)}</small>
         <button type="button" class="tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.add : s.soon)}</button></section></div></div>`;
@@ -218,8 +247,64 @@
         ${state.count === 1 ? `<a class="tps-christmas-cart__more" href="${esc(this.getAttribute('data-gifting-url') || `${this.root}pages/christmas-gifting`)}#ChristmasBuilder">${esc(s.cart_two)}</a>` : ''}`;
       }
       this.ui.innerHTML = `${html}<p class="tps-christmas-status" role="status" aria-live="polite">${esc(this.message || '')}</p>`;
+      if (this.mode === 'product') this.updateProductPayments();
       if (focusKey) Array.from(this.ui.querySelectorAll('[data-focus]')).find((item) => item.dataset.focus === focusKey)?.focus();
       if (focusedField) this.ui.querySelector(`[data-field="${focusedField}"]${focusedIndex == null ? '' : `[data-index="${focusedIndex}"]`}${focusedField === 'count' ? `[value="${focusedValue}"]` : ''}`)?.focus();
+    }
+    updateProductPayments() {
+      if (!this.form) return;
+      const selected = !!this.giftId || !!this.state.gift;
+      this.form.querySelectorAll('.product-dynamic-payment-button').forEach((element) => {
+        if (selected) { if (!this.paymentStates.has(element)) this.paymentStates.set(element, element.hidden); element.hidden = true; }
+        else if (this.paymentStates.has(element)) { element.hidden = this.paymentStates.get(element); this.paymentStates.delete(element); }
+      });
+      const label = this.closest('details')?.querySelector('[data-product-gift-label]');
+      const product = this.config.gifts.find((choice) => choice.variants.some((variant) => String(variant.id) === this.giftId));
+      if (label) label.textContent = product?.title || `${this.config.strings.gift_blocks} ${this.config.strings.gift_or} ${this.config.strings.gift_mat}`;
+    }
+    handleProductSubmit(event) {
+      if (!this.giftId) return;
+      event.preventDefault(); event.stopImmediatePropagation();
+      return this.addWithProduct();
+    }
+    async addWithProduct() {
+      if (this.busy || ChristmasSelector.mutating || !this.form) return;
+      if (!this.config.ready) { this.message = this.config.strings.inline_soon; this.render(); return; }
+      if (!this.form.reportValidity()) return;
+      const button = this.form.querySelector('[name="add"]');
+      if (button?.disabled || button?.getAttribute('aria-disabled') === 'true') return;
+      this.busy = true; ChristmasSelector.mutating = true;
+      const previousDisabled = button?.getAttribute('aria-disabled');
+      button?.setAttribute('aria-disabled', 'true'); button?.classList.add('is-loading');
+      this.message = ''; this.render();
+      let attempted = false;
+      try {
+        const response = await fetch(`${this.root}cart.js`);
+        if (!response.ok) throw new Error();
+        this.cart = await response.json();
+        if (this.cart.currency !== 'AUD' || !this.gift) throw new Error();
+        const items = ChristmasSelector.productItems(new FormData(this.form), this.gift, !!this.state.gift);
+        if (!this.config.sets.some((choice) => choice.variants.some((variant) => variant.id === items[0].id))) throw new Error();
+        attempted = true;
+        const added = await fetch(`${this.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items }) });
+        const result = await added.json();
+        if (!added.ok) throw new Error(typeof result.description === 'string' ? result.description : this.config.strings.error);
+        this.message = this.config.strings.added;
+        document.dispatchEvent(new CustomEvent('on:cart:change', { bubbles: true }));
+        this.dispatchEvent(new CustomEvent('on:cart:add', { bubbles: true, detail: { variantId: items[0].id } }));
+        if (document.querySelector('cart-drawer')) document.dispatchEvent(new CustomEvent('dispatch:cart-drawer:open', { detail: { opener: button } }));
+        else location.assign(this.config.cartUrl);
+      } catch (error) {
+        this.message = attempted ? error.message || this.config.strings.error : this.config.strings.error;
+        if (attempted) document.dispatchEvent(new CustomEvent('on:cart:change', { bubbles: true }));
+        this.dispatchEvent(new CustomEvent('on:cart:error', { bubbles: true, detail: { error: this.message } }));
+        const details = this.closest('details'); if (details) details.open = true;
+      } finally {
+        this.busy = false; ChristmasSelector.mutating = false;
+        button?.classList.remove('is-loading');
+        if (previousDisabled === null) button?.removeAttribute('aria-disabled'); else if (button) button.setAttribute('aria-disabled', previousDisabled);
+        if (this.isConnected) this.render();
+      }
     }
     async add() {
       if (!this.config.ready || this.busy || ChristmasSelector.mutating || !this.cart) return;

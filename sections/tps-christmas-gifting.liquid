@@ -9,15 +9,10 @@
     </div>
   </header>
   <div class="tps-christmas-content">
-  <div class="tps-christmas-offers">
-    <article><h2>{{ 'tps_christmas.one' | t }}</h2><p>{{ 'tps_christmas.one_copy' | t }}</p><a href="#ChristmasBuilder">{{ 'tps_christmas.choose_one' | t }} <span aria-hidden="true">↓</span></a></article>
-    <article><h2>{{ 'tps_christmas.two' | t }}</h2><p>{{ 'tps_christmas.two_copy' | t }}</p><a href="#ChristmasBuilder" data-christmas-mode="2">{{ 'tps_christmas.choose_two' | t }} <span aria-hidden="true">↓</span></a></article>
-    <article class="tps-christmas-corner"><h2>{{ 'tps_christmas.corner' | t }}</h2><p>{{ 'tps_christmas.corner_copy' | t }}</p><p class="tps-christmas-corner__price">{{ 'tps_christmas.corner_price' | t }} <s>{{ 'tps_christmas.corner_original' | t }}</s><span>{{ 'tps_christmas.corner_saving' | t }}</span></p>
-      {% assign corner = settings.tps_christmas_corner %}
-      {% if corner.available and settings.tps_christmas_checkout_ready and cart.currency.iso_code == 'AUD' %}<a href="{{ corner.url }}">{{ 'tps_christmas.corner_link' | t }} →</a>{% else %}<span class="tps-christmas-muted">{{ 'tps_christmas.soon' | t }}</span>{% endif %}
-      <small>{{ 'tps_christmas.corner_terms' | t }}</small>
-    </article>
-  </div>
+  <section class="tps-christmas-editorial" aria-label="{{ 'tps_christmas.one' | t }}">
+    <div class="tps-christmas-editorial__image">{% assign gift_photo = all_products['mini-play-blocks-pink-blossom'] %}{% if gift_photo.featured_image %}{{ gift_photo.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: gift_photo.title }}{% endif %}</div>
+    <div class="tps-christmas-editorial__copy"><h2>{{ 'tps_christmas.one' | t }}</h2><p>{{ 'tps_christmas.one_copy' | t }}</p><h3>{{ 'tps_christmas.editorial_two' | t }}</h3><p>{{ 'tps_christmas.two_copy' | t }}</p><a class="tps-christmas-editorial__link" href="#ChristmasBuilder">{{ 'tps_christmas.editorial_link' | t }} <span aria-hidden="true">↓</span></a><a class="tps-christmas-editorial__alternative" href="#ChristmasCorner">{{ 'tps_christmas.corner_jump' | t }}</a></div>
+  </section>
   <div class="tps-christmas-builder" id="ChristmasBuilder">
     <header><h2>{{ 'tps_christmas.build' | t }}</h2><p>{{ 'tps_christmas.build_copy' | t }}</p></header>
     <tps-christmas-selector data-mode="builder">
@@ -26,6 +21,10 @@
       <noscript><a href="{{ routes.all_products_collection_url }}">{{ 'tps_christmas.browse' | t }}</a></noscript>
     </tps-christmas-selector>
   </div>
+  <section class="tps-christmas-editorial tps-christmas-editorial--corner" id="ChristmasCorner" aria-label="{{ 'tps_christmas.corner' | t }}">
+    <div class="tps-christmas-corner-photos">{% assign corner_set = all_products['boucle-soft-play-set'] %}{% assign corner_pit = all_products['boucle-ball-pit'] %}{% if corner_set.featured_image %}{{ corner_set.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: corner_set.title }}{% endif %}{% if corner_pit.featured_image %}{{ corner_pit.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: corner_pit.title }}{% endif %}</div>
+    <div class="tps-christmas-editorial__copy"><h2>{{ 'tps_christmas.corner' | t }}</h2><p>{{ 'tps_christmas.corner_copy' | t }}</p><p class="tps-christmas-corner__price">{{ 'tps_christmas.corner_price' | t }} <s>{{ 'tps_christmas.corner_original' | t }}</s> <span>{{ 'tps_christmas.corner_saving' | t }}</span></p>{% assign corner = settings.tps_christmas_corner %}{% if corner.available and settings.tps_christmas_checkout_ready and cart.currency.iso_code == 'AUD' %}<a class="tps-christmas-editorial__link" href="{{ corner.url }}">{{ 'tps_christmas.corner_link' | t }} →</a>{% else %}<span class="tps-christmas-muted">{{ 'tps_christmas.soon' | t }}</span>{% endif %}<small>{{ 'tps_christmas.corner_terms' | t }}</small></div>
+  </section>
   <p class="tps-christmas-terms">{{ 'tps_christmas.terms' | t }}</p>
   </div>
 </section>

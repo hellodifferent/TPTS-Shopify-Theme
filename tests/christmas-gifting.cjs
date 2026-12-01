@@ -202,3 +202,63 @@ test('an empty second slot accepts a colour preview without assigning it early',
   element.choose({ dataset: { action: 'set' }, value: second.handle });
   assert.equal(element.selections[1], second); assert.equal(element.selections[0], first);
 });
+function productHarness() {
+  const h = harness();
+  const attributes = new Map();
+  const button = { getAttribute: (key) => attributes.get(key) ?? null, setAttribute: (key,value) => attributes.set(key,value), removeAttribute: (key) => attributes.delete(key), classList: { add() {}, remove() {} } };
+  h.context.FormData = class { constructor(form) { return form.data; } };
+  Object.assign(h.element, { mode: 'product', form: { data: new Map([['id','101'],['quantity','1']]), reportValidity: () => true, querySelector: () => button }, closest: () => null, dispatchEvent: (event) => h.events.push(event.type) });
+  return { ...h, attributes, button };
+}
+test('product payload preserves quantity and custom properties, with one gift', () => {
+  const { Selector, gift } = harness();
+  const items = Selector.productItems(new Map([['id','101'],['quantity','3'],['properties[Name]','Avery'],['selling_plan','123']]), gift, false);
+  assert.deepEqual(plain(items), [{ id:101, quantity:3, properties:{Name:'Avery'}, selling_plan:123 }, { id:201, quantity:1, properties:{_tps_christmas_gift:'1'} }]);
+  assert.equal(Selector.productItems(new Map([['id','101']]), gift, true).length, 1);
+  assert.throws(() => Selector.productItems(new Map([['id','101'],['quantity','0']]), gift, false));
+});
+test('without a chosen gift, the normal product form is not intercepted', async () => {
+  const { element, requests } = productHarness(); element.giftId='';
+  let prevented=false; await element.handleProductSubmit({preventDefault(){prevented=true;}, stopImmediatePropagation(){prevented=true;}});
+  assert.equal(prevented,false); assert.equal(requests.length,0);
+});
+test('inline selection adds current product and gift in exactly one cart request', async () => {
+  const { element, requests, events, attributes } = productHarness();
+  element.form.data.set('quantity','2');
+  let prevented=false; await element.handleProductSubmit({preventDefault(){prevented=true;},stopImmediatePropagation(){}});
+  assert.equal(prevented,true); assert.equal(requests.length,2);
+  assert.deepEqual(requests[1].body.items,[{id:101,quantity:2},{id:201,quantity:1,properties:{_tps_christmas_gift:'1'}}]);
+  assert.ok(events.includes('on:cart:add')); assert.equal(attributes.has('aria-disabled'),false);
+});
+test('inline submit reads the current variant, not the initially selected variant', async () => {
+  const { element, config, requests } = productHarness(); config.sets[0].variants.push({id:102,price:46000,available:true}); element.form.data.set('id','102');
+  await element.addWithProduct(); assert.equal(requests[1].body.items[0].id,102);
+});
+test('inline submit keeps an existing gift and does not add a second one', async () => {
+  const { element, context, requests } = productHarness();
+  context.fetch=async (url,options)=>{requests.push({url,body:options?.body&&JSON.parse(options.body)});return {ok:true,json:async()=>({currency:'AUD',items:[{variant_id:201,final_line_price:0,properties:{_tps_christmas_gift:'1'}}]})};};
+  await element.addWithProduct(); assert.equal(requests[1].body.items.length,1);
+});
+test('inline offer readiness prevents adding an undiscounted gift', async () => {
+  const { element, config, requests } = productHarness();config.ready=false;config.strings.inline_soon='Coming soon';
+  await element.addWithProduct();assert.equal(requests.length,0);assert.equal(element.message,'Coming soon');
+});
+test('inline stock errors preserve gift selection and restore product controls', async () => {
+  const { element, context, attributes, Selector } = productHarness();
+  context.fetch=async(url)=>({ok:url.endsWith('cart.js'),json:async()=>url.endsWith('cart.js')?{currency:'AUD',items:[]}:{description:'This gift is sold out'}});
+  await element.addWithProduct();assert.equal(element.giftId,'201');assert.equal(element.message,'This gift is sold out');assert.equal(element.busy,false);assert.equal(Selector.mutating,false);assert.equal(attributes.has('aria-disabled'),false);
+});
+test('express buttons hide for a selected gift and restore their previous visibility', () => {
+  const { element } = productHarness();const first={hidden:false},second={hidden:true};element.paymentStates=new Map();element.form.querySelectorAll=()=>[first,second];
+  element.updateProductPayments();assert.equal(first.hidden,true);assert.equal(second.hidden,true);
+  element.giftId='';element.updateProductPayments();assert.equal(first.hidden,false);assert.equal(second.hidden,true);
+});
+test('double-clicking product Add to Cart makes one set-and-gift request', async () => {
+  const { element, requests } = productHarness();
+  await Promise.all([element.addWithProduct(),element.addWithProduct()]);
+  assert.equal(requests.filter(request=>request.url.endsWith('/cart/add.js')).length,1);
+});
+test('an in-flight native product submission cannot be submitted again with a gift', async () => {
+  const { element, requests, attributes } = productHarness();attributes.set('aria-disabled','true');
+  await element.addWithProduct();assert.equal(requests.length,0);assert.equal(attributes.get('aria-disabled'),'true');
+});

@@ -13,6 +13,15 @@
   {%- endfor -%}],
   "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "strings": {
+    "gift_or": {{ 'tps_christmas.gift_or' | t | json }},
+    "inline_hint": {{ 'tps_christmas.inline_hint' | t | json }},
+    "inline_selected": {{ 'tps_christmas.inline_selected' | t | json }},
+    "inline_clear": {{ 'tps_christmas.inline_clear' | t | json }},
+    "inline_soon": {{ 'tps_christmas.inline_soon' | t | json }},
+    "gift_select_prompt": {{ 'tps_christmas.gift_select_prompt' | t | json }},
+    "builder_gift_title": {{ 'tps_christmas.builder_gift_title' | t | json }},
+    "builder_summary_title": {{ 'tps_christmas.builder_summary_title' | t | json }},
+
     "stage_sets": {{ 'tps_christmas.stage_sets' | t | json }},
     "stage_sets_copy": {{ 'tps_christmas.stage_sets_copy' | t | json }},
     "stage_review": {{ 'tps_christmas.stage_review' | t | json }},

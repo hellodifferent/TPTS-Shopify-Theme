@@ -25,16 +25,19 @@
 {%- if settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' and eligible_ids contains product.id and product.handle != 'boucle-soft-play-ball-pit-set' -%}
   {%- if blocks_gift or mat_gift -%}
     {%- assign gifting_url = settings.tps_christmas_url | default: '/pages/christmas-gifting' -%}
-    <aside class="tps-christmas-pdp">
-      <a class="tps-christmas-pdp__cta" href="{{ gifting_url }}?set={{ product.handle | url_encode }}#ChristmasGift">
-        <span class="tps-christmas-pdp__thumbnails" aria-hidden="true">
-          {% if blocks_gift.featured_image %}{{ blocks_gift.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
-          {% if mat_gift.featured_image %}{{ mat_gift.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
-        </span>
-        <span class="tps-christmas-pdp__label"><strong>{{ 'tps_christmas.product_cta' | t }}</strong><span>{% if blocks_gift %}{{ 'tps_christmas.gift_blocks' | t }}{% endif %}{% if blocks_gift and mat_gift %} {{ 'tps_christmas.gift_or' | t }} {% endif %}{% if mat_gift %}{{ 'tps_christmas.gift_mat' | t }}{% endif %}</span></span>
-        <svg class="tps-christmas-pdp__arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+    <div class="tps-christmas-pdp not-in-quickbuy">
+      <details class="tps-christmas-inline">
+        <summary class="tps-christmas-pdp__cta">
+          <span class="tps-christmas-pdp__thumbnails" aria-hidden="true">{% if blocks_gift.featured_image %}{{ blocks_gift.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}{% if mat_gift.featured_image %}{{ mat_gift.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}</span>
+          <span class="tps-christmas-pdp__label"><strong>{{ 'tps_christmas.product_cta' | t }}</strong><span data-product-gift-label>{{ 'tps_christmas.gift_blocks' | t }} {{ 'tps_christmas.gift_or' | t }} {{ 'tps_christmas.gift_mat' | t }}</span></span>
+          <svg class="tps-christmas-pdp__arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </summary>
+        <tps-christmas-selector class="tps-christmas-inline-choices" data-mode="product">
+          {% render 'tps-christmas-data' %}
+          <div data-christmas-ui></div>
+        </tps-christmas-selector>
+      </details>
       <a class="tps-christmas-pdp__bundle" href="{{ gifting_url }}?set={{ product.handle | url_encode }}&amp;sets=2#ChristmasBuilder">{{ 'tps_christmas.product_bundle_cta' | t }} <span aria-hidden="true">→</span></a>
-    </aside>
+    </div>
   {%- endif -%}
 {%- endif -%}
