@@ -43,17 +43,17 @@
       this.sets = this.config.sets.filter(available);
       const requested = new URLSearchParams(location.search).get('set');
       this.selections[0] = this.sets.find((product) => product.handle === requested) || this.sets.find((product) => product.handle === 'explorer') || this.sets[0];
-      this.selections[1] = this.sets.find((product) => product.handle === 'mini-step-slide-white') || this.sets[0];
+      this.selections[1] = null;
       this.addEventListener('change', (event) => this.change(event), options);
       this.addEventListener('click', (event) => {
         const button = event.target.closest('[data-action]');
         if (button?.dataset.action === 'add') this.add();
         if (button?.dataset.action === 'remove') this.removeGift();
-        if (['colour', 'gift', 'slot', 'set', 'preview-colour'].includes(button?.dataset.action)) this.choose(button);
+        if (['colour', 'gift', 'slot', 'set', 'preview-colour', 'add-second', 'remove-second'].includes(button?.dataset.action)) this.choose(button);
       }, options);
       document.addEventListener('click', (event) => {
         const link = event.target.closest('[data-christmas-mode]');
-        if (this.mode === 'builder' && link) { this.count = Number(link.dataset.christmasMode); this.activeSlot = 0; this.render(); }
+        if (this.mode === 'builder' && link) { this.count = 2; this.activeSlot = this.selections[1] ? 0 : 1; this.render(); }
       }, options);
       document.addEventListener('on:cart:change', () => this.loadCart(), options);
       this.render();
@@ -105,7 +105,16 @@
     }
     choose(button) {
       if (this.busy) return;
-      if (button.dataset.action === 'slot') {
+      let nextFocus = button.dataset.focus;
+      if (button.dataset.action === 'add-second') {
+        this.count = 2;
+        this.activeSlot = 1;
+      } else if (button.dataset.action === 'remove-second') {
+        this.count = 1;
+        this.activeSlot = 0;
+        this.selections[1] = null;
+        nextFocus = 'slot-0';
+      } else if (button.dataset.action === 'slot') {
         const slot = Number(button.value);
         if (slot >= 0 && slot < this.count) this.activeSlot = slot;
       } else if (button.dataset.action === 'set' || button.dataset.action === 'preview-colour') {
@@ -114,7 +123,7 @@
           this.familyPreviews ||= new Map();
           this.familyPreviews.set(family(product), product);
           const index = this.activeSlot || 0;
-          if (button.dataset.action === 'set' || family(this.selections[index]) === family(product)) this.selections[index] = product;
+          if (button.dataset.action === 'set' || (this.selections[index] && family(this.selections[index]) === family(product))) this.selections[index] = product;
         }
       } else if (button.dataset.action === 'colour') {
         const product = this.sets.find((item) => item.handle === button.value && available(item));
@@ -125,11 +134,15 @@
       }
       this.message = '';
       this.render();
-      Array.from(this.ui.querySelectorAll('[data-focus]')).find((item) => item.dataset.focus === button.dataset.focus)?.focus();
+      Array.from(this.ui.querySelectorAll('[data-focus]')).find((item) => item.dataset.focus === nextFocus)?.focus();
     }
     selectionSlots() {
       const s = this.config.strings;
-      return `<div class="tps-christmas-slots" role="group" aria-label="${esc(s.grid_label)}">${this.selections.slice(0, this.count).map((product, index) => `<button type="button" class="tps-christmas-slot" data-action="slot" data-focus="slot-${index}" value="${index}" aria-pressed="${(this.activeSlot || 0) === index}">${product.image ? `<img src="${esc(product.image)}" alt="" width="48" height="56">` : ''}<span><small>${esc(index ? s.second_short : s.first_short)}</small><span>${esc(this.familyTitle(product))}</span><small>${esc(this.colourName(product))}</small></span></button>`).join('')}</div>`;
+      return `<div class="tps-christmas-slots" role="group" aria-label="${esc(s.grid_label)}">${[0, 1].map((index) => {
+        const product = index === 0 || this.count === 2 ? this.selections[index] : null;
+        const adding = index === 1 && this.count === 1;
+        return `<button type="button" class="tps-christmas-slot${adding ? ' tps-christmas-slot--optional' : ''}" data-action="${adding ? 'add-second' : 'slot'}" data-focus="slot-${index}" value="${index}" aria-pressed="${!adding && (this.activeSlot || 0) === index}">${product?.image ? `<img src="${esc(product.image)}" alt="" width="48" height="56">` : '<span class="tps-christmas-slot__plus" aria-hidden="true">+</span>'}<span><small>${esc(adding ? s.second_add : index ? s.second_short : s.first_short)}</small><span>${esc(product ? this.familyTitle(product) : adding ? s.second_offer : s.second_choose)}</span>${product ? `<small>${esc(this.colourName(product))}</small>` : ''}</span></button>`;
+      }).join('')}</div>${this.count === 2 ? `<button type="button" class="tps-christmas-text-button tps-christmas-remove-second" data-action="remove-second" data-focus="remove-second">${esc(s.second_remove)}</button>` : ''}`;
     }
     setGrid() {
       const s = this.config.strings;
@@ -141,12 +154,12 @@
       return `<div class="tps-christmas-grid-heading"><p>${esc(active ? s.choosing_second : s.choosing_first)}</p>${this.count === 2 ? `<small>${esc(s.grid_hint)}</small>` : ''}</div><div class="tps-christmas-set-grid" role="group" aria-label="${esc(s.grid_label)}">${groups.map((group) => {
         const choices = group.filter(available);
         const key = family(group[0]);
-        const product = family(selected) === key ? selected : this.familyPreviews?.get(key) || choices[0] || group[0];
-        const isSelected = family(selected) === key;
-        const slots = this.selections.slice(0, this.count).map((choice, index) => choice.handle === product.handle ? index : -1).filter((index) => index >= 0);
+        const product = selected && family(selected) === key ? selected : this.familyPreviews?.get(key) || choices[0] || group[0];
+        const isSelected = !!selected && family(selected) === key;
+        const slots = this.selections.slice(0, this.count).map((choice, index) => choice?.handle === product.handle ? index : -1).filter((index) => index >= 0);
         const name = this.familyTitle(group[0]);
         const variant = this.selectedVariant(product);
-        return `<article class="tps-christmas-family-card" aria-label="${esc(name)}"><button type="button" class="tps-christmas-family-choice" data-action="set" data-focus="set-${esc(key)}" value="${esc(product.handle)}" aria-pressed="${isSelected}" aria-label="${esc(name)}: ${esc(active ? s.choose_second : s.choose_first)}"${choices.length ? '' : ' disabled'}><span class="tps-christmas-family-card__photo">${product.image ? `<img src="${esc(product.image)}" alt="${esc(product.title)}" width="300" height="320" loading="lazy">` : ''}${slots.length ? `<span class="tps-christmas-family-card__badges">${slots.map((index) => `<span>${esc(index ? s.second_short : s.first_short)}</span>`).join('')}</span>` : ''}</span><span class="tps-christmas-family-card__name">${esc(name)}</span><span class="tps-christmas-family-card__price">${variant ? esc(this.money(variant.price)) : esc(s.sold_out)}</span><span class="tps-christmas-family-card__select">${esc(isSelected ? s.selected_set : active ? s.choose_second : s.choose_first)}</span></button>
+        return `<article class="tps-christmas-family-card" aria-label="${esc(name)}" data-selected="${slots.length > 0}" data-active="${isSelected}"><button type="button" class="tps-christmas-family-choice" data-action="set" data-focus="set-${esc(key)}" value="${esc(product.handle)}" aria-pressed="${isSelected}" aria-label="${esc(name)}: ${esc(active ? s.choose_second : s.choose_first)}"${choices.length ? '' : ' disabled'}><span class="tps-christmas-family-card__photo">${product.image ? `<img src="${esc(product.image)}" alt="${esc(product.title)}" width="300" height="320" loading="lazy">` : ''}${slots.length ? `<span class="tps-christmas-family-card__badges">${slots.map((index) => `<span>${esc(index ? s.second_short : s.first_short)}</span>`).join('')}</span>` : ''}</span><span class="tps-christmas-family-card__name">${esc(name)}</span><span class="tps-christmas-family-card__price">${variant ? esc(this.money(variant.price)) : esc(s.sold_out)}</span><span class="tps-christmas-family-card__select">${esc(isSelected ? s.selected_set : active ? s.choose_second : s.choose_first)}</span></button>
         <p class="tps-christmas-family-card__colour">${esc(this.colourName(product))}</p><div class="tps-christmas-swatches" role="group" aria-label="${esc(s.colour)}">${choices.map((colour) => `<button type="button" class="tps-christmas-swatch" data-action="preview-colour" data-focus="preview-${esc(colour.handle)}" value="${esc(colour.handle)}" aria-label="${esc(this.colourName(colour))}" aria-pressed="${colour.handle === product.handle}">${this.swatch(colour)}</button>`).join('')}</div></article>`;
       }).join('')}</div>`;
     }
@@ -181,14 +194,17 @@
       const giftSection = state.gift
         ? `<p class="tps-christmas-gift-note">${esc(!state.count && this.mode === 'cart' ? s.gift_ineligible : state.gift.final_line_price === 0 ? s.gift_present : s.gift_pending)}</p>${state.gift.properties?._tps_christmas_gift === '1' ? `<button type="button" class="tps-christmas-text-button" data-action="remove"${this.busy ? ' disabled' : ''}>${esc(s.remove)}</button>` : ''}`
         : this.giftPicker();
-      const canAdd = ready && (state.gift || this.gift) && (this.mode === 'builder' || state.count > 0);
+      const chosenSets = this.selections.slice(0, this.count).filter(Boolean);
+      const canAdd = ready && (state.gift || this.gift) && (this.mode === 'builder' ? chosenSets.length === this.count : state.count > 0);
       let html = '';
       if (this.mode === 'builder') {
-        const amounts = ChristmasSelector.total(this.selections.slice(0, this.count).map((product) => this.selectedVariant(product).price));
-        html = `<fieldset class="tps-christmas-modes"><legend>${esc(s.mode)}</legend>${[1, 2].map((count) => `<label><input type="radio" name="christmas-count" data-field="count" data-index="0" value="${count}"${this.count === count ? ' checked' : ''}>${esc(count === 1 ? s.choose_one : s.choose_two)}</label>`).join('')}</fieldset>
-        <div class="tps-christmas-build-grid"><div>${this.selectionSlots()}${this.setGrid()}</div><aside class="tps-christmas-summary"><h3>${esc(s.gift)}</h3><p>${esc(s.gift_copy)}</p>${giftSection}
+        const amounts = ChristmasSelector.total(chosenSets.map((product) => this.selectedVariant(product).price));
+        html = `<div class="tps-christmas-build-grid"><section class="tps-christmas-stage tps-christmas-stage--sets" aria-label="${esc(s.stage_sets)}"><header class="tps-christmas-stage__header"><span class="tps-christmas-step" aria-hidden="true">1</span><div><h3>${esc(s.stage_sets)}</h3><p>${esc(s.stage_sets_copy)}</p></div></header>${this.selectionSlots()}${this.setGrid()}</section>
+        <div class="tps-christmas-sidebar"><section class="tps-christmas-stage tps-christmas-stage--gift" aria-label="${esc(s.gift)}"><header class="tps-christmas-stage__header"><span class="tps-christmas-step" aria-hidden="true">2</span><div><h3>${esc(s.gift)}</h3><p>${esc(s.gift_copy)}</p></div></header>${giftSection}</section>
+        <section class="tps-christmas-stage tps-christmas-summary" aria-label="${esc(s.stage_review)}"><header class="tps-christmas-stage__header"><span class="tps-christmas-step" aria-hidden="true">3</span><h3>${esc(s.stage_review)}</h3></header>
+        ${this.count === 2 && chosenSets.length < 2 ? `<p class="tps-christmas-pending" role="status">${esc(s.second_pending)}</p>` : ''}
         <dl><div><dt>${esc(s.subtotal)}</dt><dd>${esc(this.money(amounts.subtotal))}</dd></div>${amounts.saving ? `<div><dt>${esc(s.saving)}</dt><dd>-${esc(this.money(amounts.saving))}</dd></div>` : ''}<div class="tps-christmas-total"><dt>${esc(s.total)}</dt><dd>${esc(this.money(amounts.total))}</dd></div></dl><small>${esc(s.estimate)}</small>
-        <button type="button" class="tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.add : s.soon)}</button></aside></div>`;
+        <button type="button" class="tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.add : s.soon)}</button></section></div></div>`;
       } else {
         html = `<h3>${esc(s.cart_heading)}</h3><p>${esc(!state.count ? s.gift_ineligible : state.count > 1 ? s.cart_ready : s.cart_copy)}</p>${giftSection}
         ${!state.gift && state.count ? `<button type="button" class="tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.gift_add : s.soon)}</button>` : ''}
@@ -211,7 +227,7 @@
         if (this.cart.currency !== 'AUD') throw new Error();
         const state = this.state;
         const variants = this.mode === 'builder' ? this.selections.slice(0, this.count).map((product) => this.selectedVariant(product)) : [];
-        if ((this.mode === 'cart' && !state.count) || variants.some((variant) => !variant?.available) || (!state.gift && !this.gift)) throw new Error();
+        if ((this.mode === 'cart' && !state.count) || (this.mode === 'builder' && variants.length !== this.count) || variants.some((variant) => !variant?.available) || (!state.gift && !this.gift)) throw new Error();
         if (this.mode === 'cart' && state.gift) { this.message = this.config.strings.existing_gift; return; }
         const items = ChristmasSelector.items(variants, this.gift, !!state.gift);
         const added = await fetch(`${this.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items }) });

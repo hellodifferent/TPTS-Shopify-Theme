@@ -174,3 +174,31 @@ test('grid renders every configured family once, including sold-out styles', () 
   assert.match(html, /Sold out/); assert.match(html, / disabled/);
   assert.doesNotMatch(html, /data-field="family"/);
 });
+test('optional second set starts empty, without resetting the first set or gift', () => {
+  const { element } = harness();
+  const first = element.selections[0];
+  element.ui = { querySelectorAll: () => [] };
+  element.choose({ dataset: { action: 'add-second', focus: 'slot-1' } });
+  assert.equal(element.count, 2); assert.equal(element.activeSlot, 1);
+  assert.equal(element.selections[0], first); assert.equal(element.selections[1], undefined);
+  assert.equal(element.giftId, '201');
+  element.choose({ dataset: { action: 'remove-second', focus: 'remove-second' } });
+  assert.equal(element.count, 1); assert.equal(element.activeSlot, 0);
+  assert.equal(element.selections[0], first); assert.equal(element.selections[1], null);
+  assert.equal(element.giftId, '201');
+});
+test('a pending second set cannot submit a one-set cart under the two-set option', async () => {
+  const { element, requests } = harness(); element.count = 2; element.selections[1] = null;
+  await element.add(); assert.equal(requests.length, 1); assert.equal(element.message, 'error');
+});
+test('an empty second slot accepts a colour preview without assigning it early', () => {
+  const { element } = harness();
+  const first = { family: 'explorer', handle: 'explorer', variants: [{ id: 101, available: true }] };
+  const second = { family: 'castle', handle: 'castle-beige', variants: [{ id: 102, available: true }] };
+  element.sets = [first, second]; element.selections = [first, null]; element.count = 2; element.activeSlot = 1;
+  element.ui = { querySelectorAll: () => [] };
+  element.choose({ dataset: { action: 'preview-colour' }, value: second.handle });
+  assert.equal(element.selections[1], null);
+  element.choose({ dataset: { action: 'set' }, value: second.handle });
+  assert.equal(element.selections[1], second); assert.equal(element.selections[0], first);
+});
