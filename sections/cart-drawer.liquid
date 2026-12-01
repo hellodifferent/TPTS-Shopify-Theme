@@ -68,6 +68,7 @@
       {%- render 'tps-cart-extra-play-offer', cart: cart, plain_text: true -%}
     </div>
     {% render 'tps-shipping-offer', placement: 'cart' %}
+    <div data-merge="christmas-bundle-offer">{% render 'tps-christmas-context', placement: 'cart' %}</div>
     <div class="cart-drawer__content{% if cart.items == empty %} cart-drawer__content--hidden{% endif %}" data-merge-attributes="content-container">
       <div class="cart-drawer__content-upper">
 
