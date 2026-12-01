@@ -1,0 +1,51 @@
+{% liquid
+ assign eligible = false
+ assign set_collection = collections['soft-play-all']
+ assign set_ids = set_collection.products | map: 'id'
+ if product and set_ids contains product.id
+   assign title = product.title | downcase
+   unless title contains 'ball pit' or title contains 'bundle' or title contains 'play corner' or title contains 'mini play blocks' or title contains 'play mat'
+     assign eligible = true
+   endunless
+ endif
+ assign eligible_count = 0
+ assign existing_price = 0
+ if placement == 'cart'
+   for item in cart.items
+     assign title = item.product.title | downcase
+     if set_ids contains item.product_id
+       unless title contains 'ball pit' or title contains 'bundle' or title contains 'play corner' or title contains 'mini play blocks' or title contains 'play mat'
+         assign eligible_count = eligible_count | plus: item.quantity
+         assign existing_price = item.original_price
+       endunless
+     endif
+   endfor
+ endif
+%}
+{% if eligible or eligible_count > 0 %}
+<div class="tps-christmas-context" style="background:#f5f0e9;padding:16px;border-radius:6px;margin:12px 0;color:#3c3a38">
+  {% if placement == 'cart' and eligible_count >= 2 %}
+    <strong>Double the Play</strong><p>Two eligible sets selected. Preview the 20% offer and choose your Christmas gift.</p>
+  {% elsif placement == 'cart' %}
+    <strong>You're one set away from 20% off both.</strong><p>Choose another Soft Play Set and keep your complimentary gift.</p>
+    {% assign first_item = cart.items | first %}
+    {% for p in set_collection.products limit: 50 %}
+      {% assign title = p.title | downcase %}
+      {% unless title contains 'ball pit' or title contains 'bundle' or title contains 'play corner' or title contains 'mini play blocks' or title contains 'play mat' %}
+        {% if p.available and p.id != first_item.product_id %}
+          {% assign variant = p.selected_or_first_available_variant %}
+          {% assign additional = variant.price | times: 0.8 | minus: 0 | round %}
+          {% assign existing_saving = existing_price | times: 0.2 | round %}
+          {% assign additional = additional | minus: existing_saving %}
+          <div style="display:flex;gap:12px;align-items:center;margin:12px 0">{% if p.featured_image %}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 72 }}{% endif %}<div><strong>{{ p.title | escape }}</strong><br>Estimated {{ additional | money }} more with bundle pricing.<br><a href="{{ p.url }}">View set</a></div></div>
+          {% break %}
+        {% endif %}
+      {% endunless %}
+    {% endfor %}
+  {% else %}
+    <strong>A Christmas gift from us</strong><p>Choose complimentary Mini Play Blocks or a Quilted Play Mat, worth $120, with an eligible set.</p><strong>Double the Play</strong><p>Choose a second set and preview 20% off both.</p>
+  {% endif %}
+  <a href="{{ routes.root_url }}#christmas-bundles" style="text-decoration:underline">Explore Christmas bundles</a>
+  <small style="display:block;margin-top:6px">Theme preview — promotional discounts are not yet enabled.</small>
+</div>
+{% endif %}
