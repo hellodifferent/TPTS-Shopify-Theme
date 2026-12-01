@@ -47,6 +47,7 @@
         const button = event.target.closest('[data-action]');
         if (button?.dataset.action === 'add') this.add();
         if (button?.dataset.action === 'remove') this.removeGift();
+        if (button?.dataset.action === 'colour' || button?.dataset.action === 'gift') this.choose(button);
       }, options);
       document.addEventListener('click', (event) => {
         const link = event.target.closest('[data-christmas-mode]');
@@ -78,7 +79,10 @@
       const field = event.target.dataset.field;
       const index = Number(event.target.dataset.index || 0);
       if (field === 'count') this.count = Number(event.target.value);
-      if (field === 'family') this.selections[index] = this.sets.find((product) => family(product) === event.target.value);
+      if (field === 'family') {
+        const colour = this.colourName(this.selections[index]);
+        this.selections[index] = this.sets.find((product) => family(product) === event.target.value && this.colourName(product) === colour) || this.sets.find((product) => family(product) === event.target.value);
+      }
       if (field === 'colour') this.selections[index] = this.sets.find((product) => product.handle === event.target.value);
       if (field === 'variant') this.selections[index] = { ...this.selections[index], selectedVariant: Number(event.target.value) };
       if (field === 'gift') this.giftId = event.target.value;
@@ -89,6 +93,26 @@
     }
     option(value, label, selected) { return `<option value="${esc(value)}"${selected ? ' selected' : ''}>${esc(label)}</option>`; }
     selectedVariant(product) { return product?.variants.find((variant) => variant.available && variant.id === product.selectedVariant) || product?.variants.find((variant) => variant.available); }
+    colourName(product) { return product.title.includes(' - ') ? product.title.split(' - ').pop() : product.title; }
+    swatch(product) {
+      const colour = this.colourName(product).toLowerCase();
+      const tone = colour.includes('pastel') ? 'pastel' : colour.includes('blossom') ? 'blossom' : colour.includes('beige') ? 'beige' : colour.includes('blue') ? 'blue' : 'white';
+      const style = product.swatchImage ? `background-image:url('${esc(product.swatchImage)}')` : product.swatchColour ? `background-color:${esc(product.swatchColour)}` : '';
+      return `<span class="tps-christmas-swatch__dot tps-christmas-swatch__dot--${tone}" style="${style}" aria-hidden="true"></span>`;
+    }
+    choose(button) {
+      if (this.busy) return;
+      if (button.dataset.action === 'colour') {
+        const product = this.sets.find((item) => item.handle === button.value && available(item));
+        if (product) this.selections[Number(button.dataset.index)] = product;
+      } else if (button.dataset.action === 'gift') {
+        const product = this.config.gifts.find((item) => item.variants.some((variant) => String(variant.id) === button.value && variant.available));
+        if (product) this.giftId = button.value;
+      }
+      this.message = '';
+      this.render();
+      Array.from(this.ui.querySelectorAll('[data-focus]')).find((item) => item.dataset.focus === button.dataset.focus)?.focus();
+    }
     setRow(index) {
       const s = this.config.strings;
       const selected = this.selections[index];
@@ -97,9 +121,9 @@
       const colours = this.sets.filter((product) => family(product) === family(selected));
       const variants = selected.variants.filter((variant) => variant.available);
       return `<fieldset class="tps-christmas-set"><legend>${esc(index ? s.set_two : s.set_one)}</legend>
-        ${selected.image ? `<img src="${esc(selected.image)}" alt="${esc(selected.title)}" width="160" height="180">` : ''}
+        ${selected.image ? `<img class="tps-christmas-set__image" src="${esc(selected.image)}" alt="${esc(selected.title)}" width="320" height="400">` : ''}
         <div class="tps-christmas-set__fields"><label>${esc(s.family)}<select data-field="family" data-index="${index}">${families.map((product) => this.option(family(product), product.title.split(' - ')[0], family(product) === family(selected))).join('')}</select></label>
-        <label>${esc(s.colour)}<select data-field="colour" data-index="${index}">${colours.map((product) => this.option(product.handle, product.title.includes(' - ') ? product.title.split(' - ').pop() : product.title, product.handle === selected.handle)).join('')}</select></label>
+        <div class="tps-christmas-colours"><p>${esc(s.colour)} <span>${esc(this.colourName(selected))}</span></p><div class="tps-christmas-swatches" role="group" aria-label="${esc(s.colour)}">${colours.map((product) => `<button type="button" class="tps-christmas-swatch" data-action="colour" data-index="${index}" data-focus="colour-${index}-${esc(product.handle)}" value="${esc(product.handle)}" aria-label="${esc(this.colourName(product))}" aria-pressed="${product.handle === selected.handle}">${this.swatch(product)}</button>`).join('')}</div></div>
         ${variants.length > 1 ? `<select aria-label="${esc(s.availability)}" data-field="variant" data-index="${index}">${variants.map((variant) => this.option(variant.id, variant.title, variant.id === this.selectedVariant(selected).id)).join('')}</select>` : ''}
         <span class="tps-christmas-price">${esc(this.money(this.selectedVariant(selected).price))}</span></div></fieldset>`;
     }
@@ -108,7 +132,14 @@
       const choices = this.config.gifts.filter(available);
       if (!choices.length) return `<p>${esc(s.empty_gifts)}</p>`;
       const selected = choices.find((product) => product.variants.some((variant) => String(variant.id) === this.giftId));
-      return `<div class="tps-christmas-gift">${selected?.image ? `<img src="${esc(selected.image)}" alt="${esc(selected.title)}" width="64" height="64">` : ''}<label>${esc(s.gift_label)}<select data-field="gift"><option value="">${esc(s.select_gift)}</option>${choices.flatMap((product) => product.variants.filter((variant) => variant.available).map((variant) => this.option(variant.id, `${product.title}${product.variants.length > 1 ? ` / ${variant.title}` : ''}`, String(variant.id) === this.giftId))).join('')}</select></label></div>`;
+      const groups = [choices.filter((product) => product.handle.startsWith('mini-play-blocks')), choices.filter((product) => !product.handle.startsWith('mini-play-blocks'))].filter((group) => group.length);
+      return `<div class="tps-christmas-gift-choices" role="group" aria-label="${esc(s.gift_label)}">${groups.map((group) => {
+        const active = selected && group.includes(selected);
+        const product = active ? selected : group[0];
+        const variant = active ? this.gift : product.variants.find((item) => item.available);
+        const name = product.handle.startsWith('mini-play-blocks') ? s.gift_blocks : s.gift_mat;
+        return `<button type="button" class="tps-christmas-gift-choice" data-action="gift" data-focus="gift-${esc(group[0].handle)}" value="${variant.id}" aria-pressed="${!!active}">${product.image ? `<img src="${esc(product.image)}" alt="" width="220" height="220">` : ''}<span>${esc(name)}</span><small>${esc(s.free)}</small></button>`;
+      }).join('')}</div>${selected ? `<div class="tps-christmas-gift-colours"><p>${esc(s.colour)} <span>${esc(this.colourName(selected))}</span></p><div class="tps-christmas-swatches" role="group" aria-label="${esc(s.gift_colour)}">${groups.find((group) => group.includes(selected)).flatMap((groupProduct) => groupProduct.variants.filter((variant) => variant.available).map((variant) => `<button type="button" class="tps-christmas-swatch" data-action="gift" data-focus="gift-colour-${variant.id}" value="${variant.id}" aria-label="${esc(this.colourName(groupProduct))}${groupProduct.variants.length > 1 ? ` / ${esc(variant.title)}` : ''}" aria-pressed="${String(variant.id) === this.giftId}">${this.swatch(groupProduct)}</button>`)).join('')}</div></div>` : ''}`;
     }
     render() {
       const s = this.config.strings;
@@ -117,6 +148,7 @@
       const focusedField = this.contains(focus) ? focus.dataset.field : null;
       const focusedIndex = focus?.dataset?.index;
       const focusedValue = focus?.value;
+      const focusKey = this.contains(focus) ? focus?.dataset?.focus : null;
       if (this.config.currency !== 'AUD' || (!this.sets.length && this.mode === 'builder')) {
         this.ui.innerHTML = `<p>${esc(s.empty)}</p><a href="${esc((this.config.cartUrl || `${this.root}cart`).replace(/cart$/, 'collections/all'))}">${esc(s.browse)}</a>`;
         return;
@@ -140,6 +172,7 @@
         ${state.count === 1 ? `<a class="tps-christmas-cart__more" href="${esc(this.getAttribute('data-gifting-url') || `${this.root}pages/christmas-gifting`)}#ChristmasBuilder">${esc(s.cart_two)}</a>` : ''}`;
       }
       this.ui.innerHTML = `${html}<p class="tps-christmas-status" role="status" aria-live="polite">${esc(this.message || '')}</p>`;
+      if (focusKey) Array.from(this.ui.querySelectorAll('[data-focus]')).find((item) => item.dataset.focus === focusKey)?.focus();
       if (focusedField) this.ui.querySelector(`[data-field="${focusedField}"]${focusedIndex == null ? '' : `[data-index="${focusedIndex}"]`}${focusedField === 'count' ? `[value="${focusedValue}"]` : ''}`)?.focus();
     }
     async add() {

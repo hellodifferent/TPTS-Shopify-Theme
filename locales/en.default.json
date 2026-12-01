@@ -653,7 +653,7 @@
     "shop_all": "Shop all available products"
   },
   "tps_christmas": {
-    "eyebrow": "Made for Christmas. Loved all year.",
+    "eyebrow": "Christmas at The Playtime Store",
     "heading": "A little Christmas magic. A lot of everyday play.",
     "intro": "Thoughtful gifts for little imaginations, with a little something extra from us.",
     "one": "A play set + a little extra",
@@ -666,17 +666,17 @@
     "corner_original": "$560",
     "corner_saving": "Save $140",
     "corner_link": "Explore the Play Corner",
-    "choose_one": "Choose one set",
-    "choose_two": "Choose two sets",
+    "choose_one": "One play set",
+    "choose_two": "Two play sets",
     "soon": "Coming soon",
-    "build": "Make it their kind of playtime",
-    "build_copy": "Choose your set, find their colour, then pick a gift. Simple.",
+    "build": "Put a little play under the tree",
+    "build_copy": "A favourite set, a colour they’ll love, and a little gift from us.",
     "set_one": "Your first play set",
     "set_two": "Your second play set",
     "family": "Play set",
     "colour": "Colour",
     "gift": "Your gift, on us",
-    "gift_copy": "Choose Mini Play Blocks or a Quilted Play Mat. One gift per order.",
+    "gift_copy": "A little extra for their everyday adventures. Choose one gift per order.",
     "gift_label": "Gift and colour",
     "select_gift": "Choose your gift",
     "free": "Included gift",
@@ -711,6 +711,12 @@
     "cart_changed": "Your cart has changed. Please review your selection.",
     "corner_terms": "A separate bundle offer. Free gifts and the two-set saving do not apply.",
     "mode": "How many play sets?",
-    "rating_note": "A little care, a lot of everyday adventures."
+    "rating_note": "A little care, a lot of everyday adventures.",
+    "gift_blocks": "Mini Play Blocks",
+    "gift_mat": "Quilted Play Mat",
+    "explore_builder": "Find their Christmas favourite",
+    "gift_colour": "Choose a gift colour",
+    "heading_first": "A little Christmas magic.",
+    "heading_second": "A lot of everyday play."
   }
 }

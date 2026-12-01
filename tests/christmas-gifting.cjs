@@ -94,3 +94,34 @@ test('shared mutation lock prevents simultaneous builder/cart additions', async 
   const { element, Selector, requests } = harness(); Selector.mutating = true;
   await element.add(); assert.equal(requests.length, 0);
 });
+
+test('visual gift choices replace the selection and never add a second gift', () => {
+  const { element, config, gift } = harness();
+  config.gifts.push({ handle: 'play-mat-white', variants: [{ id: 202, price: 12000, available: true }] });
+  element.ui = { querySelectorAll: () => [] };
+  element.choose({ dataset: { action: 'gift', focus: 'mat' }, value: '202' });
+  assert.equal(element.gift.id, 202);
+  element.choose({ dataset: { action: 'gift', focus: 'blocks' }, value: String(gift.id) });
+  assert.equal(element.gift.id, 201);
+});
+test('swatches select available set colours and ignore unavailable products', () => {
+  const { element, config } = harness();
+  const beige = { handle: 'explorer-beige', variants: [{ id: 102, available: true }] };
+  const soldOut = { handle: 'explorer-white', variants: [{ id: 103, available: false }] };
+  element.sets = [beige, soldOut];
+  element.ui = { querySelectorAll: () => [] };
+  element.choose({ dataset: { action: 'colour', index: '0' }, value: beige.handle });
+  assert.equal(element.selections[0], beige);
+  element.choose({ dataset: { action: 'colour', index: '0' }, value: soldOut.handle });
+  assert.equal(element.selections[0], beige);
+});
+test('changing play-set family preserves the chosen colour when available', () => {
+  const { element } = harness();
+  element.selections = [{ title: 'Explorer - Beige' }];
+  const white = { family: 'castle', title: 'Castle - White' };
+  const beige = { family: 'castle', title: 'Castle - Beige' };
+  element.sets = [white, beige];
+  element.ui = { querySelector: () => null };
+  element.change({ target: { dataset: { field: 'family', index: '0' }, value: 'castle' } });
+  assert.equal(element.selections[0], beige);
+});

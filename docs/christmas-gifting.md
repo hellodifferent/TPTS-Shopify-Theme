@@ -18,6 +18,10 @@ The curated eligible list contains the six play-set families and their colours. 
 - Multi-item Ajax add, duplicate set quantities combined, current-cart gift check, shared request lock, stock/error handling and existing cart refresh events.
 - Theme settings for campaign visibility, page link, eligible sets, gifts, bundle and readiness. All content is translated through locale keys.
 
+## Design
+
+The design uses TPS heading and body font variables, cream backgrounds, warm brown accents and borderless offer columns. The hero pairs editorial copy with product photography. The builder uses quiet native family selects, current product swatch metafields, large visual gift choices, keyboard-visible focus and a restrained price summary. Selected colours are preserved when switching set families where available. Cart and product callouts use the same typography and palette.
+
 ## Before a storefront trial
 
 Theme changes must go through GitHub. Connect this branch to a separate unpublished theme. Do not change the live theme or main branch to preview it. Create a Shopify page with handle `christmas-gifting` and assign the `christmas-gifting` template when ready to make it accessible in that preview.

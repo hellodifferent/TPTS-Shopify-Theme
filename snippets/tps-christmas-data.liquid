@@ -13,6 +13,9 @@
   {%- endfor -%}],
   "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "strings": {
+    "gift_blocks": {{ 'tps_christmas.gift_blocks' | t | json }},
+    "gift_mat": {{ 'tps_christmas.gift_mat' | t | json }},
+    "gift_colour": {{ 'tps_christmas.gift_colour' | t | json }},
     "eyebrow": {{ 'tps_christmas.eyebrow' | t | json }},
     "heading": {{ 'tps_christmas.heading' | t | json }},
     "intro": {{ 'tps_christmas.intro' | t | json }},
