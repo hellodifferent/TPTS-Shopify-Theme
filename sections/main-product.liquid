@@ -629,6 +629,7 @@
             </div>
 
           {% when 'buy-buttons' %}
+            {% render 'tps-christmas-context', product: product, placement: 'product' %}
             <div class="input-row" {{ block.shopify_attributes }}>
               {% form 'product', product, id: product_form_id, class: 'form js-product-form', data-product-id: product.id %}
                 <input type="hidden" name="id" value="{{ current_variant.id }}" required data-dynamic-variant-content="{{ block.id }}-input-id">
