@@ -98,7 +98,7 @@ test('shared mutation lock prevents simultaneous builder/cart additions', async 
 test('visual gift choices replace the selection and never add a second gift', () => {
   const { element, config, gift } = harness();
   config.gifts.push({ handle: 'play-mat-white', variants: [{ id: 202, price: 12000, available: true }] });
-  element.ui = { querySelectorAll: () => [] };
+  element.ui = { querySelector: () => null, querySelectorAll: () => [] };
   element.choose({ dataset: { action: 'gift', focus: 'mat' }, value: '202' });
   assert.equal(element.gift.id, 202);
   element.choose({ dataset: { action: 'gift', focus: 'blocks' }, value: String(gift.id) });
@@ -109,7 +109,7 @@ test('swatches select available set colours and ignore unavailable products', ()
   const beige = { handle: 'explorer-beige', variants: [{ id: 102, available: true }] };
   const soldOut = { handle: 'explorer-white', variants: [{ id: 103, available: false }] };
   element.sets = [beige, soldOut];
-  element.ui = { querySelectorAll: () => [] };
+  element.ui = { querySelector: () => null, querySelectorAll: () => [] };
   element.choose({ dataset: { action: 'colour', index: '0' }, value: beige.handle });
   assert.equal(element.selections[0], beige);
   element.choose({ dataset: { action: 'colour', index: '0' }, value: soldOut.handle });
@@ -131,7 +131,7 @@ test('grid changes only the active slot and supports the same family twice', () 
   const pastel = { handle: 'explorer', family: 'explorer', title: 'Explorer - Pastel', variants: [{ id: 101, price: 46000, available: true }] };
   const beige = { handle: 'explorer-beige', family: 'explorer', title: 'Explorer - Beige', variants: [{ id: 102, price: 46000, available: true }] };
   element.sets = [pastel, beige]; element.selections = [pastel, pastel]; element.count = 2;
-  element.ui = { querySelectorAll: () => [] };
+  element.ui = { querySelector: () => null, querySelectorAll: () => [] };
   element.choose({ dataset: { action: 'slot' }, value: '1' });
   element.choose({ dataset: { action: 'set' }, value: beige.handle });
   assert.equal(element.selections[0], pastel);
@@ -144,7 +144,7 @@ test('previewing another family colour does not replace a chosen set', () => {
   const explorer = { handle: 'explorer', family: 'explorer', variants: [{ id: 101, available: true }] };
   const castle = { handle: 'castle-beige', family: 'castle', variants: [{ id: 102, available: true }] };
   element.sets = [explorer, castle]; element.selections = [explorer]; element.activeSlot = 0;
-  element.ui = { querySelectorAll: () => [] };
+  element.ui = { querySelector: () => null, querySelectorAll: () => [] };
   element.choose({ dataset: { action: 'preview-colour' }, value: castle.handle });
   assert.equal(element.selections[0], explorer);
   assert.equal(element.familyPreviews.get('castle'), castle);
@@ -156,7 +156,7 @@ test('changing an active card colour preserves the other slot', () => {
   const white = { handle: 'castle-white', family: 'castle', variants: [{ id: 101, available: true }] };
   const beige = { handle: 'castle-beige', family: 'castle', variants: [{ id: 102, available: true }] };
   element.sets = [white, beige]; element.selections = [white, white]; element.count = 2; element.activeSlot = 1;
-  element.ui = { querySelectorAll: () => [] };
+  element.ui = { querySelector: () => null, querySelectorAll: () => [] };
   element.choose({ dataset: { action: 'preview-colour' }, value: beige.handle });
   assert.equal(element.selections[0], white); assert.equal(element.selections[1], beige);
 });
@@ -177,7 +177,7 @@ test('grid renders every configured family once, including sold-out styles', () 
 test('optional second set starts empty, without resetting the first set or gift', () => {
   const { element } = harness();
   const first = element.selections[0];
-  element.ui = { querySelectorAll: () => [] };
+  element.ui = { querySelector: () => null, querySelectorAll: () => [] };
   element.choose({ dataset: { action: 'add-second', focus: 'slot-1' } });
   assert.equal(element.count, 2); assert.equal(element.activeSlot, 1);
   assert.equal(element.selections[0], first); assert.equal(element.selections[1], undefined);
@@ -196,7 +196,7 @@ test('an empty second slot accepts a colour preview without assigning it early',
   const first = { family: 'explorer', handle: 'explorer', variants: [{ id: 101, available: true }] };
   const second = { family: 'castle', handle: 'castle-beige', variants: [{ id: 102, available: true }] };
   element.sets = [first, second]; element.selections = [first, null]; element.count = 2; element.activeSlot = 1;
-  element.ui = { querySelectorAll: () => [] };
+  element.ui = { querySelector: () => null, querySelectorAll: () => [] };
   element.choose({ dataset: { action: 'preview-colour' }, value: second.handle });
   assert.equal(element.selections[1], null);
   element.choose({ dataset: { action: 'set' }, value: second.handle });
@@ -293,6 +293,25 @@ test('paid bundle checks current market before adding and recovers from network 
 
 test('fixed bundle savings use current product prices and selected colours',()=>{
   const {element,config}=harness();config.gifts=[{handle:'mini-play-blocks-white',variants:[{id:201,price:12000,available:true}]},{handle:'play-mat-white',variants:[{id:202,price:12000,available:true}]}];element.miniIds=['201','202'];config.strings.saving_prefix='Save';
-  assert.deepEqual(plain(element.miniAmounts()),{subtotal:24000,saving:6000});assert.equal(element.savingLabel(6000),'Save $60');
+  assert.deepEqual(plain(element.miniAmounts()),{subtotal:24000,saving:6000});assert.ok(element.fixedPrice('mini').includes('$240.00'));assert.ok(!element.fixedPrice('mini').includes('Save'));
   config.gifts[1].variants[0].price=13000;assert.equal(element.miniAmounts().saving,7000);
+});
+test('a selected offer collapses to its summary and retains a change control',()=>{
+  const {element,config}=harness();config.gifts[0].handle='mini-play-blocks-white';config.strings.offer_one='A set and gift';config.strings.change_offer='Change offer';element.offer='one';element.offerExpanded=false;
+  assert.match(element.offerList(),/Change offer/);assert.doesNotMatch(element.offerList(),/tps-christmas-offer-list/);
+  element.offerExpanded=true;assert.match(element.offerList(),/tps-christmas-offer-list/);
+});
+test('adding one set collapses the catalogue and focuses the gift step',()=>{
+  const {element}=harness();let focused=0;const selected=element.selections[0];selected.handle='explorer';element.sets=[selected];element.editingSet=true;element.ui={querySelector:()=>({focus(){focused++},scrollIntoView(){}}),querySelectorAll:()=>[]};
+  element.choose({dataset:{action:'set'},value:'explorer'});assert.equal(element.editingSet,false);assert.equal(focused,1);
+});
+test('two-set offer advances from first to second, then opens the gift step',()=>{
+  const {element}=harness();const first={handle:'explorer',variants:[{id:101,available:true}]},second={handle:'castle',variants:[{id:102,available:true}]};element.sets=[first,second];element.selections=[null,null];element.count=2;element.activeSlot=0;element.editingSet=true;element.ui={querySelector:()=>null,querySelectorAll:()=>[]};
+  element.choose({dataset:{action:'set'},value:'explorer'});assert.equal(element.activeSlot,1);assert.equal(element.editingSet,true);
+  element.choose({dataset:{action:'set'},value:'castle'});assert.equal(element.editingSet,false);assert.deepEqual(element.selections,[first,second]);
+});
+test('gift cards show the actual variant value crossed out beside Free Gift',()=>{
+  const {element,config}=harness();config.gifts=[{handle:'mini-play-blocks-white',title:'Mini Play Blocks - White',variants:[{id:201,price:12000,available:true}]}];config.strings.free='Free Gift';
+  const html=element.giftPicker();assert.match(html,/<s>\$120\.00<\/s><span>Free Gift<\/span>/);
+  config.gifts[0].variants[0].price=13000;assert.match(element.giftPicker(),/<s>\$130\.00<\/s>/);
 });

@@ -1,4 +1,15 @@
 (() => {
+  const isGiftingPage = () => document.body.classList.contains('template-suffix-christmas-gifting') || document.querySelector('.tps-christmas-page');
+  if (!isGiftingPage()) return;
+  const selector = '.jdgm-revs-tab, [data-widget-name="reviews_tab"], .jdgm-revs-tab-btn';
+  const suppress = (root) => {
+    const elements = [...(root.matches?.(selector) ? [root] : []), ...root.querySelectorAll(selector)];
+    elements.forEach((element) => { element.hidden = true; element.style.setProperty('display', 'none', 'important'); });
+  };
+  suppress(document.body);
+  new MutationObserver((changes) => changes.forEach((change) => change.addedNodes.forEach((node) => { if (node.nodeType === 1) suppress(node); }))).observe(document.body, { childList: true, subtree: true });
+})();
+(() => {
   if (!document.body.classList.contains('template-product')) return;
   const targetSelector = 'main [data-widget="reviews-grid"], main .jdgm-widget.jdgm-reviews-grid-widget, main #judgeme_product_reviews';
   const badgeSelector = 'main .jdgm-preview-badge';

@@ -688,7 +688,7 @@
     "gift_copy": "One free gift per order. Choose their colour below.",
     "gift_label": "Gift and colour",
     "select_gift": "Choose your gift",
-    "free": "Free gift",
+    "free": "Free Gift",
     "subtotal": "Play sets",
     "saving": "Two-set saving (20%)",
     "total": "Your bundle total",
@@ -727,8 +727,8 @@
     "gift_colour": "Choose a gift colour",
     "heading_first": "A little Christmas magic.",
     "heading_second": "A lot of everyday play.",
-    "choose_first": "Select this set",
-    "choose_second": "Add as second set",
+    "choose_first": "Add set",
+    "choose_second": "Add set",
     "first_short": "First set",
     "second_short": "Second set",
     "choosing_first": "Choose your first set",
@@ -782,11 +782,13 @@
     "offer_change": "Choose another offer above",
     "one_step": "Choose your play set",
     "two_step": "Choose your two play sets",
-    "one_step_copy": "Choose a style and colour, then your free gift.",
-    "two_step_copy": "Choose your first and second sets below, then your free gift.",
+    "one_step_copy": "Choose a style and colour, then add your set to choose your free gift.",
+    "two_step_copy": "Choose a colour and add your first set, then your second. Your free gift is next.",
     "bundle_subtotal": "Original total",
     "bundle_saving": "Savings",
     "bundle_price": "Bundle total",
-    "saving_prefix": "Save"
+    "change_offer": "Change offer",
+    "change_set": "Change set",
+    "add_set": "Add set"
   }
 }

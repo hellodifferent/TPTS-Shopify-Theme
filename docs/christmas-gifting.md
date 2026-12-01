@@ -60,4 +60,11 @@ Prices use the store money format and the theme price classes. The six-style cat
 
 The new Mini Play Blocks + Quilted Play Mat offer is $180. It adds one of each as ordinary paid cart items, without a Christmas free-gift property. Customers can select both colours and add them to cart immediately. The merchant manages the $180 discount in Shopify; there is no separate theme readiness switch for this paid bundle. Existing free-gift and two-set readiness is independent and unchanged. Theme code does not create or enforce Shopify discounts.
 
-Fixed offer prices show their savings inline in announcement burgundy (#8D0A07). Blocks + Mat savings use the current prices of the chosen colours (lowest available choices before selection). The floating Reviews tab is hidden only when the Christmas page section is present. Mobile product cards and section headings use tighter spacing.
+Fixed offer prices show the original total crossed out inline. Blocks + Mat savings use the current prices of the chosen colours (lowest available choices before selection). The floating Reviews tab is hidden only when the Christmas page section is present. Mobile product cards and section headings use tighter spacing.
+
+
+After an offer is selected, the list becomes a compact selected-offer summary with Change offer. Reopening and reselecting the same offer preserves the set and gift choices. Selecting a different offer resets incompatible choices.
+
+Each product card has a centred Add set control below its swatches. Adding a single set collapses the catalogue to a selected-set summary and focuses the gift choices immediately below. Two-set offers advance to the second set before opening the gift step. Change set reopens the catalogue. Gift cards show their actual selected variant value crossed out beside Free Gift.
+
+Christmas-page Reviews suppression targets the whole Judge.me floating widget, including instances added after page load, in both CSS and the review script. It does not suppress reviews on other templates.

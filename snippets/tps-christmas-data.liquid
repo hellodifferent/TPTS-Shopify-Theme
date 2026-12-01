@@ -14,7 +14,10 @@
   {%- endfor -%}],
   "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "strings": {
-    "saving_prefix": {{ 'tps_christmas.saving_prefix' | t | json }},
+    "change_offer": {{ 'tps_christmas.change_offer' | t | json }},
+    "change_set": {{ 'tps_christmas.change_set' | t | json }},
+    "add_set": {{ 'tps_christmas.add_set' | t | json }},
+
     "offer_list": {{ 'tps_christmas.offer_list' | t | json }},
     "offer_prompt": {{ 'tps_christmas.offer_prompt' | t | json }},
     "offer_one": {{ 'tps_christmas.offer_one' | t | json }},
