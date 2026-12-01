@@ -125,3 +125,52 @@ test('changing play-set family preserves the chosen colour when available', () =
   element.change({ target: { dataset: { field: 'family', index: '0' }, value: 'castle' } });
   assert.equal(element.selections[0], beige);
 });
+
+test('grid changes only the active slot and supports the same family twice', () => {
+  const { element } = harness();
+  const pastel = { handle: 'explorer', family: 'explorer', title: 'Explorer - Pastel', variants: [{ id: 101, price: 46000, available: true }] };
+  const beige = { handle: 'explorer-beige', family: 'explorer', title: 'Explorer - Beige', variants: [{ id: 102, price: 46000, available: true }] };
+  element.sets = [pastel, beige]; element.selections = [pastel, pastel]; element.count = 2;
+  element.ui = { querySelectorAll: () => [] };
+  element.choose({ dataset: { action: 'slot' }, value: '1' });
+  element.choose({ dataset: { action: 'set' }, value: beige.handle });
+  assert.equal(element.selections[0], pastel);
+  assert.equal(element.selections[1], beige);
+  element.choose({ dataset: { action: 'slot' }, value: '0' });
+  assert.equal(element.selections[1], beige);
+});
+test('previewing another family colour does not replace a chosen set', () => {
+  const { element } = harness();
+  const explorer = { handle: 'explorer', family: 'explorer', variants: [{ id: 101, available: true }] };
+  const castle = { handle: 'castle-beige', family: 'castle', variants: [{ id: 102, available: true }] };
+  element.sets = [explorer, castle]; element.selections = [explorer]; element.activeSlot = 0;
+  element.ui = { querySelectorAll: () => [] };
+  element.choose({ dataset: { action: 'preview-colour' }, value: castle.handle });
+  assert.equal(element.selections[0], explorer);
+  assert.equal(element.familyPreviews.get('castle'), castle);
+  element.choose({ dataset: { action: 'set' }, value: castle.handle });
+  assert.equal(element.selections[0], castle);
+});
+test('changing an active card colour preserves the other slot', () => {
+  const { element } = harness();
+  const white = { handle: 'castle-white', family: 'castle', variants: [{ id: 101, available: true }] };
+  const beige = { handle: 'castle-beige', family: 'castle', variants: [{ id: 102, available: true }] };
+  element.sets = [white, beige]; element.selections = [white, white]; element.count = 2; element.activeSlot = 1;
+  element.ui = { querySelectorAll: () => [] };
+  element.choose({ dataset: { action: 'preview-colour' }, value: beige.handle });
+  assert.equal(element.selections[0], white); assert.equal(element.selections[1], beige);
+});
+test('grid renders every configured family once, including sold-out styles', () => {
+  const { element, config } = harness();
+  config.strings = { sold_out: 'Sold out' };
+  config.sets = ['explorer', 'castle', 'step-slide', 'mini-step-slide', 'wave-climb', 'boucle'].flatMap((key, index) => [
+    { handle: key, family: key, title: `${key} - White`, variants: [{ id: index + 1, price: 32000, available: index !== 5 }] },
+    { handle: `${key}-beige`, family: key, title: `${key} - Beige`, variants: [{ id: index + 11, price: 32000, available: index !== 5 }] }
+  ]);
+  element.selections = [config.sets[0], config.sets[2]]; element.activeSlot = 0; element.count = 2;
+  element.money = (price) => `$${price / 100}`;
+  const html = element.setGrid();
+  assert.equal((html.match(/class="tps-christmas-family-card"/g) || []).length, 6);
+  assert.match(html, /Sold out/); assert.match(html, / disabled/);
+  assert.doesNotMatch(html, /data-field="family"/);
+});

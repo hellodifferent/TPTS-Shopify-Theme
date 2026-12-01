@@ -717,6 +717,16 @@
     "explore_builder": "Find their Christmas favourite",
     "gift_colour": "Choose a gift colour",
     "heading_first": "A little Christmas magic.",
-    "heading_second": "A lot of everyday play."
+    "heading_second": "A lot of everyday play.",
+    "choose_first": "Select as first set",
+    "choose_second": "Select as second set",
+    "first_short": "First set",
+    "second_short": "Second set",
+    "choosing_first": "Choose your first set",
+    "choosing_second": "Choose your second set",
+    "grid_hint": "Choose a colour, then select a set. You can choose the same style twice.",
+    "grid_label": "Choose a play set",
+    "selected_set": "Selected",
+    "sold_out": "Sold out"
   }
 }

@@ -13,6 +13,17 @@
   {%- endfor -%}],
   "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "strings": {
+    "choose_first": {{ 'tps_christmas.choose_first' | t | json }},
+    "choose_second": {{ 'tps_christmas.choose_second' | t | json }},
+    "first_short": {{ 'tps_christmas.first_short' | t | json }},
+    "second_short": {{ 'tps_christmas.second_short' | t | json }},
+    "choosing_first": {{ 'tps_christmas.choosing_first' | t | json }},
+    "choosing_second": {{ 'tps_christmas.choosing_second' | t | json }},
+    "grid_hint": {{ 'tps_christmas.grid_hint' | t | json }},
+    "grid_label": {{ 'tps_christmas.grid_label' | t | json }},
+    "selected_set": {{ 'tps_christmas.selected_set' | t | json }},
+    "sold_out": {{ 'tps_christmas.sold_out' | t | json }},
+
     "gift_blocks": {{ 'tps_christmas.gift_blocks' | t | json }},
     "gift_mat": {{ 'tps_christmas.gift_mat' | t | json }},
     "gift_colour": {{ 'tps_christmas.gift_colour' | t | json }},

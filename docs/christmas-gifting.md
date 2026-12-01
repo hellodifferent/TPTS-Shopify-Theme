@@ -20,7 +20,7 @@ The curated eligible list contains the six play-set families and their colours. 
 
 ## Design
 
-The design uses TPS heading and body font variables, cream backgrounds, warm brown accents and borderless offer columns. The hero pairs editorial copy with product photography. The builder uses quiet native family selects, current product swatch metafields, large visual gift choices, keyboard-visible focus and a restrained price summary. Selected colours are preserved when switching set families where available. Cart and product callouts use the same typography and palette.
+The design uses TPS heading and body font variables, cream backgrounds, warm brown accents and borderless offer columns. The hero pairs editorial copy with product photography. The builder shows all six set families in a three-column desktop grid and two-column mobile grid, using current product swatch metafields, visual gift choices, keyboard-visible focus and a restrained price summary. First/second slot controls keep each chosen set and colour independent, including two colours of the same style. Swatches on an unselected family preview its colour before the shopper selects it; a swatch on the active selected family updates that slot directly. Sold-out families stay visible but cannot be selected. Cart and product callouts use the same typography and palette.
 
 ## Before a storefront trial
 
