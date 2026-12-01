@@ -14,7 +14,16 @@
 .tps-collection-action .btn[name="add"],
 .product-block .btn[name="add"],
 .tps-cart-drawer .btn[name="add"],
-.tps-cart-quick-add__link,
+.tps-cart-quick-add__link {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  color: #171717 !important;
+  box-shadow: none;
+  text-transform: uppercase;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
 .tps-christmas-cart .tps-christmas-button[data-action="add"] {
   background-color: #fff !important;
   border-color: #ddd !important;
@@ -24,7 +33,11 @@
  .tps-collection-action .btn[name="add"]:hover,
  .product-block .btn[name="add"]:hover,
  .tps-cart-drawer .btn[name="add"]:hover,
- .tps-cart-quick-add__link:hover,
+ .tps-cart-quick-add__link:hover {
+   background: transparent !important;
+   border: 0 !important;
+   color: #171717 !important;
+ }
  .tps-christmas-cart .tps-christmas-button[data-action="add"]:hover {
    background-color: #f7f5f1 !important;
    border-color: #ccc !important;
