@@ -1,0 +1,19 @@
+{% doc %}
+  Collapsible terms for the Christmas gifting offers.
+{% enddoc %}
+<details-disclosure class="tps-christmas-offer-terms">
+  <details class="disclosure">
+    <summary class="disclosure__title">{{ 'tps_christmas_terms.title' | t | escape }}</summary>
+    <div class="disclosure__panel has-motion">
+      <div class="disclosure__content rte">
+        {%- assign term_groups = 'run,gift,two,corner,little,good' | split: ',' -%}
+        {%- for group in term_groups -%}
+          {%- assign heading_key = 'tps_christmas_terms.' | append: group | append: '_heading' -%}
+          {%- assign content_key = 'tps_christmas_terms.' | append: group | append: '_html' -%}
+          <h3>{{ heading_key | t | escape }}</h3>
+          {{ content_key | t }}
+        {%- endfor -%}
+      </div>
+    </div>
+  </details>
+</details-disclosure>

@@ -795,5 +795,20 @@
     "gift_cart_note": "Your Christmas gift is in the cart. One gift per cart.",
     "corner_no_balls": "Set + ball pit, no balls",
     "corner_with_balls": "Set + ball pit + 200 balls"
+  },
+  "tps_christmas_terms": {
+    "title": "Christmas Gifting Offers: Terms & Conditions",
+    "run_heading": "When the offers run",
+    "run_html": "<p>These offers run from Wednesday 2nd December 2026 until 11:59pm AEDT on 25th December 2026. We may end an offer prior to the 25th of December if an item sells out.</p>",
+    "gift_heading": "Free gift with any play set",
+    "gift_html": "<ul><li>Buy any play set and receive a free set of Mini Play Blocks or a Quilted Play Mat (valued at $120)</li><li>One free gift per order</li><li>Add your chosen gift to your cart and it will be free at checkout (no code needed)</li><li>Play sets included: Castle, Explorer, Step &amp; Slide, Wave &amp; Climb, Mini Step &amp; Slide, Soft Play Ball Pits, and the Boucle Soft Play Set</li><li>Gift colours are subject to availability</li></ul>",
+    "two_heading": "Save 20% when you buy two play sets",
+    "two_html": "<ul><li>Buy two or more play sets in the same order and save 20% on those play sets</li><li>This offer can't be combined with the free gift. If your order qualifies for both, we'll automatically apply the 20% off</li></ul>",
+    "corner_heading": "The Boucle Play Corner Set",
+    "corner_html": "<ul><li>Boucle Soft Play Set + Boucle Ball Pit + 200 balls: $448 (normally $560)</li><li>Boucle Soft Play Set + Boucle Ball Pit: $408 (normally $510)</li></ul>",
+    "little_heading": "The Little Play Set",
+    "little_html": "<ul><li>Mini Play Blocks + Quilted Play Mat: $180 with free shipping (normally $240)</li></ul>",
+    "good_heading": "Good to know",
+    "good_html": "<ul><li>Bundles are already discounted, so they aren't eligible for the free gift or the 20% off offer, or welcome discounts</li><li>Offers can't be used with other discount codes unless we say so</li><li>Offers apply to new orders only and can't be added to orders already placed</li><li>Free gifts have no cash value and can't be exchanged for cash or credit</li><li>If you return a play set that came with a free gift, please return the gift too, or its value ($120) may be deducted from your refund</li><li>Free shipping applies to orders over $250 and to the Little Play Set. Christmas delivery is guaranteed for orders placed by 15th of December within our delivery areas</li><li>Your rights under Australian Consumer Law are not affected</li><li>We may change or end these offers at any time</li></ul>"
   }
 }
