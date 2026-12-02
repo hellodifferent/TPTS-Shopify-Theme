@@ -7,7 +7,7 @@
 .tps-christmas-hero { padding: 68px 28px 20px; margin-bottom: 36px; text-align: center; background: #fff; }
 .tps-christmas-hero__copy { max-width: 900px; margin: auto; }
 .tps-christmas-page .tps-christmas-hero h1 { color: #8d0a07; font-size: clamp(38px, 4.3vw, 62px); line-height: 1.15; margin: 0 0 18px; }
-.tps-christmas-hero__copy p { margin: 0 auto; font-size: 15px; line-height: 1.65; }
+.tps-christmas-hero__copy p { max-width: 810px; margin: 0 auto; font-size: 15px; line-height: 1.65; }
 .tps-christmas-hero__copy p span { display: block; }
 .tps-christmas-hero__art { width: min(220px, 100%); margin: 28px auto 0; }
 .tps-christmas-hero__art img { display: block; width: 100%; height: auto; }
