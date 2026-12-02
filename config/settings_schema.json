@@ -1984,6 +1984,13 @@
         "type": "product",
         "id": "tps_christmas_corner",
         "label": "Boucl\u00e9 Play Corner bundle"
+      },
+      {
+        "type": "product_list",
+        "id": "tps_christmas_corner_options",
+        "label": "Boucl\u00e9 Play Corner setups",
+        "limit": 4,
+        "info": "Select the no-balls bundle and all three 200-ball mixes. Also connects their product-page setup selectors."
       }
     ]
   }

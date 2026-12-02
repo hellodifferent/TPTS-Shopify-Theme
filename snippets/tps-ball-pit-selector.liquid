@@ -5,6 +5,16 @@
 {%- liquid
   assign pairings = product.metafields.custom.bundled_pairings.value
   assign pit_only = product.metafields.custom.ball_pit_only.value
+  assign corner_ids = settings.tps_christmas_corner_options | map: 'id'
+  assign corner = false
+  if corner_ids contains product.id
+    assign corner = true
+    assign pairings = settings.tps_christmas_corner_options
+    assign pit_only = true
+    if product.title contains ' Balls - '
+      assign pit_only = false
+    endif
+  endif
   assign ball_count = 300
   if product.title contains 'Boucle' or product.title contains 'Bouclé' or product.title contains 'Foldable Ball Pit'
     assign ball_count = 200
@@ -15,6 +25,7 @@
       break
     endif
   endfor
+  assign setup_heading = 'tps_pit_selector.setup_label' | t
   assign mix_heading = 'tps_pit_selector.mix_label' | t
   if pit_only == true
     assign mix_heading = 'tps_pit_selector.add_balls_count_label' | t: count: ball_count
@@ -27,7 +38,14 @@
   endif
   for pairing in pairings
     if pairing != blank and pairing.url != blank
-      if pairing.metafields.custom.ball_pit_only.value == true
+      assign pairing_pit_only = pairing.metafields.custom.ball_pit_only.value
+      if corner
+        assign pairing_pit_only = true
+        if pairing.title contains ' Balls - '
+          assign pairing_pit_only = false
+        endif
+      endif
+      if pairing_pit_only == true
         assign pit_product = pairing
       else
         assign bundle_count = bundle_count | plus: 1
@@ -43,20 +61,20 @@
 -%}
 {%- if pit_product != nil -%}
   <div class="tps-pit-selector input-row not-in-quickbuy" {{ block.shopify_attributes }}>
-    <h2 class="tps-pit-selector__heading">{{ block.settings.heading | escape }}</h2>
+    <h2 class="tps-pit-selector__heading">{{ block.settings.heading | default: setup_heading | escape }}</h2>
     <nav class="tps-pit-selector__setups" aria-label="{{ 'tps_pit_selector.setup_label' | t | escape }}">
       <a class="tps-pit-selector__option{% if product.id == pit_product.id %} is-selected{% endif %}" href="{{ pit_product.url }}"{% if product.id == pit_product.id %} aria-current="page"{% endif %}>
-        <span>{{ 'tps_pit_selector.pit_only' | t }}</span>
+        <span>{% if corner %}{{ 'tps_christmas.corner_no_balls' | t }}{% else %}{{ 'tps_pit_selector.pit_only' | t }}{% endif %}</span>
         {%- render 'tps-ball-pit-selector-price', product: pit_product -%}
       </a>
       {%- if bundle_product != nil -%}
         <a class="tps-pit-selector__option{% if pit_only == false %} is-selected{% endif %}" href="{{ bundle_product.url }}"{% if product.id == bundle_product.id %} aria-current="page"{% endif %}>
-          <span>{{ 'tps_pit_selector.with_balls_count' | t: count: ball_count }}</span>
+          <span>{% if corner %}{{ 'tps_christmas.corner_with_balls' | t }}{% else %}{{ 'tps_pit_selector.with_balls_count' | t: count: ball_count }}{% endif %}</span>
           {%- render 'tps-ball-pit-selector-price', product: bundle_product -%}
         </a>
       {%- else -%}
         <span class="tps-pit-selector__option tps-pit-selector__option--pending" aria-disabled="true">
-          <span>{{ 'tps_pit_selector.with_balls_count' | t: count: ball_count }}</span>
+          <span>{% if corner %}{{ 'tps_christmas.corner_with_balls' | t }}{% else %}{{ 'tps_pit_selector.with_balls_count' | t: count: ball_count }}{% endif %}</span>
           <span class="tps-pit-selector__price">{{ 'tps_pit_selector.coming_soon' | t }}</span>
         </span>
       {%- endif -%}
@@ -65,7 +83,19 @@
       <h3 class="tps-pit-selector__mix-heading">{{ mix_heading | escape }}</h3>
       <nav class="tps-pit-selector__mixes" aria-label="{{ mix_heading | escape }}">
         {%- for pairing in pairings -%}
-          {%- if pairing != blank and pairing.url != blank and pairing.metafields.custom.ball_pit_only.value != true -%}
+          {%- liquid
+            assign is_mix = false
+            if pairing != blank and pairing.url != blank
+              if corner
+                if pairing.title contains ' Balls - '
+                  assign is_mix = true
+                endif
+              elsif pairing.metafields.custom.ball_pit_only.value != true
+                assign is_mix = true
+              endif
+            endif
+          -%}
+          {%- if is_mix -%}
             {%- liquid
               assign mix_name = pairing.title | split: ' Balls - ' | last | remove: ' Mix'
               assign mix_description = ''

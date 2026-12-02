@@ -670,7 +670,7 @@
     "two": "20% off when you buy 2 play sets",
     "two_copy": "Choose two eligible play sets and save 20% on both. Your free gift is still included.",
     "corner": "The Bouclé Play Corner",
-    "corner_copy": "Our Bouclé Soft Play Set and Bouclé Ball Pit with 200 balls.",
+    "corner_copy": "Our Bouclé Soft Play Set and Bouclé Ball Pit. Choose your setup below.",
     "corner_price": "$420",
     "corner_original": "$560",
     "corner_saving": "Save $140",
@@ -772,7 +772,7 @@
     "offer_two": "Two play sets, 20% off both",
     "offer_two_copy": "Save 20% on any two play sets this Christmas",
     "offer_corner": "The Bouclé Play Corner",
-    "offer_corner_copy": "Our Bouclé Soft Play Set and Bouclé Ball Pit with 200 balls.",
+    "offer_corner_copy": "Our Bouclé Soft Play Set and Bouclé Ball Pit. Add 200 balls in your favourite mix.",
     "offer_mini": "Mini Play Blocks + Quilted Play Mat",
     "offer_mini_copy": "A soft, beautiful first play space for little ones finding their feet.",
     "mini_blocks": "Mini Play Blocks",
@@ -792,6 +792,8 @@
     "add_set": "ADD TO BUNDLE",
     "product_gift_heading": "A little Christmas gift from us",
     "product_gift_intro": "Receive a free set of Mini Play Blocks or a Quilted Play Mat with selected soft play sets. Our gift to you this Christmas.",
-    "gift_cart_note": "Your Christmas gift is in the cart. One gift per cart."
+    "gift_cart_note": "Your Christmas gift is in the cart. One gift per cart.",
+    "corner_no_balls": "Set + ball pit, no balls",
+    "corner_with_balls": "Set + ball pit + 200 balls"
   }
 }

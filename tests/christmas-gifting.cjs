@@ -21,7 +21,7 @@ function harness() {
   const gift = { id: 201, price: 12000, available: true };
   const config = { ready: true, currency: 'AUD', sets: [{ variants: [variant] }], gifts: [{ variants: [gift] }], strings: { error: 'error', added: 'added', existing_gift: 'existing' } };
   const element = new Selector();
-  Object.assign(element, { root: '/', config, cart: { currency: 'AUD', items: [] }, mode: 'builder', count: 1, selections: [{ variants: [variant] }], giftId: '201', busy: false, render() {}, isConnected: false });
+  Object.assign(element, { root: '/', config, cart: { currency: 'AUD', items: [] }, mode: 'builder', offer: 'one', count: 1, selections: [{ variants: [variant] }], giftId: '201', busy: false, render() {}, isConnected: false });
   return { Selector, context, element, config, variant, gift, events, requests };
 }
 const plain = (value) => JSON.parse(JSON.stringify(value));
@@ -334,4 +334,46 @@ test('cart gift selection shares the contained product gift cards',()=>{
 test('drawer hides the gift chooser as soon as a gift is in the cart',()=>{
  const {element,Selector,context}=harness();element.render=Selector.prototype.render;element.mode='cart';element.dataset={drawer:'true'};element.ui={innerHTML:'old chooser'};element.contains=()=>false;context.document.activeElement=null;element.sets=element.config.sets;element.cart.items=[{variant_id:201,quantity:1,final_line_price:0,properties:{_tps_christmas_gift:'1'}}];
  element.render();assert.equal(element.hidden,true);assert.equal(element.ui.innerHTML,'');
+});
+function cornerFixture(element) {
+  element.offer = 'corner';
+  element.config.corners = [
+    {handle:'corner', title:'Boucle Soft Play & Ball Pit Set', image:'/no-balls.jpg', variants:[{id:301,price:38000,compareAtPrice:51000,available:true}]},
+    {handle:'cloud', title:'Boucle Soft Play & Ball Pit Set + 200 Balls - Cloud Mix', image:'/cloud.jpg', variants:[{id:302,price:42000,compareAtPrice:56000,available:true}]},
+    {handle:'ocean', title:'Boucle Soft Play & Ball Pit Set + 200 Balls - Ocean Mix', image:'/ocean.jpg', variants:[{id:303,price:46000,compareAtPrice:56000,available:true}]},
+    {handle:'pink', title:'Boucle Soft Play & Ball Pit Set + 200 Balls - Pink Blossom Mix', image:'/pink.jpg', variants:[{id:304,price:42000,compareAtPrice:56000,available:true}]}
+  ];
+  Object.assign(element.config.strings,{from:'From',corner_no_balls:'Set + ball pit, no balls',corner_with_balls:'Set + ball pit + 200 balls'});
+}
+test('Play Corner list uses live minimum price and its matching compare-at price', () => {
+  const {element}=harness();cornerFixture(element);
+  assert.match(element.fixedPrice('corner'),/From \$380\.00/);
+  assert.match(element.fixedPrice('corner'),/\$510\.00/);
+  element.config.corners[0].variants[0].available=false;
+  assert.match(element.fixedPrice('corner'),/From \$420\.00/);
+  assert.match(element.fixedPrice('corner'),/\$560\.00/);
+});
+test('each Play Corner setup displays its own price, image and selected state', () => {
+  const {element}=harness();cornerFixture(element);element.cornerHandle='ocean';
+  const html=element.cornerBundle();
+  assert.match(html,/src="\/ocean.jpg"/);
+  assert.match(html,/value="ocean" aria-pressed="true"/);
+  assert.match(html,/\$460\.00/);assert.match(html,/\$560\.00/);
+  assert.equal((html.match(/class="tps-pit-selector__mix/g)||[]).length>3,true);
+});
+test('Play Corner adds exactly the selected Shopify bundle, without a gift or component lines', async () => {
+  const {element,requests}=harness();cornerFixture(element);element.cornerHandle='pink';
+  await element.add();
+  assert.deepEqual(plain(requests[1].body.items),[{id:304,quantity:1}]);
+  assert.equal(element.message,'added');
+});
+test('sold out Play Corner selection cannot be added and remains visible', async () => {
+  const {element,requests}=harness();cornerFixture(element);element.cornerHandle='ocean';element.config.corners[2].variants[0].available=false;
+  assert.match(element.cornerBundle(),/data-action="add" disabled/);
+  await element.add();assert.equal(requests.length,0);
+});
+test('Play Corner keeps the currency guard on its cart request', async () => {
+  const {element,context,requests}=harness();cornerFixture(element);
+  context.fetch=async(url)=>{requests.push({url});return {ok:true,json:async()=>({currency:'NZD'})};};
+  await element.add();assert.equal(requests.length,1);assert.equal(element.message,'error');
 });

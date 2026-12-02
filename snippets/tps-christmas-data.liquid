@@ -7,6 +7,7 @@
   "moneyFormat": {{ shop.money_format | strip_html | json }},
   "currency": {{ cart.currency.iso_code | json }},
   "cartUrl": {{ routes.cart_url | json }},
+  "corners": [{%- for choice in settings.tps_christmas_corner_options -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "sets": [{%- assign comma = false -%}{%- for choice in settings.tps_christmas_sets -%}
     {%- unless choice.handle == 'boucle-soft-play-ball-pit-set' -%}
       {%- if comma -%},{%- endif -%}{%- render 'tps-christmas-product-data', choice: choice -%}{%- assign comma = true -%}
@@ -14,6 +15,17 @@
   {%- endfor -%}],
   "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "strings": {
+    "from": {{ 'products.product.from' | t | json }},
+    "corner_no_balls": {{ 'tps_christmas.corner_no_balls' | t | json }},
+    "corner_with_balls": {{ 'tps_christmas.corner_with_balls' | t | json }},
+    "corner_balls_prompt": {{ 'tps_pit_selector.mix_label' | t | json }},
+    "setup_label": {{ 'tps_pit_selector.setup_label' | t | json }},
+    "cloud": {{ 'tps_pit_selector.cloud' | t | json }},
+    "ocean": {{ 'tps_pit_selector.ocean' | t | json }},
+    "pink_blossom": {{ 'tps_pit_selector.pink_blossom' | t | json }},
+    "cloud_description": {{ 'tps_pit_selector.cloud_200_description' | t | json }},
+    "ocean_description": {{ 'tps_pit_selector.ocean_200_description' | t | json }},
+    "pink_description": {{ 'tps_pit_selector.pink_200_description' | t | json }},
     "product_cta": {{ 'tps_christmas.product_cta' | t | json }},
     "change_offer": {{ 'tps_christmas.change_offer' | t | json }},
     "change_set": {{ 'tps_christmas.change_set' | t | json }},

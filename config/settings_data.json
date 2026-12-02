@@ -1060,7 +1060,13 @@
         "disabled": false,
         "settings": {}
       }
-    }
+    },
+    "tps_christmas_corner_options": [
+      "boucle-soft-play-ball-pit-set",
+      "boucle-soft-play-ball-pit-set-white-ball-mix",
+      "boucle-soft-play-ball-pit-set-blue-ball-mix",
+      "boucle-soft-play-ball-pit-set-200-pink-ball-mix"
+    ]
   },
   "platform_customizations": {
     "custom_css": [

@@ -278,3 +278,18 @@ tps-christmas-selector.tps-christmas-cart .tps-christmas-product-gift .tps-chris
 }
 
 .tps-christmas-summary__savings { color: #8d0a07; }
+
+.tps-christmas-corner-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; max-width: 1000px; margin: 0 auto; }
+.tps-christmas-corner-image { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.tps-christmas-corner-grid button.tps-pit-selector__option,
+.tps-christmas-corner-grid button.tps-pit-selector__mix { width: 100%; text-align: start; font-family: inherit; cursor: pointer; }
+.tps-christmas-corner-grid .tps-christmas-button { width: 100%; margin-top: 8px; }
+.tps-christmas-corner-grid small { display: block; margin-top: 12px; font-size: 12px; }
+.tps-christmas-corner-grid .tps-pit-selector button:focus-visible { outline: 2px solid #8d7460; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .tps-christmas-corner-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tps-christmas-corner-image { max-width: 400px; justify-self: center; }
+}
+
+.tps-christmas-corner-grid .tps-pit-selector__heading,
+.tps-christmas-corner-grid .tps-pit-selector__mix-heading { font-family: var(--base-font-family); font-size: 14px; font-weight: 600; margin-bottom: 12px; }

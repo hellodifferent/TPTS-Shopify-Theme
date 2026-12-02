@@ -53,7 +53,7 @@
       this.offer = '';
       this.editingSet = true;
       this.miniIds = ['', ''];
-      this.cornerMarkup = this.querySelector('[data-christmas-corner]')?.innerHTML || '';
+      this.cornerHandle = '';
       this.activeSlot = 0;
       this.familyPreviews = new Map();
       this.cart = null;
@@ -79,6 +79,7 @@
         if (button?.dataset.action === 'offer') this.selectOffer(button.value);
         if (button?.dataset.action === 'change-set' && !this.busy) { this.editingSet = true; this.activeSlot = Number(button.dataset.index); this.render(); this.ui.querySelector('.tps-christmas-stage--sets')?.focus(); }
         if (button?.dataset.action === 'mini-colour' && !this.busy) { this.miniIds[Number(button.dataset.index)] = button.value; this.message = ''; this.render(); }
+        if (button?.dataset.action === 'corner' && !this.busy) { this.cornerHandle = button.value; this.message = ''; this.render(); }
         if (button?.dataset.action === 'add') this.add();
         if (button?.dataset.action === 'remove') this.removeGift();
         if (['clear-gift', 'colour', 'gift', 'slot', 'set', 'preview-colour', 'add-second', 'remove-second'].includes(button?.dataset.action)) this.choose(button);
@@ -119,10 +120,44 @@
       this.ui.querySelector('[data-offer-panel]')?.focus({ preventScroll: true });
       this.ui.querySelector('[data-offer-panel]')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
+    cornerChoices() {
+      return this.config.corners || [];
+    }
+    cornerSelection() {
+      const choices = this.cornerChoices();
+      const product = choices.find((choice) => choice.handle === this.cornerHandle) || choices.find(available) || choices[0];
+      const variant = product && (product.variants.find((choice) => choice.available) || product.variants[0]);
+      return { product, variant };
+    }
     fixedPrice(offer) {
-      const original = offer === 'corner' ? 56000 : this.miniAmounts().subtotal;
-      const price = offer === 'corner' ? 42000 : 18000;
-      return `<span class="tps-christmas-list-price price"><span class="price__current">${esc(this.money(price))}</span>${original > price ? `<s class="tps-christmas-original">${esc(this.money(original))}</s>` : ''}</span>`;
+      const variants = this.cornerChoices().flatMap((product) => product.variants);
+      const availableVariants = variants.filter((variant) => variant.available);
+      const lowest = (availableVariants.length ? availableVariants : variants).reduce((lowest, variant) => !lowest || variant.price < lowest.price ? variant : lowest, null);
+      if (offer === 'corner' && !lowest) return '';
+      const original = offer === 'corner' ? lowest.compareAtPrice : this.miniAmounts().subtotal;
+      const price = offer === 'corner' ? lowest.price : 18000;
+      return `<span class="tps-christmas-list-price price"><span class="price__current">${offer === 'corner' && new Set(variants.map((variant) => variant.price)).size > 1 ? `${esc(this.config.strings.from)} ` : ''}${esc(this.money(price))}</span>${original > price ? `<s class="tps-christmas-original">${esc(this.money(original))}</s>` : ''}</span>`;
+    }
+    cornerBundle() {
+      const s = this.config.strings;
+      const { product, variant } = this.cornerSelection();
+      if (!product || !variant) return `<p>${esc(s.sold_out)}</p>`;
+      const choices = this.cornerChoices();
+      const base = choices.find((choice) => !choice.title.includes(' Balls - '));
+      const mixes = choices.filter((choice) => choice.title.includes(' Balls - '));
+      const withBalls = product.title.includes(' Balls - ');
+      const chosenMix = withBalls ? product : mixes.find(available) || mixes[0];
+      const price = (choice) => {
+        const current = choice.variants.find((variant) => variant.available) || choice.variants[0];
+        return `<span class="tps-pit-selector__price"><span>${esc(current.formattedPrice || this.money(current.price))}</span>${current.compareAtPrice > current.price ? `<s>${esc(this.money(current.compareAtPrice))}</s>` : ''}</span>`;
+      };
+      const option = (choice, label, selected) => choice ? `<button type="button" class="tps-pit-selector__option${selected ? ' is-selected' : ''}" data-action="corner" data-focus="corner-setup-${esc(choice.handle)}" value="${esc(choice.handle)}" aria-pressed="${selected}"><span>${esc(label)}</span>${price(choice)}</button>` : '';
+      return `<div class="tps-christmas-corner-grid"><img class="tps-christmas-corner-image" src="${esc(product.image)}" alt="${esc(product.title)}" width="640" height="640"><div><p>${esc(s.corner_copy)}</p><div class="tps-pit-selector"><h3 class="tps-pit-selector__heading">${esc(s.setup_label)}</h3><div class="tps-pit-selector__setups" role="group" aria-label="${esc(s.setup_label)}">${option(base, s.corner_no_balls, !withBalls)}${option(chosenMix, s.corner_with_balls, withBalls)}</div>${mixes.length ? `<h3 class="tps-pit-selector__mix-heading">${esc(s.corner_balls_prompt)}</h3><div class="tps-pit-selector__mixes" role="group" aria-label="${esc(s.corner_balls_prompt)}">${mixes.map((choice) => {
+        const mix = choice.title.split(' Balls - ').pop().replace(' Mix', '');
+        const key = mix === 'Cloud' ? 'cloud' : mix === 'Ocean' ? 'ocean' : 'pink_blossom';
+        const colours = key === 'cloud' ? ['white', 'transparent'] : ['white', key === 'ocean' ? 'blue' : 'pink'];
+        return `<button type="button" class="tps-pit-selector__mix${choice.handle === product.handle ? ' is-selected' : ''}" data-action="corner" data-focus="corner-mix-${esc(choice.handle)}" value="${esc(choice.handle)}" aria-pressed="${choice.handle === product.handle}"><span class="tps-pit-selector__mix-header"><span class="tps-pit-selector__mix-name">${esc(s[key] || mix)}</span><span class="tps-pit-selector__ball-swatches" aria-hidden="true">${colours.map((colour) => `<span class="tps-pit-selector__ball-swatch tps-pit-selector__ball-swatch--${colour}"></span>`).join('')}</span></span>${price(choice)}<span class="tps-pit-selector__mix-description">${esc(s[key === 'pink_blossom' ? 'pink_description' : `${key}_description`])}</span>${!available(choice) ? `<span class="tps-pit-selector__availability">${esc(s.sold_out)}</span>` : ''}</button>`;
+      }).join('')}</div>` : ''}</div><button type="button" class="btn btn--primary tps-christmas-button" data-action="add"${this.cart && this.config.ready && !this.busy && variant.available ? '' : ' disabled'}>${esc(this.busy ? s.adding : variant.available ? s.add : s.sold_out)}</button><small>${esc(s.corner_terms)}</small></div></div>`;
     }
     offerList() {
       const s = this.config.strings;
@@ -332,7 +367,7 @@
         const intro = this.offer === 'one' ? s.one_step_copy : this.offer === 'two' ? s.two_step_copy : '';
         const stageHeader = showGift && ['one', 'two'].includes(this.offer) ? '' : `<header><h2>${esc(heading)}</h2>${intro ? `<p>${esc(intro)}</p>` : ''}</header>`;
         const opening = `${this.offerList()}${this.offer ? `<section class="tps-christmas-offer-panel" data-offer-panel tabindex="-1" aria-label="${esc(heading)}">${stageHeader}` : ''}`;
-        html = !this.offer ? opening : this.offer === 'corner' ? `${opening}${this.cornerMarkup}</section>` : this.offer === 'mini' ? `${opening}${this.miniBundle()}</section>` : `${opening}<div class="tps-christmas-build-grid"><section class="tps-christmas-stage tps-christmas-stage--sets" tabindex="-1" aria-label="${esc(s.stage_sets)}">${showGift ? this.selectedSets() : this.selectionSlots() + this.setGrid()}</section>${showGift ? `
+        html = !this.offer ? opening : this.offer === 'corner' ? `${opening}${this.cornerBundle()}</section>` : this.offer === 'mini' ? `${opening}${this.miniBundle()}</section>` : `${opening}<div class="tps-christmas-build-grid"><section class="tps-christmas-stage tps-christmas-stage--sets" tabindex="-1" aria-label="${esc(s.stage_sets)}">${showGift ? this.selectedSets() : this.selectionSlots() + this.setGrid()}</section>${showGift ? `
         <div class="tps-christmas-sidebar"><section id="ChristmasGift" tabindex="-1" class="tps-christmas-stage tps-christmas-stage--gift" aria-label="${esc(s.gift)}"><header class="tps-christmas-stage__header"><div><h3>${esc(s.builder_gift_title)}</h3><p>${esc(s.gift_copy)}</p></div></header>${giftSection}</section>
         <section class="tps-christmas-stage tps-christmas-summary" aria-label="${esc(s.stage_review)}"><header class="tps-christmas-stage__header"><h3>${esc(s.builder_summary_title)}</h3></header>
         ${this.count === 2 && chosenSets.length < 2 ? `<p class="tps-christmas-pending" role="status">${esc(s.second_pending)}</p>` : ''}
@@ -402,7 +437,12 @@
     }
     async add() {
       if (this.mode === 'builder' && this.offer === 'mini') return this.addMiniBundle();
-      if (this.mode === 'builder' && ['corner', ''].includes(this.offer)) return;
+      if (this.mode === 'builder' && this.offer === 'corner') {
+        const { variant } = this.cornerSelection();
+        if (this.config.ready && variant?.available) return this.addPaidItems([{ id: variant.id, quantity: 1 }]);
+        return;
+      }
+      if (this.mode === 'builder' && !this.offer) return;
       if (!this.config.ready || this.busy || ChristmasSelector.mutating || !this.cart) return;
       ChristmasSelector.mutating = true;
       this.busy = true;
@@ -431,11 +471,14 @@
       if (this.busy || ChristmasSelector.mutating || !this.cart) return;
       const selected = this.miniChoices().map((choices, index) => choices.find(({ variant }) => String(variant.id) === this.miniIds[index]));
       if (!selected.every(Boolean)) return;
+      return this.addPaidItems(selected.map(({ variant }) => ({ id: variant.id, quantity: 1 })));
+    }
+    async addPaidItems(items) {
+      if (this.busy || ChristmasSelector.mutating || !this.cart) return;
       this.busy = true; ChristmasSelector.mutating = true; this.message = ''; this.render();
       try {
         const response = await fetch(`${this.root}cart.js`);
         if (!response.ok || (await response.json()).currency !== 'AUD') throw new Error();
-        const items = selected.map(({ variant }) => ({ id: variant.id, quantity: 1 }));
         const added = await fetch(`${this.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items }) });
         if (!added.ok) throw new Error();
         this.message = this.config.strings.added;

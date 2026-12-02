@@ -6,7 +6,7 @@ Branch: `feature/christmas-gifting-ux`, based on main `205497ebc5edbee3e55f22360
 
 - One eligible play set: one free Mini Play Blocks or Quilted Play Mat gift.
 - Two eligible play sets: 20% off the two sets, with the same single free gift.
-- Bouclé Play Corner: one existing bundle product, $420, advertised saving $140 against $560. Excluded from the other two offers.
+- Bouclé Play Corner: four Shopify bundle products, with no balls or 200 balls in Cloud, Ocean or Pink Blossom. All prices and compare-at prices come from those products. Excluded from the free-gift and two-set offers.
 
 The curated eligible list contains the six play-set families and their colours. Ball pits, Mini Play Blocks and play mats are not qualifying sets. Unavailable colours are omitted from the builder. Products resolve through Shopify's current-market resource settings. This first campaign is AUD only.
 
@@ -40,7 +40,9 @@ Check Shopify discount combination support for these exact rules before enabling
 
 ## Catalog issue to resolve
 
-The existing draft `boucle-soft-play-ball-pit-set` is $420 but its compare-at price is **$690**, not the **$560** implied by the supplied $140 saving. Confirm and correct that catalog price before launch. It also has no featured image; the offer card currently uses photos of its two component products. The bundle remains draft and its link is unavailable until Shopify exposes an available product and offer readiness is enabled.
+The four Play Corner products are connected in Theme settings > Christmas gifting > Bouclé Play Corner setups. This shared list powers the native product-page setup selector and the Christmas offer builder. The no-balls product is identified by its title without ` Balls - `; the three mixes use the existing ball-pit naming convention. Changing setup on a product page links to that actual product. In the builder it updates the photo, price and selected bundle variant, then adds exactly that Shopify bundle to the cart. No component products or free gift are added. Unavailable products remain visible but cannot be added. The offer list shows the lowest available price and the matching compare-at price.
+
+Catalogue checked on 2 December 2026: no balls $380 / $510 compare-at; Cloud and Pink Blossom $420 / $560; Ocean $460 / $560. The Ocean difference was flagged to the merchant; pricing was not changed. All four products are unlisted and available through their direct storefront URLs.
 
 ## Verification
 

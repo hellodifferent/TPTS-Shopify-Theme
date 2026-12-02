@@ -1,3 +1,4 @@
+{{ 'tps-product-info-blocks.css' | asset_url | stylesheet_tag }}
 <section class="tps-christmas-page" aria-labelledby="ChristmasHeading-{{ section.id }}">
   <header class="tps-christmas-hero">
     <div class="tps-christmas-hero__copy">
@@ -10,11 +11,7 @@
   <div class="tps-christmas-builder" id="ChristmasBuilder">
     <tps-christmas-selector data-mode="builder">
       {% render 'tps-christmas-data' %}
-      <template data-christmas-corner>  <section class="tps-christmas-editorial tps-christmas-editorial--corner" id="ChristmasCorner" aria-label="{{ 'tps_christmas.corner' | t }}">
-    <div class="tps-christmas-corner-photos">{% assign corner_set = all_products['boucle-soft-play-set'] %}{% assign corner_pit = all_products['boucle-ball-pit'] %}{% if corner_set.featured_image %}{{ corner_set.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: corner_set.title }}{% endif %}{% if corner_pit.featured_image %}{{ corner_pit.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: corner_pit.title }}{% endif %}</div>
-    <div class="tps-christmas-editorial__copy"><h2>{{ 'tps_christmas.corner' | t }}</h2><p>{{ 'tps_christmas.corner_copy' | t }}</p><div class="product-price--block"><div class="price price--on-sale"><div class="price__default"><span class="price__current">{{ 42000 | money }}</span><span class="price__was">{{ 56000 | money }}</span></div></div></div>{% assign corner = settings.tps_christmas_corner %}{% if corner.available and settings.tps_christmas_checkout_ready and cart.currency.iso_code == 'AUD' %}<a class="btn btn--primary tps-christmas-editorial__link" href="{{ corner.url }}">{{ 'tps_christmas.corner_link' | t }}</a>{% else %}<span class="tps-christmas-muted">{{ 'tps_christmas.soon' | t }}</span>{% endif %}<small>{{ 'tps_christmas.corner_terms' | t }}</small></div>
-  </section>
-</template>
+
       <div data-christmas-ui></div>
       <noscript><a href="{{ routes.all_products_collection_url }}">{{ 'tps_christmas.browse' | t }}</a></noscript>
     </tps-christmas-selector>
