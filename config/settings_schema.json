@@ -1968,9 +1968,15 @@
       },
       {
         "type": "collection",
+        "id": "tps_christmas_gift_collection",
+        "label": "Free gift qualifying collection",
+        "info": "Products eligible to receive a gift, up to 50 storefront-visible products. If blank, uses the fallback product list."
+      },
+      {
+        "type": "collection",
         "id": "tps_christmas_collection",
-        "label": "Eligible play sets collection",
-        "info": "Uses every storefront-visible product in this collection, up to 50 products. Replaces the fallback product list."
+        "label": "20% off qualifying collection",
+        "info": "Products eligible for the two-set offer, up to 50 storefront-visible products."
       },
       {
         "type": "product_list",

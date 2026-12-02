@@ -11,11 +11,20 @@
       assign eligible_products = settings.tps_christmas_collection.products
     endif
     assign eligible_sets = eligible_products | map: 'id'
+    assign gift_qualifiers = settings.tps_christmas_sets
+    if settings.tps_christmas_gift_collection != blank
+      assign gift_qualifiers = settings.tps_christmas_gift_collection.products
+    endif
+    assign gift_qualifier_ids = gift_qualifiers | map: 'id'
+    assign gift_qualifier_count = 0
     assign added_gift = false
     assign set_count = 0
     for item in cart.items
       if eligible_sets contains item.product_id
         assign set_count = set_count | plus: item.quantity
+      endif
+      if gift_qualifier_ids contains item.product_id
+        assign gift_qualifier_count = gift_qualifier_count | plus: item.quantity
       endif
       if item.properties._tps_christmas_gift == '1'
         assign added_gift = true
@@ -25,7 +34,7 @@
     endfor
   -%}
   {%- if confirmation_only -%}
-    {%- if added_gift -%}<p class="tps-cart-gift-confirmation">{% if set_count == 1 %}{{ 'tps_christmas.gift_cart_note' | t }}{% else %}{{ 'tps_christmas.gift_ineligible' | t }}{% endif %}</p>{%- endif -%}
+    {%- if added_gift -%}<p class="tps-cart-gift-confirmation">{% if gift_qualifier_count > 0 and set_count < 2 %}{{ 'tps_christmas.gift_cart_note' | t }}{% else %}{{ 'tps_christmas.gift_ineligible' | t }}{% endif %}</p>{%- endif -%}
   {%- elsif drawer and added_gift -%}
   {%- else -%}
   <tps-christmas-selector class="tps-christmas-cart" hidden data-mode="cart" data-drawer="{{ drawer | default: false }}" data-gifting-url="{{ settings.tps_christmas_url | default: '/pages/christmas-gifting' }}">

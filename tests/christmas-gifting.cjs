@@ -444,3 +444,22 @@ test('ball mix stays selected when one product title omits the Mix suffix',()=>{
  const pastelPink=make('pastel-pink','Soft Play Ball Pit - Pastel + 300 Balls - Pink Blossom');
  assert.deepEqual(plain(element.colourChoices([white,pastel,pastelPink],white)).map(p=>p.handle),['white-pink','pastel-pink']);
 });
+test('separate collections distinguish saving-only ball pits from gift-only sets',()=>{
+ const {Selector,config}=harness();config.sets.push({variants:[{id:301}]});config.giftQualifiers=[config.sets[0],{variants:[{id:401}]}];
+ let state=Selector.cartState({items:[{variant_id:301,quantity:1}]},config);assert.equal(state.count,1);assert.equal(state.giftCount,0);assert.equal(state.giftEligible,false);
+ state=Selector.cartState({items:[{variant_id:401,quantity:1}]},config);assert.equal(state.count,0);assert.equal(state.giftEligible,true);
+ state=Selector.cartState({items:[{variant_id:101,quantity:1},{variant_id:301,quantity:1}]},config);assert.equal(state.count,2);assert.equal(state.giftCount,1);assert.equal(state.giftEligible,false);
+});
+test('offer switching loads its own eligible catalogue',()=>{
+ const {element,config}=harness();const giftOnly={variants:[{id:401,available:true}]};config.giftQualifiers=[giftOnly];element.ui={querySelector:()=>null};
+ element.selectOffer('one');assert.deepEqual(plain(element.eligibleSets()),plain([giftOnly]));assert.deepEqual(plain(element.sets),plain([giftOnly]));
+ element.selectOffer('two');assert.deepEqual(plain(element.eligibleSets()),plain(config.sets));assert.deepEqual(plain(element.sets),plain(config.sets));
+});
+test('product gift interception rejects saving-only products before adding anything',async()=>{
+ const {element,config,requests}=productHarness();config.giftQualifiers=[{variants:[{id:401}]}];
+ await element.addWithProduct();assert.equal(requests.length,1);assert.equal(element.message,'error');
+});
+test('a gift-only product can add a gift without being a 20% qualifier',async()=>{
+ const {element,config,requests}=productHarness();config.giftQualifiers=[{variants:[{id:401}]}];element.form.data.set('id','401');
+ await element.addWithProduct();assert.deepEqual(plain(requests[1].body.items),[{id:401,quantity:1},{id:201,quantity:1,properties:{_tps_christmas_gift:'1'}}]);
+});

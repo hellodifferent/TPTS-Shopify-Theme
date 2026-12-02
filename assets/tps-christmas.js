@@ -11,10 +11,13 @@
     }
     static cartState(cart, config) {
       const eligible = new Set(config.sets.flatMap((product) => product.variants.map((variant) => variant.id)));
+      const giftQualifiers = new Set((config.giftQualifiers || config.sets).flatMap((product) => product.variants.map((variant) => variant.id)));
       const gifts = new Set(config.gifts.flatMap((product) => product.variants.map((variant) => variant.id)));
       const lines = cart.items || [];
+      const count = lines.reduce((count, line) => count + (eligible.has(line.variant_id) ? line.quantity : 0), 0);
+      const giftCount = lines.reduce((count, line) => count + (giftQualifiers.has(line.variant_id) ? line.quantity : 0), 0);
       return {
-        count: lines.reduce((count, line) => count + (eligible.has(line.variant_id) ? line.quantity : 0), 0),
+        count, giftCount, giftEligible: giftCount > 0 && count < 2,
         gift: lines.find((line) => line.properties?._tps_christmas_gift === '1' || (gifts.has(line.variant_id) && line.final_line_price === 0))
       };
     }
@@ -25,7 +28,7 @@
       if (!hasGift && gift && variants.length <= 1) items.push({ id: gift.id, quantity: 1, properties: { _tps_christmas_gift: '1' } });
       return items;
     }
-    static productItems(data, gift, hasGift, cartSetCount = 0) {
+    static productItems(data, gift, hasGift, cartSetCount = 0, countsForSaving = true) {
       const id = Number(data.get('id'));
       const quantity = Number(data.get('quantity') || 1);
       if (!Number.isSafeInteger(id) || id <= 0 || !Number.isSafeInteger(quantity) || quantity < 1) throw new Error('Invalid product');
@@ -39,7 +42,7 @@
       const plan = data.get('selling_plan');
       if (plan) { const planId = Number(plan); if (!Number.isSafeInteger(planId) || planId <= 0) throw new Error('Invalid selling plan'); item.selling_plan = planId; }
       const items = [item];
-      if (!hasGift && gift?.available && quantity + cartSetCount === 1) items.push({ id: gift.id, quantity: 1, properties: { _tps_christmas_gift: '1' } });
+      if (!hasGift && gift?.available && (countsForSaving ? quantity : 0) + cartSetCount < 2) items.push({ id: gift.id, quantity: 1, properties: { _tps_christmas_gift: '1' } });
       return items;
     }
     connectedCallback() {
@@ -61,11 +64,12 @@
       this.giftId = '';
       this.selections = [];
       this.root = window.Shopify?.routes?.root || '/';
-      this.sets = this.config.sets.filter(available);
+      this.sets = this.eligibleSets().filter(available);
       const parameters = new URLSearchParams(location.search);
       const requested = parameters.get('set');
       if (this.mode === 'builder' && (requested || parameters.get('sets') === '2')) this.offer = parameters.get('sets') === '2' ? 'two' : 'one';
       if (this.mode === 'builder' && parameters.get('sets') === '2') { this.offer = 'two'; this.count = 2; this.activeSlot = 1; }
+      this.sets = this.eligibleSets().filter(available);
       this.selections[0] = this.sets.find((product) => product.handle === requested) || this.sets.find((product) => product.handle === 'explorer') || this.sets[0];
       this.selections[1] = null;
       if (this.mode === 'product') {
@@ -86,7 +90,7 @@
       }, options);
       document.addEventListener('click', (event) => {
         const link = event.target.closest('[data-christmas-mode]');
-        if (this.mode === 'builder' && link) { this.offer = 'two'; this.giftId = ''; this.count = 2; this.activeSlot = this.selections[1] ? 0 : 1; this.render(); }
+        if (this.mode === 'builder' && link) { this.offer = 'two'; this.sets = this.eligibleSets().filter(available); this.giftId = ''; this.count = 2; this.activeSlot = this.selections[1] ? 0 : 1; this.render(); }
       }, options);
       document.addEventListener('on:cart:change', () => this.loadCart(), options);
       this.render();
@@ -114,12 +118,13 @@
     selectOffer(offer) {
       if (this.busy || !['one', 'two', 'corner', 'mini'].includes(offer)) return;
       const changed = this.offer !== offer;
-      this.offer = offer; this.count = offer === 'two' ? 2 : 1; this.activeSlot = 0;
+      this.offer = offer; this.sets = this.eligibleSets().filter(available); this.count = offer === 'two' ? 2 : 1; this.activeSlot = 0;
       if (changed) { this.editingSet = true; this.giftId = ''; this.selections[0] = null; this.selections[1] = null; this.miniIds = ['', '']; }
       this.message = ''; this.render();
       this.ui.querySelector('[data-offer-panel]')?.focus({ preventScroll: true });
       this.ui.querySelector('[data-offer-panel]')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
+    eligibleSets() { return this.offer === 'one' ? this.config.giftQualifiers || this.config.sets : this.config.sets; }
     cornerChoices() {
       return this.config.corners || [];
     }
@@ -310,7 +315,7 @@
       const s = this.config.strings;
       const active = this.activeSlot || 0;
       const selected = this.selections[active];
-      const groups = [...new Map(this.config.sets.map((product) => [family(product), this.config.sets.filter((item) => family(item) === family(product))])).values()];
+      const groups = [...new Map(this.eligibleSets().map((product) => [family(product), this.eligibleSets().filter((item) => family(item) === family(product))])).values()];
       const order = ['explorer', 'castle', 'step-slide', 'mini-step-slide', 'wave-climb', 'boucle', 'soft-play-ball-pit', 'foam-boucle-ball-pit'];
       groups.sort((a, b) => order.findIndex((prefix) => a[0].handle.startsWith(prefix)) - order.findIndex((prefix) => b[0].handle.startsWith(prefix)));
       return `<div class="tps-christmas-grid-heading"><p role="status">${esc(active ? s.choosing_second : s.choosing_first)}</p>${this.count === 2 ? `<small>${esc(s.grid_hint)}</small>` : ''}</div><div class="tps-christmas-set-grid" role="group" aria-label="${esc(s.grid_label)}">${groups.map((group) => {
@@ -365,15 +370,15 @@
         return;
       }
       if (this.mode === 'cart') {
-        this.hidden = !this.cart || (state.count !== 1 && !state.gift) || (this.dataset?.drawer === 'true' && !!state.gift);
+        this.hidden = !this.cart || (!state.giftEligible && !state.gift) || (this.dataset?.drawer === 'true' && !!state.gift);
         if (this.hidden) { this.ui.innerHTML = ''; return; }
       }
       const ready = this.config.ready && this.cart && !this.busy;
       const giftSection = state.gift
-        ? `<p class="tps-christmas-gift-note">${esc(state.count !== 1 && this.mode === 'cart' ? s.gift_ineligible : state.gift.final_line_price === 0 ? s.gift_present : s.gift_pending)}</p>${this.mode === 'builder' && state.gift.properties?._tps_christmas_gift === '1' ? `<button type="button" class="tps-christmas-text-button" data-action="remove"${this.busy ? ' disabled' : ''}>${esc(s.remove)}</button>` : ''}`
+        ? `<p class="tps-christmas-gift-note">${esc(!state.giftEligible && this.mode === 'cart' ? s.gift_ineligible : state.gift.final_line_price === 0 ? s.gift_present : s.gift_pending)}</p>${this.mode === 'builder' && state.gift.properties?._tps_christmas_gift === '1' ? `<button type="button" class="tps-christmas-text-button" data-action="remove"${this.busy ? ' disabled' : ''}>${esc(s.remove)}</button>` : ''}`
         : this.giftPicker();
       const chosenSets = this.selections.slice(0, this.count).filter(Boolean);
-      const canAdd = ready && (this.mode === 'builder' && this.count === 2 || state.gift || this.gift) && (this.mode === 'builder' ? chosenSets.length === this.count : state.count === 1);
+      const canAdd = ready && (this.mode === 'builder' && this.count === 2 || state.gift || this.gift) && (this.mode === 'builder' ? chosenSets.length === this.count : state.giftEligible);
       let html = '';
       if (this.mode === 'product') {
         html = state.count >= 2 ? `<p>${esc(s.gift_ineligible)}</p>` : `${giftSection}${this.giftId ? `${!this.config.ready ? `<p class="tps-christmas-inline-selected">${esc(s.inline_soon)}</p>` : ''}<button type="button" class="tps-christmas-text-button" data-action="clear-gift" data-focus="clear-gift">${esc(s.inline_clear)}</button>` : ''}`;
@@ -430,8 +435,10 @@
         if (!response.ok) throw new Error();
         this.cart = await response.json();
         if (this.cart.currency !== 'AUD' || !this.gift) throw new Error();
-        const items = ChristmasSelector.productItems(new FormData(this.form), this.gift, !!this.state.gift, this.state.count);
-        if (!this.config.sets.some((choice) => choice.variants.some((variant) => variant.id === items[0].id))) throw new Error();
+        const data = new FormData(this.form);
+        const countsForSaving = this.config.sets.some((choice) => choice.variants.some((variant) => variant.id === Number(data.get('id'))));
+        const items = ChristmasSelector.productItems(data, this.gift, !!this.state.gift, this.state.count, countsForSaving);
+        if (!(this.config.giftQualifiers || this.config.sets).some((choice) => choice.variants.some((variant) => variant.id === items[0].id))) throw new Error();
         attempted = true;
         const added = await fetch(`${this.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items }) });
         const result = await added.json();
@@ -473,9 +480,11 @@
         if (this.cart.currency !== 'AUD') throw new Error();
         const state = this.state;
         const variants = this.mode === 'builder' ? this.selections.slice(0, this.count).map((product) => this.selectedVariant(product)) : [];
-        if ((this.mode === 'cart' && state.count !== 1) || (this.mode === 'builder' && variants.length !== this.count) || variants.some((variant) => !variant?.available) || (this.count !== 2 && !state.gift && !this.gift)) throw new Error();
+        if ((this.mode === 'cart' && !state.giftEligible) || (this.mode === 'builder' && variants.length !== this.count) || variants.some((variant) => !variant?.available) || (this.count !== 2 && !state.gift && !this.gift)) throw new Error();
         if (this.mode === 'cart' && state.gift) { this.message = this.config.strings.existing_gift; return; }
-        const items = ChristmasSelector.items(variants, this.count === 2 || this.mode === 'builder' && state.count > 0 ? null : this.gift, !!state.gift);
+        const savingIds = new Set(this.config.sets.flatMap((product) => product.variants.map((variant) => variant.id)));
+        const savingCount = state.count + variants.filter((variant) => savingIds.has(variant.id)).length;
+        const items = ChristmasSelector.items(variants, this.count === 2 || savingCount >= 2 ? null : this.gift, !!state.gift);
         const added = await fetch(`${this.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items }) });
         if (!added.ok) throw new Error();
         this.message = this.config.strings.added;

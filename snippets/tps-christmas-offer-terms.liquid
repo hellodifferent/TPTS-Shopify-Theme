@@ -12,6 +12,11 @@
           {%- assign content_key = 'tps_christmas_terms.' | append: group | append: '_html' -%}
           <h3>{{ heading_key | t | escape }}</h3>
           {{ content_key | t }}
+          {%- if group == 'gift' and settings.tps_christmas_gift_collection != blank -%}
+            <p><a href="{{ settings.tps_christmas_gift_collection.url | escape }}">{{ 'tps_christmas_terms.gift_collection_link' | t }}</a></p>
+          {%- elsif group == 'two' and settings.tps_christmas_collection != blank -%}
+            <p><a href="{{ settings.tps_christmas_collection.url | escape }}">{{ 'tps_christmas_terms.saving_collection_link' | t }}</a></p>
+          {%- endif -%}
         {%- endfor -%}
       </div>
     </div>

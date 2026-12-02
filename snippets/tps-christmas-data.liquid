@@ -6,6 +6,10 @@
   if settings.tps_christmas_collection != blank
     assign eligible_products = settings.tps_christmas_collection.products
   endif
+  assign gift_qualifiers = settings.tps_christmas_sets
+  if settings.tps_christmas_gift_collection != blank
+    assign gift_qualifiers = settings.tps_christmas_gift_collection.products
+  endif
 -%}
 <script type="application/json" data-christmas-config>
 {
@@ -14,6 +18,7 @@
   "currency": {{ cart.currency.iso_code | json }},
   "cartUrl": {{ routes.cart_url | json }},
   "corners": [{%- for choice in settings.tps_christmas_corner_options -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
+  "giftQualifiers": [{%- for choice in gift_qualifiers -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "sets": [{%- assign comma = false -%}{%- for choice in eligible_products -%}
     {%- unless choice.handle == 'boucle-soft-play-ball-pit-set' -%}
       {%- if comma -%},{%- endif -%}{%- render 'tps-christmas-product-data', choice: choice -%}{%- assign comma = true -%}

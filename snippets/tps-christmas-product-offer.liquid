@@ -7,6 +7,12 @@
   if settings.tps_christmas_collection != blank
     assign eligible_products = settings.tps_christmas_collection.products
   endif
+  assign saving_ids = eligible_products | map: 'id'
+  assign gifting_url = settings.tps_christmas_url | default: '/pages/christmas-gifting'
+  assign eligible_products = settings.tps_christmas_sets
+  if settings.tps_christmas_gift_collection != blank
+    assign eligible_products = settings.tps_christmas_gift_collection.products
+  endif
   assign eligible_ids = eligible_products | map: 'id'
   assign product_colour = product.metafields.custom.swatch_name.value | default: product.title | split: ' - ' | last
   assign blocks_gift = nil
@@ -39,4 +45,10 @@
       <a class="tps-christmas-pdp__bundle" href="{{ gifting_url }}?set={{ product.handle | url_encode }}&amp;sets=2#ChristmasBuilder">{{ 'tps_christmas.product_bundle_cta' | t }}</a>
     </div>
   {%- endif -%}
+{%- elsif settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' and saving_ids contains product.id -%}
+  <div class="tps-christmas-pdp not-in-quickbuy">
+    <h3 class="tps-christmas-pdp__heading">{{ 'tps_christmas.offer_two' | t }}</h3>
+    <p class="tps-christmas-pdp__intro">{{ 'tps_christmas.offer_two_copy' | t }}</p>
+    <a class="tps-christmas-pdp__bundle" href="{{ gifting_url }}?set={{ product.handle | url_encode }}&amp;sets=2#ChristmasBuilder">{{ 'tps_christmas.explore' | t }}</a>
+  </div>
 {%- endif -%}
