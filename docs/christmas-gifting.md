@@ -5,7 +5,7 @@ Branch: `feature/christmas-gifting-ux`, based on main `205497ebc5edbee3e55f22360
 ## Offers
 
 - One eligible play set: one free Mini Play Blocks or Quilted Play Mat gift.
-- Two eligible play sets: 20% off the two sets, with the same single free gift.
+- Two eligible play sets: 20% off the two sets. No free gift; this offer cannot combine with the single-set gift.
 - Bouclé Play Corner: four Shopify bundle products, with no balls or 200 balls in Cloud, Ocean or Pink Blossom. All prices and compare-at prices come from those products. Excluded from the free-gift and two-set offers.
 
 The curated eligible list contains the six play-set families and their colours. Ball pits, Mini Play Blocks and play mats are not qualifying sets. Unavailable colours are omitted from the builder. Products resolve through Shopify's current-market resource settings. This first campaign is AUD only.
@@ -32,11 +32,11 @@ The merchant needs automatic discount rules that:
 
 1. Give one configured gift per order only with an eligible set.
 2. Apply 20% to two qualifying play sets, including two of the same variant.
-3. Allow the free gift and two-set saving to combine.
+3. Prevent the free gift and two-set saving from combining.
 4. Exclude the Play Corner and other non-eligible products.
 5. Recalculate correctly after quantities change or sets are removed.
 
-Check Shopify discount combination support for these exact rules before enabling. Test checkout and cart totals with a gift plus two sets, an existing paid gift product, duplicate sets, quantity removal, sold-out stock, and the Play Corner in a mixed cart. The existing Mini Play Blocks pair offer remains $180 and needs a stacking test as well. The builder total covers the selected sets and assumes the configured campaign; checkout remains the source of truth. It does not claim the gift or saving is applied without evidence.
+Check Shopify discount combination support for these exact rules before enabling. Test checkout and cart totals with a two sets without a gift, an existing paid gift product, duplicate sets, quantity removal, sold-out stock, and the Play Corner in a mixed cart. The existing Mini Play Blocks pair offer remains $180 and needs a stacking test as well. The builder total covers the selected sets and assumes the configured campaign; checkout remains the source of truth. It does not claim the gift or saving is applied without evidence.
 
 ## Catalog issue to resolve
 
@@ -86,3 +86,6 @@ Drawer recommendations are temporarily off via the existing Cart drawer > Recomm
 Product and cart gift selectors share the same contained card renderer. Both use a near-white selected background (#FDFCF9), a subtle selected border, and colour choices inside the active card. The cart offer is always visible in an outlined block rather than a disclosure.
 
 Once a gift is in the drawer, the chooser is suppressed and the confirmation appears immediately above the footer divider. The note has its own native cart merge slot, so quantity changes and gift removal refresh it. No gift heading or extra remove-gift control is shown in this state; the gift remains a normal cart line item. If its qualifying set is removed, the note explains that eligibility is required.
+
+
+The two-set offer no longer includes a gift. Its builder skips the gift stage, focuses the summary after the second selection and adds only the two sets. Original totals and savings exclude gifts. Cart gift choices appear only for exactly one qualifying set. Product-page multi-quantity requests and additions that bring the cart to two or more qualifying sets do not append a selected gift. Existing gift line items are preserved and receive an eligibility notice; the Shopify discount rules must also prevent the gift discount from combining with the two-set offer.

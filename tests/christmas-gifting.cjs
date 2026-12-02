@@ -31,10 +31,10 @@ test('one set pays full current price; two sets save exactly 20%, in cents', () 
   assert.deepEqual(plain(Selector.total([46000, 32000])), { subtotal: 78000, saving: 15600, total: 62400 });
   assert.equal(Selector.total([10001, 10002]).saving, 4001);
 });
-test('two identical sets aggregate, with exactly one separately marked gift', () => {
+test('two identical sets aggregate without a free gift', () => {
   const { Selector, variant, gift } = harness();
   assert.deepEqual(plain(Selector.items([variant, variant], gift, false)), [
-    { id: 101, quantity: 2 }, { id: 201, quantity: 1, properties: { _tps_christmas_gift: '1' } }
+    { id: 101, quantity: 2 }
   ]);
   assert.equal(Selector.items([variant], gift, true).length, 1);
 });
@@ -174,18 +174,18 @@ test('grid renders every configured family once, including sold-out styles', () 
   assert.match(html, /Sold out/); assert.match(html, / disabled/);
   assert.doesNotMatch(html, /data-field="family"/);
 });
-test('optional second set starts empty, without resetting the first set or gift', () => {
+test('adding an optional second set preserves the first set and clears the gift', () => {
   const { element } = harness();
   const first = element.selections[0];
   element.ui = { querySelector: () => null, querySelectorAll: () => [] };
   element.choose({ dataset: { action: 'add-second', focus: 'slot-1' } });
   assert.equal(element.count, 2); assert.equal(element.activeSlot, 1);
   assert.equal(element.selections[0], first); assert.equal(element.selections[1], undefined);
-  assert.equal(element.giftId, '201');
+  assert.equal(element.giftId, '');
   element.choose({ dataset: { action: 'remove-second', focus: 'remove-second' } });
   assert.equal(element.count, 1); assert.equal(element.activeSlot, 0);
   assert.equal(element.selections[0], first); assert.equal(element.selections[1], null);
-  assert.equal(element.giftId, '201');
+  assert.equal(element.giftId, '');
 });
 test('a pending second set cannot submit a one-set cart under the two-set option', async () => {
   const { element, requests } = harness(); element.count = 2; element.selections[1] = null;
@@ -210,10 +210,10 @@ function productHarness() {
   Object.assign(h.element, { mode: 'product', form: { data: new Map([['id','101'],['quantity','1']]), reportValidity: () => true, querySelector: () => button }, closest: () => null, dispatchEvent: (event) => h.events.push(event.type) });
   return { ...h, attributes, button };
 }
-test('product payload preserves quantity and custom properties, with one gift', () => {
+test('product payload preserves quantity and properties but excludes gifts for multiple sets', () => {
   const { Selector, gift } = harness();
   const items = Selector.productItems(new Map([['id','101'],['quantity','3'],['properties[Name]','Avery'],['selling_plan','123']]), gift, false);
-  assert.deepEqual(plain(items), [{ id:101, quantity:3, properties:{Name:'Avery'}, selling_plan:123 }, { id:201, quantity:1, properties:{_tps_christmas_gift:'1'} }]);
+  assert.deepEqual(plain(items), [{ id:101, quantity:3, properties:{Name:'Avery'}, selling_plan:123 }]);
   assert.equal(Selector.productItems(new Map([['id','101']]), gift, true).length, 1);
   assert.throws(() => Selector.productItems(new Map([['id','101'],['quantity','0']]), gift, false));
 });
@@ -222,12 +222,12 @@ test('without a chosen gift, the normal product form is not intercepted', async 
   let prevented=false; await element.handleProductSubmit({preventDefault(){prevented=true;}, stopImmediatePropagation(){prevented=true;}});
   assert.equal(prevented,false); assert.equal(requests.length,0);
 });
-test('inline selection adds current product and gift in exactly one cart request', async () => {
+test('inline selection adds two sets without the chosen gift', async () => {
   const { element, requests, events, attributes } = productHarness();
   element.form.data.set('quantity','2');
   let prevented=false; await element.handleProductSubmit({preventDefault(){prevented=true;},stopImmediatePropagation(){}});
   assert.equal(prevented,true); assert.equal(requests.length,2);
-  assert.deepEqual(requests[1].body.items,[{id:101,quantity:2},{id:201,quantity:1,properties:{_tps_christmas_gift:'1'}}]);
+  assert.deepEqual(requests[1].body.items,[{id:101,quantity:2}]);
   assert.ok(events.includes('on:cart:add')); assert.equal(attributes.has('aria-disabled'),false);
 });
 test('inline submit reads the current variant, not the initially selected variant', async () => {
@@ -304,7 +304,7 @@ test('adding one set collapses the catalogue and focuses the gift step',()=>{
   const {element}=harness();let focused=0;const selected=element.selections[0];selected.handle='explorer';element.sets=[selected];element.editingSet=true;element.ui={querySelector:()=>({focus(){focused++},scrollIntoView(){}}),querySelectorAll:()=>[]};
   element.choose({dataset:{action:'set'},value:'explorer'});assert.equal(element.editingSet,false);assert.equal(focused,1);
 });
-test('two-set offer advances from first to second, then opens the gift step',()=>{
+test('two-set offer advances from first to second, then opens the summary',()=>{
   const {element}=harness();const first={handle:'explorer',variants:[{id:101,available:true}]},second={handle:'castle',variants:[{id:102,available:true}]};element.sets=[first,second];element.selections=[null,null];element.count=2;element.activeSlot=0;element.editingSet=true;element.ui={querySelector:()=>null,querySelectorAll:()=>[]};
   element.choose({dataset:{action:'set'},value:'explorer'});assert.equal(element.activeSlot,1);assert.equal(element.editingSet,true);
   element.choose({dataset:{action:'set'},value:'castle'});assert.equal(element.editingSet,false);assert.deepEqual(element.selections,[first,second]);
@@ -318,7 +318,7 @@ test('gift cards show the actual variant value crossed out beside Free Gift',()=
 test('original bundle total includes the free gift while payable total excludes it',()=>{
   const {element,config}=harness();const product={variants:[{id:101,price:48000,available:true}]};config.gifts[0].variants[0].price=12000;
   assert.deepEqual(plain(element.builderAmounts([product])),{subtotal:60000,saving:12000,total:48000});
-  assert.deepEqual(plain(element.builderAmounts([product,product])),{subtotal:108000,saving:31200,total:76800});
+  assert.deepEqual(plain(element.builderAmounts([product,product])),{subtotal:96000,saving:19200,total:76800});
   element.giftId='';assert.equal(element.builderAmounts([product]).subtotal,60000);
 });
 test('product gift colours stay within the selected card when switching gifts',()=>{
@@ -376,4 +376,36 @@ test('Play Corner keeps the currency guard on its cart request', async () => {
   const {element,context,requests}=harness();cornerFixture(element);
   context.fetch=async(url)=>{requests.push({url});return {ok:true,json:async()=>({currency:'NZD'})};};
   await element.add();assert.equal(requests.length,1);assert.equal(element.message,'error');
+});
+test('two-set bundle submits without choosing or adding a gift', async () => {
+  const {element,variant,requests}=harness();
+  element.offer='two';element.count=2;element.selections=[{variants:[variant]},{variants:[variant]}];element.giftId='';
+  await element.add();
+  assert.deepEqual(plain(requests[1].body.items),[{id:101,quantity:2}]);
+});
+test('a stale selected gift is ignored by the two-set bundle', async () => {
+  const {element,variant,requests}=harness();
+  element.offer='two';element.count=2;element.selections=[{variants:[variant]},{variants:[variant]}];
+  await element.add();
+  assert.deepEqual(plain(requests[1].body.items),[{id:101,quantity:2}]);
+});
+test('cart cannot offer a gift after the qualifying quantity reaches two', async () => {
+  const {element,context,requests}=harness();element.mode='cart';
+  context.fetch=async(url)=>{requests.push({url});return {ok:true,json:async()=>({currency:'AUD',items:[{variant_id:101,quantity:2}]})};};
+  await element.add();assert.equal(requests.length,1);assert.equal(element.message,'error');
+});
+test('adding a second eligible set from a product page excludes the selected gift', () => {
+  const {Selector,gift}=harness();
+  assert.deepEqual(plain(Selector.productItems(new Map([['id','101']]),gift,false,1)),[{id:101,quantity:1}]);
+  assert.equal(Selector.productItems(new Map([['id','101']]),gift,false,0).length,2);
+});
+test('the two-set summary contains no gift selector and enables add to cart without a gift', () => {
+  const {element,variant,context}=harness();
+  element.render=element.constructor.prototype.render;element.contains=()=>false;context.document.activeElement=null;
+  element.ui={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[]};
+  element.offer='two';element.count=2;element.sets=element.config.sets;element.editingSet=false;element.selections=[{variants:[variant]},{variants:[variant]}];element.giftId='';
+  element.selectedSets=()=>'<p>Two selected sets</p>';element.offerList=()=>'';element.giftPicker=()=>'<div id="forbidden-gift">Gift</div>';
+  element.render();
+  assert.doesNotMatch(element.ui.innerHTML,/id="ChristmasGift"|id="forbidden-gift"/);
+  assert.match(element.ui.innerHTML,/data-action="add">/);
 });

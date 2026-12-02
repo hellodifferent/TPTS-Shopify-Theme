@@ -293,3 +293,6 @@ tps-christmas-selector.tps-christmas-cart .tps-christmas-product-gift .tps-chris
 
 .tps-christmas-corner-grid .tps-pit-selector__heading,
 .tps-christmas-corner-grid .tps-pit-selector__mix-heading { font-family: var(--base-font-family); font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+
+.tps-christmas-sidebar--sets-only { display: block; max-width: 760px; margin-inline: auto; }
+.tps-christmas-sidebar--sets-only .tps-christmas-summary { border: 0; padding: 0; }

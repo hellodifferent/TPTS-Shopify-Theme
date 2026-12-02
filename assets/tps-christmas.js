@@ -22,10 +22,10 @@
       const quantities = new Map();
       variants.forEach((variant) => quantities.set(variant.id, (quantities.get(variant.id) || 0) + 1));
       const items = Array.from(quantities, ([id, quantity]) => ({ id, quantity }));
-      if (!hasGift && gift) items.push({ id: gift.id, quantity: 1, properties: { _tps_christmas_gift: '1' } });
+      if (!hasGift && gift && variants.length <= 1) items.push({ id: gift.id, quantity: 1, properties: { _tps_christmas_gift: '1' } });
       return items;
     }
-    static productItems(data, gift, hasGift) {
+    static productItems(data, gift, hasGift, cartSetCount = 0) {
       const id = Number(data.get('id'));
       const quantity = Number(data.get('quantity') || 1);
       if (!Number.isSafeInteger(id) || id <= 0 || !Number.isSafeInteger(quantity) || quantity < 1) throw new Error('Invalid product');
@@ -39,7 +39,7 @@
       const plan = data.get('selling_plan');
       if (plan) { const planId = Number(plan); if (!Number.isSafeInteger(planId) || planId <= 0) throw new Error('Invalid selling plan'); item.selling_plan = planId; }
       const items = [item];
-      if (!hasGift && gift?.available) items.push({ id: gift.id, quantity: 1, properties: { _tps_christmas_gift: '1' } });
+      if (!hasGift && gift?.available && quantity + cartSetCount === 1) items.push({ id: gift.id, quantity: 1, properties: { _tps_christmas_gift: '1' } });
       return items;
     }
     connectedCallback() {
@@ -86,7 +86,7 @@
       }, options);
       document.addEventListener('click', (event) => {
         const link = event.target.closest('[data-christmas-mode]');
-        if (this.mode === 'builder' && link) { this.offer = 'two'; this.count = 2; this.activeSlot = this.selections[1] ? 0 : 1; this.render(); }
+        if (this.mode === 'builder' && link) { this.offer = 'two'; this.giftId = ''; this.count = 2; this.activeSlot = this.selections[1] ? 0 : 1; this.render(); }
       }, options);
       document.addEventListener('on:cart:change', () => this.loadCart(), options);
       this.render();
@@ -169,6 +169,7 @@
     }
     builderAmounts(products) {
       const amounts = ChristmasSelector.total(products.map((product) => this.selectedVariant(product).price));
+      if (this.count === 2 || products.length > 1) return amounts;
       const variants = this.config.gifts.flatMap((product) => product.variants).filter((variant) => variant.available);
       const gift = this.gift || variants.find((variant) => variant.id === this.state.gift?.variant_id);
       const giftValue = gift?.price ?? (variants.length ? Math.min(...variants.map((variant) => variant.price)) : 0);
@@ -239,6 +240,7 @@
       let nextFocus = button.dataset.focus;
       if (button.dataset.action === 'clear-gift') { this.giftId = ''; } else if (button.dataset.action === 'add-second') {
         this.count = 2;
+        this.giftId = '';
         this.activeSlot = 1;
       } else if (button.dataset.action === 'remove-second') {
         this.count = 1;
@@ -271,7 +273,7 @@
       this.message = '';
       this.render();
       if (addedSet && !this.editingSet) {
-        const giftStep = this.ui.querySelector('#ChristmasGift');
+        const giftStep = this.ui.querySelector(this.count === 2 ? '.tps-christmas-summary' : '#ChristmasGift');
         giftStep?.focus({ preventScroll: true });
         giftStep?.scrollIntoView({ block: 'start', behavior: 'smooth' });
       }
@@ -349,27 +351,27 @@
         this.hidden = !!state.gift;
         if (state.gift) { this.ui.innerHTML = ''; return; }
       }
-      if (this.mode === 'cart' && (!this.cart || (!state.count && !state.gift))) { this.ui.innerHTML = ''; return; }
+      if (this.mode === 'cart' && (!this.cart || (state.count !== 1 && !state.gift))) { this.ui.innerHTML = ''; return; }
       const ready = this.config.ready && this.cart && !this.busy;
       const giftSection = state.gift
-        ? `<p class="tps-christmas-gift-note">${esc(!state.count && this.mode === 'cart' ? s.gift_ineligible : state.gift.final_line_price === 0 ? s.gift_present : s.gift_pending)}</p>${this.mode === 'builder' && state.gift.properties?._tps_christmas_gift === '1' ? `<button type="button" class="tps-christmas-text-button" data-action="remove"${this.busy ? ' disabled' : ''}>${esc(s.remove)}</button>` : ''}`
+        ? `<p class="tps-christmas-gift-note">${esc(state.count !== 1 && this.mode === 'cart' ? s.gift_ineligible : state.gift.final_line_price === 0 ? s.gift_present : s.gift_pending)}</p>${this.mode === 'builder' && state.gift.properties?._tps_christmas_gift === '1' ? `<button type="button" class="tps-christmas-text-button" data-action="remove"${this.busy ? ' disabled' : ''}>${esc(s.remove)}</button>` : ''}`
         : this.giftPicker();
       const chosenSets = this.selections.slice(0, this.count).filter(Boolean);
-      const canAdd = ready && (state.gift || this.gift) && (this.mode === 'builder' ? chosenSets.length === this.count : state.count > 0);
+      const canAdd = ready && (this.mode === 'builder' && this.count === 2 || state.gift || this.gift) && (this.mode === 'builder' ? chosenSets.length === this.count : state.count === 1);
       let html = '';
       if (this.mode === 'product') {
-        html = `${giftSection}${this.giftId ? `${!this.config.ready ? `<p class="tps-christmas-inline-selected">${esc(s.inline_soon)}</p>` : ''}<button type="button" class="tps-christmas-text-button" data-action="clear-gift" data-focus="clear-gift">${esc(s.inline_clear)}</button>` : ''}`;
+        html = state.count >= 2 ? `<p>${esc(s.gift_ineligible)}</p>` : `${giftSection}${this.giftId ? `${!this.config.ready ? `<p class="tps-christmas-inline-selected">${esc(s.inline_soon)}</p>` : ''}<button type="button" class="tps-christmas-text-button" data-action="clear-gift" data-focus="clear-gift">${esc(s.inline_clear)}</button>` : ''}`;
       } else if (this.mode === 'builder') {
         const amounts = this.builderAmounts(chosenSets);
         const setsComplete = chosenSets.length === this.count;
-        const showGift = setsComplete && !this.editingSet;
+        const showSummary = setsComplete && !this.editingSet;
         const heading = this.offer === 'one' ? s.one_step : this.offer === 'two' ? s.two_step : this.offer === 'mini' ? s.offer_mini : s.corner;
         const intro = this.offer === 'one' ? s.one_step_copy : this.offer === 'two' ? s.two_step_copy : '';
-        const stageHeader = showGift && ['one', 'two'].includes(this.offer) ? '' : `<header><h2>${esc(heading)}</h2>${intro ? `<p>${esc(intro)}</p>` : ''}</header>`;
+        const stageHeader = showSummary && ['one', 'two'].includes(this.offer) ? '' : `<header><h2>${esc(heading)}</h2>${intro ? `<p>${esc(intro)}</p>` : ''}</header>`;
         const opening = `${this.offerList()}${this.offer ? `<section class="tps-christmas-offer-panel" data-offer-panel tabindex="-1" aria-label="${esc(heading)}">${stageHeader}` : ''}`;
-        html = !this.offer ? opening : this.offer === 'corner' ? `${opening}${this.cornerBundle()}</section>` : this.offer === 'mini' ? `${opening}${this.miniBundle()}</section>` : `${opening}<div class="tps-christmas-build-grid"><section class="tps-christmas-stage tps-christmas-stage--sets" tabindex="-1" aria-label="${esc(s.stage_sets)}">${showGift ? this.selectedSets() : this.selectionSlots() + this.setGrid()}</section>${showGift ? `
-        <div class="tps-christmas-sidebar"><section id="ChristmasGift" tabindex="-1" class="tps-christmas-stage tps-christmas-stage--gift" aria-label="${esc(s.gift)}"><header class="tps-christmas-stage__header"><div><h3>${esc(s.builder_gift_title)}</h3><p>${esc(s.gift_copy)}</p></div></header>${giftSection}</section>
-        <section class="tps-christmas-stage tps-christmas-summary" aria-label="${esc(s.stage_review)}"><header class="tps-christmas-stage__header"><h3>${esc(s.builder_summary_title)}</h3></header>
+        html = !this.offer ? opening : this.offer === 'corner' ? `${opening}${this.cornerBundle()}</section>` : this.offer === 'mini' ? `${opening}${this.miniBundle()}</section>` : `${opening}<div class="tps-christmas-build-grid"><section class="tps-christmas-stage tps-christmas-stage--sets" tabindex="-1" aria-label="${esc(s.stage_sets)}">${showSummary ? this.selectedSets() : this.selectionSlots() + this.setGrid()}</section>${showSummary ? `
+        <div class="tps-christmas-sidebar${this.count === 2 ? ' tps-christmas-sidebar--sets-only' : ''}">${this.count === 1 ? `<section id="ChristmasGift" tabindex="-1" class="tps-christmas-stage tps-christmas-stage--gift" aria-label="${esc(s.gift)}"><header class="tps-christmas-stage__header"><div><h3>${esc(s.builder_gift_title)}</h3><p>${esc(s.gift_copy)}</p></div></header>${giftSection}</section>` : ''}
+        <section class="tps-christmas-stage tps-christmas-summary" tabindex="-1" aria-label="${esc(s.stage_review)}"><header class="tps-christmas-stage__header"><h3>${esc(s.builder_summary_title)}</h3></header>
         ${this.count === 2 && chosenSets.length < 2 ? `<p class="tps-christmas-pending" role="status">${esc(s.second_pending)}</p>` : ''}
         <dl><div><dt>${esc(s.bundle_subtotal || s.subtotal)}</dt><dd>${esc(this.money(amounts.subtotal))}</dd></div>${amounts.saving ? `<div class="tps-christmas-summary__savings"><dt>${esc(s.bundle_saving || s.saving)}</dt><dd>-${esc(this.money(amounts.saving))}</dd></div>` : ''}<div class="tps-christmas-total"><dt>${esc(s.bundle_price || s.total)}</dt><dd>${esc(this.money(amounts.total))}</dd></div></dl>
         <button type="button" class="btn btn--primary tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.add : s.soon)}</button></section></div>` : ''}</div></section>`;
@@ -412,7 +414,7 @@
         if (!response.ok) throw new Error();
         this.cart = await response.json();
         if (this.cart.currency !== 'AUD' || !this.gift) throw new Error();
-        const items = ChristmasSelector.productItems(new FormData(this.form), this.gift, !!this.state.gift);
+        const items = ChristmasSelector.productItems(new FormData(this.form), this.gift, !!this.state.gift, this.state.count);
         if (!this.config.sets.some((choice) => choice.variants.some((variant) => variant.id === items[0].id))) throw new Error();
         attempted = true;
         const added = await fetch(`${this.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items }) });
@@ -455,9 +457,9 @@
         if (this.cart.currency !== 'AUD') throw new Error();
         const state = this.state;
         const variants = this.mode === 'builder' ? this.selections.slice(0, this.count).map((product) => this.selectedVariant(product)) : [];
-        if ((this.mode === 'cart' && !state.count) || (this.mode === 'builder' && variants.length !== this.count) || variants.some((variant) => !variant?.available) || (!state.gift && !this.gift)) throw new Error();
+        if ((this.mode === 'cart' && state.count !== 1) || (this.mode === 'builder' && variants.length !== this.count) || variants.some((variant) => !variant?.available) || (this.count !== 2 && !state.gift && !this.gift)) throw new Error();
         if (this.mode === 'cart' && state.gift) { this.message = this.config.strings.existing_gift; return; }
-        const items = ChristmasSelector.items(variants, this.gift, !!state.gift);
+        const items = ChristmasSelector.items(variants, this.count === 2 || this.mode === 'builder' && state.count > 0 ? null : this.gift, !!state.gift);
         const added = await fetch(`${this.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items }) });
         if (!added.ok) throw new Error();
         this.message = this.config.strings.added;
