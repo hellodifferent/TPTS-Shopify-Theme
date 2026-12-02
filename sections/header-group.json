@@ -311,12 +311,20 @@
           "type": "mobile-bestsellers",
           "settings": {
             "enabled": true,
-            "heading": "Bestsellers",
+            "heading": "Shop by style",
             "products": [],
             "collection": "best-sellers",
             "product_limit": 3,
-            "link_label": "Shop all bestsellers",
-            "link_url": ""
+            "link_label": "Shop all",
+            "link_url": "shopify://collections/favourites",
+            "style_collections": [
+              "explorer",
+              "blocks",
+              "castle-soft-play",
+              "step-and-slides",
+              "mini-step-slide",
+              "ball-pits"
+            ]
           }
         }
       },

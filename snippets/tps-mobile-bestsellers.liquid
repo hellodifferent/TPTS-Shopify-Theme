@@ -6,6 +6,7 @@
   assign enabled = section.settings.enable_nav_mob_products
   assign heading = section.settings.nav_mob_products_title
   assign featured_collection = section.settings.nav_mob_products_collection
+  assign style_collections = merchandising.settings.style_collections
   assign product_limit = 3
   assign all_label = section.settings.nav_mob_products_title
   if merchandising != blank
@@ -27,7 +28,37 @@
     assign all_url = featured_collection.url
   endif
 -%}
-{%- if enabled and chosen_products != blank -%}
+{%- if enabled and style_collections != blank -%}
+  <section class="navigation__mobile-products tps-mobile-bestsellers tps-mobile-styles" {{ merchandising.shopify_attributes }}>
+    {%- if heading != blank -%}<h2 class="tps-mobile-bestsellers__heading">{{ heading | escape }}</h2>{%- endif -%}
+    <ul class="tps-mobile-bestsellers__products" role="list">
+      {%- for style_collection in style_collections -%}
+        {%- liquid
+          assign style_title = style_collection.title
+          case style_collection.handle
+            when 'explorer'
+              assign style_title = 'general.navigation.style_explorer' | t
+            when 'blocks'
+              assign style_title = 'general.navigation.style_blocks' | t
+            when 'castle-soft-play'
+              assign style_title = 'general.navigation.style_castle' | t
+          endcase
+        -%}
+        <li><a class="tps-mobile-bestsellers__product" href="{{ style_collection.url }}">
+          <div class="tps-mobile-bestsellers__image">
+            {%- if style_collection.featured_image -%}
+              {{ style_collection.featured_image | image_url: width: 112 | image_tag: loading: 'lazy', widths: '56, 112', sizes: '48px', alt: '' }}
+            {%- endif -%}
+          </div>
+          <span class="tps-mobile-bestsellers__title">{{ style_title | escape }}</span>
+        </a></li>
+      {%- endfor -%}
+    </ul>
+    {%- if all_url != blank and all_label != blank -%}
+      <a class="tps-mobile-bestsellers__all" href="{{ all_url | escape }}">{{ all_label | escape }}</a>
+    {%- endif -%}
+  </section>
+{%- elsif enabled and chosen_products != blank -%}
   <section class="navigation__mobile-products tps-mobile-bestsellers" {% if merchandising %}{{ merchandising.shopify_attributes }}{% endif %}>
     {%- if heading != blank -%}<h2 class="tps-mobile-bestsellers__heading">{{ heading | escape }}</h2>{%- endif -%}
     {%- if all_url != blank and all_label != blank -%}

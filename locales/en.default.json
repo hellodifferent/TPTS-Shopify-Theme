@@ -39,7 +39,10 @@
       "menu": "Menu",
       "show_links": "Show links",
       "back": "Back",
-      "close": "Close"
+      "close": "Close",
+      "style_explorer": "Explorer",
+      "style_blocks": "Mini Play Blocks",
+      "style_castle": "Castle"
     },
     "breadcrumbs": {
       "title": "Breadcrumbs",

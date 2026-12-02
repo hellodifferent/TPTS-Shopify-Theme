@@ -93,3 +93,14 @@
 
 .tps-nav-christmas { display: inline-flex; align-items: center; gap: 4px; color: #8d0a07; white-space: nowrap; }
 .tps-nav-christmas svg { display: block; flex: 0 0 14px; width: 14px; height: 14px; }
+
+@media (max-width: 767px) {
+  .tps-mobile-styles { margin-top: 18px; padding-top: 18px; }
+  .tps-mobile-styles .tps-mobile-bestsellers__heading { margin-bottom: 14px; font-size: 24px; }
+  .tps-mobile-styles .tps-mobile-bestsellers__products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .tps-mobile-styles .tps-mobile-bestsellers__product { grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 0; min-height: 48px; }
+  .tps-mobile-styles .tps-mobile-bestsellers__image { width: 48px; height: 48px; background: #faf9f7; border-radius: 3px; overflow: hidden; }
+  .tps-mobile-styles .tps-mobile-bestsellers__image img { object-fit: cover; }
+  .tps-mobile-styles .tps-mobile-bestsellers__title { font-size: 13px; line-height: 1.35; }
+  .tps-mobile-styles .tps-mobile-bestsellers__all { margin: 8px 0 0; font-size: 13px; }
+}
