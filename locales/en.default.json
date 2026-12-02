@@ -794,7 +794,9 @@
     "product_gift_intro": "Receive a free set of Mini Play Blocks or a Quilted Play Mat with selected soft play sets. Our gift to you this Christmas.",
     "gift_cart_note": "Your Christmas gift is in the cart. One gift per cart.",
     "corner_no_balls": "Set + ball pit, no balls",
-    "corner_with_balls": "Set + ball pit + 200 balls"
+    "corner_with_balls": "Set + ball pit + 200 balls",
+    "without_balls": "Without balls",
+    "ball_setup": "Ball options"
   },
   "tps_christmas_terms": {
     "title": "Christmas Gifting Offers: Terms & Conditions",

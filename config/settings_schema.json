@@ -1967,11 +1967,17 @@
         "label": "Gifting page link"
       },
       {
+        "type": "collection",
+        "id": "tps_christmas_collection",
+        "label": "Eligible play sets collection",
+        "info": "Uses every storefront-visible product in this collection, up to 50 products. Replaces the fallback product list."
+      },
+      {
         "type": "product_list",
         "id": "tps_christmas_sets",
-        "label": "Eligible play sets",
+        "label": "Fallback eligible play sets",
         "limit": 50,
-        "info": "Include each eligible colour. Exclude ball pits, gifts and the Play Corner bundle."
+        "info": "Used only when no eligible collection is selected."
       },
       {
         "type": "product_list",

@@ -3,7 +3,11 @@
   @param {product} product - Current product.
 {% enddoc %}
 {%- liquid
-  assign eligible_ids = settings.tps_christmas_sets | map: 'id'
+  assign eligible_products = settings.tps_christmas_sets
+  if settings.tps_christmas_collection != blank
+    assign eligible_products = settings.tps_christmas_collection.products
+  endif
+  assign eligible_ids = eligible_products | map: 'id'
   assign product_colour = product.metafields.custom.swatch_name.value | default: product.title | split: ' - ' | last
   assign blocks_gift = nil
   assign mat_gift = nil

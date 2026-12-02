@@ -1,6 +1,12 @@
 {% doc %}
   Current-market Christmas selections and translated interface copy.
 {% enddoc %}
+{%- liquid
+  assign eligible_products = settings.tps_christmas_sets
+  if settings.tps_christmas_collection != blank
+    assign eligible_products = settings.tps_christmas_collection.products
+  endif
+-%}
 <script type="application/json" data-christmas-config>
 {
   "ready": {{ settings.tps_christmas_checkout_ready | default: false | json }},
@@ -8,13 +14,15 @@
   "currency": {{ cart.currency.iso_code | json }},
   "cartUrl": {{ routes.cart_url | json }},
   "corners": [{%- for choice in settings.tps_christmas_corner_options -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
-  "sets": [{%- assign comma = false -%}{%- for choice in settings.tps_christmas_sets -%}
+  "sets": [{%- assign comma = false -%}{%- for choice in eligible_products -%}
     {%- unless choice.handle == 'boucle-soft-play-ball-pit-set' -%}
       {%- if comma -%},{%- endif -%}{%- render 'tps-christmas-product-data', choice: choice -%}{%- assign comma = true -%}
     {%- endunless -%}
   {%- endfor -%}],
   "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "strings": {
+    "without_balls": {{ 'tps_christmas.without_balls' | t | json }},
+    "ball_setup": {{ 'tps_christmas.ball_setup' | t | json }},
     "from": {{ 'products.product.from' | t | json }},
     "corner_no_balls": {{ 'tps_christmas.corner_no_balls' | t | json }},
     "corner_with_balls": {{ 'tps_christmas.corner_with_balls' | t | json }},

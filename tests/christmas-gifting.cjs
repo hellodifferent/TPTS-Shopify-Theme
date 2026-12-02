@@ -421,3 +421,26 @@ test('a hidden cart gift block becomes visible again when one eligible set is ad
  element.cart={items:[{variant_id:101,quantity:1}]};element.render();assert.equal(element.hidden,false);assert.match(element.ui.innerHTML,/Gift choices/);
  element.cart={items:[{variant_id:101,quantity:2}]};element.render();assert.equal(element.hidden,true);assert.equal(element.ui.innerHTML,'');
 });
+test('ball pit colour swatches are unique and preserve the chosen ball mix where possible',()=>{
+ const {element,config}=harness();config.strings.without_balls='Without balls';
+ const pit=(handle,colour,setup)=>({handle,title:`Soft Play Ball Pit - ${colour}${setup?` + ${setup}`:''}`,family:'ball-pit',variants:[{id:handle,available:true}]});
+ const group=[pit('white','White',''),pit('white-cloud','White','300 Balls - Cloud Mix'),pit('white-ocean','White','300 Balls - Ocean Mix'),pit('pink','Pink Blossom',''),pit('pink-cloud','Pink Blossom','300 Balls - Cloud Mix')];
+ assert.deepEqual(plain(element.colourChoices(group,group[1])).map(p=>p.handle),['white-cloud','pink-cloud']);
+ assert.equal(element.colourName(group[1]),'White');
+ assert.equal(element.selectionLabel(group[1]),'White / 300 Balls - Cloud Mix');
+ const html=element.ballSetupPicker(group,group[1]);
+ assert.equal((html.match(/<option /g)||[]).length,3);assert.match(html,/value="white-cloud" selected/);assert.doesNotMatch(html,/value="pink/);
+});
+test('ball setup changes preserve the first set while editing the second set',()=>{
+ const {element}=harness();const first={handle:'explorer',family:'explorer',variants:[{id:101,available:true}]};const base={handle:'pit',title:'Soft Play Ball Pit - White',family:'pit',variants:[{id:301,available:true}]};const cloud={handle:'pit-cloud',title:'Soft Play Ball Pit - White + 300 Balls - Cloud Mix',family:'pit',variants:[{id:302,available:true}]};
+ element.sets=[first,base,cloud];element.selections=[first,base];element.count=2;element.activeSlot=1;element.ui={querySelector:()=>null,querySelectorAll:()=>[]};
+ element.change({target:{dataset:{field:'ball-setup',focus:'ball-setup-pit'},value:'pit-cloud'}});
+ assert.equal(element.selections[0],first);assert.equal(element.selections[1],cloud);
+});
+test('ball mix stays selected when one product title omits the Mix suffix',()=>{
+ const {element,config}=harness();config.strings.without_balls='Without balls';const make=(handle,title)=>({handle,title,variants:[{available:true}]});
+ const white=make('white-pink','Soft Play Ball Pit - White + 300 Balls - Pink Blossom Mix');
+ const pastel=make('pastel','Soft Play Ball Pit - Pastel');
+ const pastelPink=make('pastel-pink','Soft Play Ball Pit - Pastel + 300 Balls - Pink Blossom');
+ assert.deepEqual(plain(element.colourChoices([white,pastel,pastelPink],white)).map(p=>p.handle),['white-pink','pastel-pink']);
+});

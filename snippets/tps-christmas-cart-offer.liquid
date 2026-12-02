@@ -6,7 +6,11 @@
 {%- if settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' -%}
   {%- liquid
     assign gift_products = settings.tps_christmas_gifts | map: 'id'
-    assign eligible_sets = settings.tps_christmas_sets | map: 'id'
+    assign eligible_products = settings.tps_christmas_sets
+    if settings.tps_christmas_collection != blank
+      assign eligible_products = settings.tps_christmas_collection.products
+    endif
+    assign eligible_sets = eligible_products | map: 'id'
     assign added_gift = false
     assign set_count = 0
     for item in cart.items
