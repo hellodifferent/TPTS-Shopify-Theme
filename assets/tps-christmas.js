@@ -347,11 +347,10 @@
         this.ui.innerHTML = `<p>${esc(s.empty)}</p><a href="${esc((this.config.cartUrl || `${this.root}cart`).replace(/cart$/, 'collections/all'))}">${esc(s.browse)}</a>`;
         return;
       }
-      if (this.mode === 'cart' && this.dataset?.drawer === 'true') {
-        this.hidden = !!state.gift;
-        if (state.gift) { this.ui.innerHTML = ''; return; }
+      if (this.mode === 'cart') {
+        this.hidden = !this.cart || (state.count !== 1 && !state.gift) || (this.dataset?.drawer === 'true' && !!state.gift);
+        if (this.hidden) { this.ui.innerHTML = ''; return; }
       }
-      if (this.mode === 'cart' && (!this.cart || (state.count !== 1 && !state.gift))) { this.ui.innerHTML = ''; return; }
       const ready = this.config.ready && this.cart && !this.busy;
       const giftSection = state.gift
         ? `<p class="tps-christmas-gift-note">${esc(state.count !== 1 && this.mode === 'cart' ? s.gift_ineligible : state.gift.final_line_price === 0 ? s.gift_present : s.gift_pending)}</p>${this.mode === 'builder' && state.gift.properties?._tps_christmas_gift === '1' ? `<button type="button" class="tps-christmas-text-button" data-action="remove"${this.busy ? ' disabled' : ''}>${esc(s.remove)}</button>` : ''}`

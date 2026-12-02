@@ -24,7 +24,7 @@
     {%- if added_gift -%}<p class="tps-cart-gift-confirmation">{% if set_count == 1 %}{{ 'tps_christmas.gift_cart_note' | t }}{% else %}{{ 'tps_christmas.gift_ineligible' | t }}{% endif %}</p>{%- endif -%}
   {%- elsif drawer and added_gift -%}
   {%- else -%}
-  <tps-christmas-selector class="tps-christmas-cart" data-mode="cart" data-drawer="{{ drawer | default: false }}" data-gifting-url="{{ settings.tps_christmas_url | default: '/pages/christmas-gifting' }}">
+  <tps-christmas-selector class="tps-christmas-cart" hidden data-mode="cart" data-drawer="{{ drawer | default: false }}" data-gifting-url="{{ settings.tps_christmas_url | default: '/pages/christmas-gifting' }}">
     {% render 'tps-christmas-data' %}
     <div data-christmas-ui></div>
   </tps-christmas-selector>

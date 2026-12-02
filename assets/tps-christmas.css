@@ -296,3 +296,5 @@ tps-christmas-selector.tps-christmas-cart .tps-christmas-product-gift .tps-chris
 
 .tps-christmas-sidebar--sets-only { display: block; max-width: 760px; margin-inline: auto; }
 .tps-christmas-sidebar--sets-only .tps-christmas-summary { border: 0; padding: 0; }
+
+.tps-christmas-cart[hidden] { display: none; }

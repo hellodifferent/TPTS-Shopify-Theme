@@ -409,3 +409,15 @@ test('the two-set summary contains no gift selector and enables add to cart with
   assert.doesNotMatch(element.ui.innerHTML,/id="ChristmasGift"|id="forbidden-gift"/);
   assert.match(element.ui.innerHTML,/data-action="add">/);
 });
+test('ineligible and loading carts hide the whole gift block, not only its contents',()=>{
+ const {element,Selector,context}=harness();element.render=Selector.prototype.render;element.mode='cart';element.dataset={drawer:'true'};element.ui={innerHTML:'old chooser'};element.contains=()=>false;context.document.activeElement=null;element.sets=element.config.sets;
+ for(const cart of [null,{items:[]},{items:[{variant_id:201,quantity:1,final_line_price:12000},{variant_id:202,quantity:1,final_line_price:6000}]},{items:[{variant_id:101,quantity:2}]}]){
+  element.cart=cart;element.render();assert.equal(element.hidden,true);assert.equal(element.ui.innerHTML,'');
+ }
+});
+test('a hidden cart gift block becomes visible again when one eligible set is added',()=>{
+ const {element,Selector,context}=harness();element.render=Selector.prototype.render;element.mode='cart';element.dataset={drawer:'true'};element.ui={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[]};element.contains=()=>false;context.document.activeElement=null;element.sets=element.config.sets;element.giftPicker=()=>'<p>Gift choices</p>';
+ element.cart={items:[]};element.render();assert.equal(element.hidden,true);
+ element.cart={items:[{variant_id:101,quantity:1}]};element.render();assert.equal(element.hidden,false);assert.match(element.ui.innerHTML,/Gift choices/);
+ element.cart={items:[{variant_id:101,quantity:2}]};element.render();assert.equal(element.hidden,true);assert.equal(element.ui.innerHTML,'');
+});
