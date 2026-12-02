@@ -319,15 +319,16 @@
                 endfor
               endif
 
-              assign group_ball_pits = false
-              assign show_ball_pit_colour = false
-              if collection.handle == 'boucle-ball-pits'
-                assign show_ball_pit_colour = true
-              endif
-              if collection.handle == 'black-friday' or collection.handle == 'ball-pits' or collection.handle == 'boucle-ball-pits' or collection.handle == 'favourites'
-                assign group_ball_pits = true
-              endif
+              assign group_ball_pits = true
+              assign show_ball_pit_colour = true
               for product in collection.products
+                capture pit_visibility
+                  render 'tps-collection-pit-visible', product: product, collection: collection
+                endcapture
+                assign pit_visibility = pit_visibility | strip
+                unless pit_visibility == 'show'
+                  continue
+                endunless
                 assign prioritised_loading = false
                 if forloop.index0 < section.settings.grid
                   assign prioritised_loading = true

@@ -1,0 +1,39 @@
+{% doc %}
+  Returns show for one representative of each ball pit colour in a collection.
+  @param {product} product - Collection entry.
+  @param {collection} collection - Current collection.
+{% enddoc %}
+{%- liquid
+  assign family = product.metafields.custom.product_family.value.system.handle
+  assign representative = product
+  assign pit = nil
+  if family == 'soft-play-ball-pit' or family == 'boucle-ball-pit' or family == 'foldable-ball-pit'
+    assign page_ids = collection.products | map: 'id'
+    if product.metafields.custom.ball_pit_only.value == true
+      assign pit = product
+    endif
+    for pairing in product.metafields.custom.bundled_pairings.value
+      if pairing == blank or pairing.url == blank
+        continue
+      endif
+      if pairing.metafields.custom.ball_pit_only.value == true
+        assign pit = pairing
+      endif
+      assign belongs = false
+      if page_ids contains pairing.id
+        assign belongs = true
+      endif
+      if belongs and pairing.id < representative.id
+        assign representative = pairing
+      endif
+    endfor
+    if pit != nil
+      if page_ids contains pit.id
+        assign representative = pit
+      endif
+    endif
+  endif
+  if representative.id == product.id
+    echo 'show'
+  endif
+-%}

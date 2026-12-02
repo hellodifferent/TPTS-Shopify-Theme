@@ -8,6 +8,17 @@
   @param {boolean} [show_ball_pit_colour] - Use the product title when each colour has its own card.
 {% enddoc %}
 {%- liquid
+  if group_ball_pits and product.metafields.custom.ball_pit_only.value == false
+    assign source_family = product.metafields.custom.product_family.value.system.handle
+    if source_family == 'soft-play-ball-pit' or source_family == 'boucle-ball-pit' or source_family == 'foldable-ball-pit'
+      for pairing in product.metafields.custom.bundled_pairings.value
+        if pairing.metafields.custom.ball_pit_only.value == true and pairing.url != blank
+          assign product = pairing
+          break
+        endif
+      endfor
+    endif
+  endif
   assign card_id = card_id | default: product.id
   assign card_image = product.featured_media.preview_image
   assign family = product.metafields.custom.product_family.value
@@ -17,7 +28,9 @@
   if group_ball_pits and family.products.value != blank
     case family.system.handle
       when 'soft-play-ball-pit'
-        assign card_title = 'sections.collection.soft_play_ball_pit' | t
+        unless show_ball_pit_colour
+          assign card_title = 'sections.collection.soft_play_ball_pit' | t
+        endunless
         assign ball_count = 300
         assign grouped_ball_pit = true
       when 'boucle-ball-pit'
@@ -27,9 +40,25 @@
         assign ball_count = 200
         assign grouped_ball_pit = true
       when 'foldable-ball-pit'
-        assign card_title = 'sections.collection.foldable_ball_pit' | t
+        unless show_ball_pit_colour
+          assign card_title = 'sections.collection.foldable_ball_pit' | t
+        endunless
+        assign ball_count = 200
         assign grouped_ball_pit = true
     endcase
+  endif
+  if grouped_ball_pit
+    assign has_ball_bundle = false
+    for pairing in product.metafields.custom.bundled_pairings.value
+      if pairing.url != blank and pairing.metafields.custom.ball_pit_only.value == false
+        assign has_ball_bundle = true
+        break
+      endif
+    endfor
+    unless has_ball_bundle
+      assign ball_count = nil
+      assign grouped_ball_pit = false
+    endunless
   endif
   assign loading = 'lazy'
   if prioritised_loading
@@ -72,7 +101,7 @@
     <ul class="pf-swatches" aria-label="{{ 'sections.playtime_favourites.colours' | t: product: card_title | escape }}">
       {% render 'playtime-favourite-swatch', sibling: product, selected_product: product, selected_image: card_image, collection_actions: true, card_id: card_id, grouped_ball_pit: grouped_ball_pit %}
       {%- for sibling in family.products.value -%}
-        {%- if sibling != blank and sibling.id != product.id -%}
+        {%- if sibling != blank and sibling.id != product.id and sibling.metafields.custom.ball_pit_only.value != false -%}
           {% render 'playtime-favourite-swatch', sibling: sibling, selected_product: product, selected_image: card_image, collection_actions: true, card_id: card_id, grouped_ball_pit: grouped_ball_pit %}
         {%- endif -%}
       {%- endfor -%}
