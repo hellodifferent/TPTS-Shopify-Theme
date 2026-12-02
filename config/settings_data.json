@@ -623,6 +623,7 @@
     "favicon": "shopify://shop_images/TPS_-_favicon.png",
     "animations_enabled_desktop": false,
     "animations_disabled_first_section": false,
+    "show_extra_play_cart_offer": false,
     "cart_type": "drawer",
     "after_add_to_cart": "drawer",
     "cart_item_show_single_variant": true,
@@ -646,6 +647,7 @@
       "mini-play-blocks-pastel",
       "mini-play-blocks-pink-blossom"
     ],
+    "playtime_mini_pair_price": 180,
     "playtime_mini_offer_ready": true,
     "playtime_pit_products": [
       "soft-play-ball-pit-white",
@@ -1028,8 +1030,7 @@
         "disabled": false,
         "settings": {}
       }
-    },
-    "playtime_mini_pair_price": 180
+    }
   },
   "platform_customizations": {
     "custom_css": [
