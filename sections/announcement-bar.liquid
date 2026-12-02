@@ -1,6 +1,8 @@
 
 {% if section.blocks.size > 0 or section.settings.enable_language_selector or section.settings.enable_country_selector or section.settings.menu != blank %}
   {%- liquid
+    assign announcement_links = ''
+    assign first_announcement_found = false
     assign longest_announcement = 0
     assign number_of_blocks = 0
     for block in section.blocks
@@ -80,6 +82,7 @@
                 endif
               -%}
               <div
+                data-announcement-id="{{ block.id }}"
                 class="announcement{% if first_announcement_found %} announcement--inactive{% endif %}"
                 style="
                   {%- if block.settings.use_custom_colors %}
@@ -93,6 +96,14 @@
                   {%- endif %}
                 " {{ block.shopify_attributes }}
               >
+                {%- if block.settings.link != blank -%}
+                  {%- capture announcement_links -%}
+                    {{- announcement_links -}}
+                    <a class="announcement-bar__block-link" data-announcement-link="{{ block.id }}" href="{{ block.settings.link | escape }}"{% if first_announcement_found %} hidden{% endif %}>
+                      <span class="visually-hidden">{{ block.settings.text | strip_html | escape }}</span>
+                    </a>
+                  {%- endcapture -%}
+                {%- endif -%}
                 {%- assign first_announcement_found = true -%}
                 <div class="announcement__text">
                   {{ block.settings.text }}
@@ -134,6 +145,7 @@
         {% endif %}
       </div>
     </div>
+    {{ announcement_links }}
   </announcement-bar>
 {%- endif -%}
 
@@ -223,6 +235,12 @@
           "id": "text",
           "label": "Text",
           "default": "Announce <a href=\"#\">something</a> here"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Makes the whole announcement bar clickable. Overrides links in the announcement text."
         },
         {
           "type": "header",
@@ -332,3 +350,14 @@
   ]
 }
 {% endschema %}
+
+{% stylesheet %}
+  .announcement-bar__block-link { position: absolute; inset: 0; z-index: 1; }
+  .announcement-bar__block-link[hidden] { display: none; }
+  .announcement-bar__block-link:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+  .announcement-bar__left a,
+  .announcement-bar__right a,
+  .announcement-bar__right .header-localization,
+  .announcement-bar__announcement-controller { position: relative; z-index: 2; }
+  .announcement-bar__announcement-controller { position: absolute; }
+{% endstylesheet %}

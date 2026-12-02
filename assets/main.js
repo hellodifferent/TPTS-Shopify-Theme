@@ -3766,12 +3766,20 @@ const AnnouncementBar = class extends HTMLElement {
     super();
 
     this.announcements = this.querySelectorAll('.announcement');
+    this.announcementLinks = this.querySelectorAll('[data-announcement-link]');
+    this.announcementLinks.forEach((link) => {
+      const announcement = Array.from(this.announcements).find((item) => item.dataset.announcementId === link.dataset.announcementLink);
+      announcement?.querySelectorAll('.announcement__text a').forEach((textLink) => {
+        textLink.removeAttribute('href');
+        textLink.removeAttribute('target');
+      });
+    });
     if (this.announcements.length > 1) {
       this.backgrounds = Array.from(this.querySelectorAll('.announcement-bg'));
       this.changeDelay = 5000;
       this.currentAnnouncement = 0;
-      this.querySelector('.announcement-bar__middle').addEventListener('focusin', this.pauseAnnouncements.bind(this));
-      this.querySelector('.announcement-bar__middle').addEventListener('focusout', this.playAnnouncements.bind(this));
+      this.addEventListener('focusin', this.pauseAnnouncements.bind(this));
+      this.addEventListener('focusout', this.playAnnouncements.bind(this));
       this.querySelector('.announcement-button--previous').addEventListener('click', this.previousAnnouncement.bind(this));
       this.querySelector('.announcement-button--next').addEventListener('click', this.nextAnnouncement.bind(this));
       this.observer = new IntersectionObserver(this.handleIntersect.bind(this));
@@ -3807,6 +3815,8 @@ const AnnouncementBar = class extends HTMLElement {
 
   setCurrentAnnouncement(newIndex) {
     this.currentAnnouncement = Math.abs(newIndex % this.announcements.length);
+    const activeId = this.announcements[this.currentAnnouncement].dataset.announcementId;
+    this.announcementLinks.forEach((link) => { link.hidden = link.dataset.announcementLink !== activeId; });
     this.announcements.forEach((announcement, index) => {
       const background = this.backgrounds.find((bg) => bg.dataset.index === index.toString());
       if (index !== this.currentAnnouncement) {
