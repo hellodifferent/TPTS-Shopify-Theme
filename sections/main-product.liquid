@@ -359,7 +359,6 @@
         for_variant_picker: true,
         current_variant: current_variant
       %}
-      {% render 'tps-christmas-price-offer', product: product %}
     </div>
     {%- if tps_stock_location == 'price' and block.id == tps_stock_block_id -%}
       {%- assign stock_dynamic_key = block.id | append: '-low-stock' -%}
