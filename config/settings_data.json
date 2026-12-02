@@ -659,7 +659,7 @@
     "tps_shipping_offer_enabled": false,
     "tps_christmas_enabled": true,
     "tps_christmas_checkout_ready": true,
-    "tps_christmas_url": "/pages/christmas-gifting",
+    "tps_christmas_url": "/pages/christmas-bundles",
     "tps_christmas_sets": [
       "boucle-soft-play-set",
       "wave-climb-white",

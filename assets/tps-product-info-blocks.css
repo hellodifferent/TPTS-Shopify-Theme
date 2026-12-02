@@ -358,3 +358,12 @@ tps-gallery-video video::-webkit-media-controls-start-playback-button { display:
 .tps-low-stock:empty { display: none; }
 .tps-low-stock:has(.tps-low-stock__tag) { margin: 0 0 14px; }
 .tps-low-stock__tag { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 3px; background: #f7f1e9; color: #796451; font-size: 12px; font-weight: 400; line-height: 1.4; }
+
+.tps-product-price-offers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.product-form .tps-christmas-price-tag { display: inline-block; padding: 4px 8px; border-radius: 3px; background: #fbf3f2; color: #8d0a07; font-family: var(--base-font-family); font-size: 11.5px; font-weight: 400; line-height: 1.4; text-decoration: none; }
+.product-form .tps-christmas-price-tag:hover { background: #f5e8e6; color: #8d0a07; text-decoration: none; }
+.tps-christmas-price-tag:focus-visible { outline: 2px solid #8d0a07; outline-offset: 3px; }
+.tps-swatch-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.tps-swatch-heading .tps-low-stock:has(.tps-low-stock__tag) { margin: 0; }
+.tps-variant-stock .tps-low-stock:has(.tps-low-stock__tag) { margin: 8px 0 0; }
+.tps-product-price-offers + .tps-low-stock:has(.tps-low-stock__tag) { margin: 8px 0 0; }

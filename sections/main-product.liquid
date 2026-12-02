@@ -32,6 +32,38 @@
 
   assign product_form_id = 'product-form-' | append: section.id
 
+  assign tps_stock_location = 'price'
+  assign tps_stock_block_id = ''
+  unless product.has_only_default_variant
+    for option_block in section.blocks
+      if option_block.type == 'variant-picker'
+        assign tps_stock_location = 'variant'
+        assign tps_stock_block_id = option_block.id
+        break
+      endif
+    endfor
+  endunless
+  if product.metafields.custom.product_family.value.products.value != blank
+    for option_block in section.blocks
+      if option_block.type == 'sibling_product_swatches'
+        unless option_block.settings.ball_pits_only and product.metafields.custom.bundled_pairings.value == blank
+          assign tps_stock_location = 'siblings'
+          assign tps_stock_block_id = option_block.id
+          break
+        endunless
+      endif
+    endfor
+  endif
+
+  if tps_stock_location == 'price'
+    for option_block in section.blocks
+      if option_block.type == 'price'
+        assign tps_stock_block_id = option_block.id
+        break
+      endif
+    endfor
+  endif
+
   assign enable_media_grouping = false
   if section.settings.enable_media_grouping
     assign media_grouping_options = section.settings.media_grouping_option | replace: ', ', ',' | split: ','
@@ -320,12 +352,19 @@
       <p class="tps-product-sale-message">{{ settings.tps_sale_message | escape }}</p>
     {%- endif -%}
 
-    {% render 'price',
-      product: product,
-      show_currency_code: settings.product_currency_code_enabled,
-      for_variant_picker: true,
-      current_variant: current_variant
-    %}
+    <div class="tps-product-price-offers">
+      {% render 'price',
+        product: product,
+        show_currency_code: settings.product_currency_code_enabled,
+        for_variant_picker: true,
+        current_variant: current_variant
+      %}
+      {% render 'tps-christmas-price-offer', product: product %}
+    </div>
+    {%- if tps_stock_location == 'price' and block.id == tps_stock_block_id -%}
+      {%- assign stock_dynamic_key = block.id | append: '-low-stock' -%}
+      {% render 'tps-low-stock', current_variant: current_variant, dynamic_key: stock_dynamic_key %}
+    {%- endif -%}
 
     <square-placement
       data-mpid="1cd545f1-5fde-429c-88b9-a6f15c53fa3e"
@@ -493,7 +532,7 @@
 
 
           {%- when 'sibling_product_swatches' -%}
-            {% render 'tps-sibling-swatches', product: product, block: block %}
+            {% render 'tps-sibling-swatches', product: product, block: block, current_variant: current_variant, stock_location: tps_stock_location, stock_block_id: tps_stock_block_id %}
 
             <style>
               /* --- Sibling Swatches --- */
@@ -618,6 +657,10 @@
                 size_chart_link: size_chart_link,
                 media_ratio: 1
               %}
+              {%- if tps_stock_location == 'variant' and block.id == tps_stock_block_id -%}
+                {%- assign stock_dynamic_key = block.id | append: '-low-stock' -%}
+                <div class="tps-variant-stock">{% render 'tps-low-stock', current_variant: current_variant, dynamic_key: stock_dynamic_key %}</div>
+              {%- endif -%}
             </div>
 
           {% when 'tps_ball_pit_setup' %}
@@ -657,12 +700,6 @@
                 {% render 'playtime-pack-selector', product: product, form_id: product_form_id, exclude_mini: true %}
 
                 {% render 'tps-christmas-product-offer', product: product %}
-
-                <div class="tps-low-stock" data-dynamic-variant-content="{{ block.id }}-low-stock" role="status" aria-live="polite" aria-atomic="true">
-                  {%- if current_variant.available and current_variant.inventory_management != blank and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity < 5 -%}
-                    <span class="tps-low-stock__tag">{{ 'products.inventory.only_x_remaining' | t: quantity: current_variant.inventory_quantity }}</span>
-                  {%- endif -%}
-                </div>
 
                 <div class="quantity-submit-row input-row {% if enable_dynamic_payment_button %}has-spb{% endif %}">
                   {% if block.settings.show_quantity_selector %}

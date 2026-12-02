@@ -1,6 +1,9 @@
 {% doc %}
   @param {product} product - Current sibling product or ball pit bundle.
   @param {object} block - Product swatch block.
+  @param {variant} [current_variant] - Selected variant.
+  @param {string} [stock_location] - Where to render the low-stock notice.
+  @param {string} [stock_block_id] - Block chosen for the stock notice.
 {% enddoc %}
 {%- liquid
   assign family = product.metafields.custom.product_family.value
@@ -17,9 +20,15 @@
 {%- if show_swatches and family.products.value != blank -%}
   <div class="sibling-swatches-wrapper" {{ block.shopify_attributes }}>
     {%- assign swatch_name = product.metafields.custom.swatch_name.value -%}
-    {%- if swatch_name != blank -%}
-      <div class="SiblingSwatchesTitle"><strong>{{ 'tps_pit_selector.colour_label' | t }}</strong> <span>{{ swatch_name | escape }}</span></div>
-    {%- endif -%}
+    <div class="tps-swatch-heading">
+      {%- if swatch_name != blank -%}
+        <div class="SiblingSwatchesTitle"><strong>{{ 'tps_pit_selector.colour_label' | t }}</strong> <span>{{ swatch_name | escape }}</span></div>
+      {%- endif -%}
+      {%- if stock_location == 'siblings' and block.id == stock_block_id -%}
+        {%- assign stock_dynamic_key = block.id | append: '-low-stock' -%}
+        {% render 'tps-low-stock', current_variant: current_variant, dynamic_key: stock_dynamic_key %}
+      {%- endif -%}
+    </div>
     <div class="SiblingSwatches" role="list">
       {%- for sibling in family.products.value -%}
         {%- liquid

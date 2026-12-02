@@ -1,0 +1,15 @@
+{% doc %}
+  Compact two-set offer link beside the product price.
+  @param {product} product - Current product.
+{% enddoc %}
+{%- liquid
+  assign eligible_products = settings.tps_christmas_sets
+  if settings.tps_christmas_collection != blank
+    assign eligible_products = settings.tps_christmas_collection.products
+  endif
+  assign eligible_ids = eligible_products | map: 'id'
+  assign gifting_url = settings.tps_christmas_url | default: '/pages/christmas-gifting'
+-%}
+{%- if settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' and eligible_ids contains product.id -%}
+  <a class="tps-christmas-price-tag not-in-quickbuy" href="{{ gifting_url }}?set={{ product.handle | url_encode }}&amp;sets=2#ChristmasBuilder">{{ 'tps_christmas.price_two_set_offer' | t }}</a>
+{%- endif -%}

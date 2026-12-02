@@ -42,7 +42,9 @@
         {% render 'tps-christmas-data' %}
         <div data-christmas-ui></div>
       </tps-christmas-selector>
+      {%- if saving_ids contains product.id -%}
       <a class="tps-christmas-pdp__bundle" href="{{ gifting_url }}?set={{ product.handle | url_encode }}&amp;sets=2#ChristmasBuilder">{{ 'tps_christmas.product_bundle_cta' | t }}</a>
+      {%- endif -%}
     </div>
   {%- endif -%}
 {%- elsif settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' and saving_ids contains product.id -%}
