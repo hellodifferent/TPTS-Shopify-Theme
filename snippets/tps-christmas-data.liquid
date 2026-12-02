@@ -26,6 +26,10 @@
   {%- endfor -%}],
   "gifts": [{%- for choice in settings.tps_christmas_gifts -%}{% unless forloop.first %},{% endunless %}{%- render 'tps-christmas-product-data', choice: choice -%}{%- endfor -%}],
   "strings": {
+    "mat_bundle_heading": {{ 'tps_christmas.mat_bundle_heading' | t | json }},
+    "mat_bundle_copy": {{ 'tps_christmas.mat_bundle_copy' | t | json }},
+    "mat_bundle_shipping": {{ 'tps_christmas.mat_bundle_shipping' | t | json }},
+    "mat_bundle_add": {{ 'tps_christmas.mat_bundle_add' | t | json }},
     "without_balls": {{ 'tps_christmas.without_balls' | t | json }},
     "ball_setup": {{ 'tps_christmas.ball_setup' | t | json }},
     "from": {{ 'products.product.from' | t | json }},

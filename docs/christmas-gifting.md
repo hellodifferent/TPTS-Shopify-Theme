@@ -95,3 +95,6 @@ Eligibility is now sourced from Theme settings > Christmas gifting > Eligible pl
 
 
 Christmas eligibility is split into two collection settings. Free gift qualifying collection uses `christmas-bundle-soft-play-sets-bundle-save-20-copy` (35 products at setup); 20% off qualifying collection uses `christmas-bundle-soft-play-sets` (36 products). The gift builder and product/cart gift qualification use the gift collection. The two-set builder and discount-priority count use the saving collection. The two terms subsections link to their respective collection pages. Bouclé Ball Pits qualify only for the saving; the Bouclé Soft Play Set is currently gift-only, following the merchant's collection membership. No Shopify discount app rules were changed.
+
+
+Both Quilted Play Mat product pages have a compact Little Play Set upsell. It reads the current mat variant from the native form and lets customers select an available Mini Play Blocks colour. Its separate Add the bundle action adds one paid mat and one paid blocks set in one request, without gift properties. Normal mat Add to Cart and express checkout stay unchanged. It hides while the current mat is already in the cart as a gift and checks that condition again before adding. The block is not rendered inside the free-gift chooser or Christmas builder.

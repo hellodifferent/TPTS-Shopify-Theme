@@ -1,0 +1,13 @@
+{% doc %}
+  Compact paid Mini Play Blocks and Quilted Play Mat bundle on mat product pages.
+  @param {product} product - Current mat product.
+{% enddoc %}
+{%- if settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' -%}
+  {%- if product.handle == 'play-mat-white' or product.handle == 'play-mat-soft-blue' -%}
+    <tps-christmas-selector class="tps-christmas-pdp tps-christmas-mat-bundle not-in-quickbuy" data-mode="mat-bundle" hidden>
+      {% render 'tps-christmas-data' %}
+      <script type="application/json" data-mat-bundle-product>{% render 'tps-christmas-product-data', choice: product %}</script>
+      <div data-christmas-ui></div>
+    </tps-christmas-selector>
+  {%- endif -%}
+{%- endif -%}

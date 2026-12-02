@@ -797,7 +797,11 @@
     "corner_with_balls": "Set + ball pit + 200 balls",
     "without_balls": "Without balls",
     "ball_setup": "Ball options",
-    "price_two_set_offer": "Mix & match 2 sets - save 20%"
+    "price_two_set_offer": "Mix & match 2 sets - save 20%",
+    "mat_bundle_heading": "Make it a Little Play Set",
+    "mat_bundle_copy": "Pair your Quilted Play Mat with Mini Play Blocks.",
+    "mat_bundle_shipping": "With free shipping",
+    "mat_bundle_add": "Add the bundle"
   },
   "tps_christmas_terms": {
     "title": "Christmas Gifting Offers: Terms and Conditions",

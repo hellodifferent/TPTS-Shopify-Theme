@@ -463,3 +463,38 @@ test('a gift-only product can add a gift without being a 20% qualifier',async()=
  const {element,config,requests}=productHarness();config.giftQualifiers=[{variants:[{id:401}]}];element.form.data.set('id','401');
  await element.addWithProduct();assert.deepEqual(plain(requests[1].body.items),[{id:401,quantity:1},{id:201,quantity:1,properties:{_tps_christmas_gift:'1'}}]);
 });
+function matBundleHarness(id=501) {
+ const h=harness();const {element,config}=h;
+ config.gifts=[{handle:'mini-play-blocks-white',title:'Mini Play Blocks - White',variants:[{id:201,price:12000,available:true}]},{handle:'mini-play-blocks-beige',title:'Mini Play Blocks - Beige',variants:[{id:203,price:12000,available:true}]}];
+ Object.assign(config.strings,{mini_blocks:'Mini Play Blocks',colour:'Colour',mat_bundle_heading:'Make it a Little Play Set',mat_bundle_copy:'Pair your mat with blocks.',mat_bundle_shipping:'With free shipping',mat_bundle_add:'Add the bundle',sold_out:'Sold out'});
+ Object.assign(element,{mode:'mat-bundle',giftId:'',miniIds:['203',''],matProduct:{handle:id===501?'play-mat-white':'play-mat-soft-blue',variants:[{id,price:12000,available:true}]},form:{querySelector:()=>({value:String(id)})}});
+ return h;
+}
+test('mat upsell adds one of the current mat and chosen Blocks colour as paid items',async()=>{
+ for(const id of [501,502]){
+  const {element,requests}=matBundleHarness(id);await element.add();
+  assert.deepEqual(plain(requests[1].body.items),[{id,quantity:1},{id:203,quantity:1}]);
+  assert.equal(element.message,'added');
+ }
+});
+test('mat bundle price includes both components and uses a separate non-submit button',()=>{
+ const {element}=matBundleHarness();const html=element.matBundle();
+ assert.match(html,/\$180\.00/);assert.match(html,/\$240\.00/);assert.match(html,/With free shipping/);assert.match(html,/type="button"[^>]*data-action="add"/);assert.doesNotMatch(html,/Free Gift|_tps_christmas_gift/);
+});
+test('mat upsell hides when the current mat is a gift and restores after it is removed',()=>{
+ const {element,Selector,context}=matBundleHarness();element.render=Selector.prototype.render;element.contains=()=>false;context.document.activeElement=null;element.ui={innerHTML:'',querySelectorAll:()=>[]};
+ element.cart={currency:'AUD',items:[{variant_id:501,final_line_price:0,properties:{_tps_christmas_gift:'1'}}]};element.render();assert.equal(element.hidden,true);assert.equal(element.ui.innerHTML,'');
+ element.cart={currency:'AUD',items:[]};element.render();assert.equal(element.hidden,false);assert.match(element.ui.innerHTML,/Make it a Little Play Set/);
+});
+test('fresh cart prevents adding a paid bundle if the mat has just become a gift',async()=>{
+ const {element,context,requests}=matBundleHarness();context.fetch=async(url)=>{requests.push({url});return {ok:true,json:async()=>({currency:'AUD',items:[{variant_id:501,final_line_price:0,properties:{_tps_christmas_gift:'1'}}]})};};
+ await element.add();assert.equal(requests.length,1);assert.equal(element.message,'error');assert.equal(element.busy,false);
+});
+test('sold-out mat or Blocks colour disables the paid bundle',async()=>{
+ const first=matBundleHarness();first.element.matProduct.variants[0].available=false;assert.match(first.element.matBundle(),/data-action="add" disabled/);await first.element.add();assert.equal(first.requests.length,0);
+ const second=matBundleHarness();second.config.gifts[1].variants[0].available=false;await second.element.add();assert.equal(second.requests.length,0);
+});
+test('mat bundle reads the live form variant and prevents duplicate submissions',async()=>{
+ const {element,requests}=matBundleHarness();element.matProduct.variants.push({id:503,price:12000,available:true});element.form.querySelector=()=>({value:'503'});
+ await Promise.all([element.add(),element.add()]);assert.equal(requests.filter(r=>r.url.endsWith('/cart/add.js')).length,1);assert.equal(requests[1].body.items[0].id,503);
+});

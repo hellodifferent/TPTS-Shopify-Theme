@@ -700,6 +700,7 @@
                 {% render 'playtime-pack-selector', product: product, form_id: product_form_id, exclude_mini: true %}
 
                 {% render 'tps-christmas-product-offer', product: product %}
+                {% render 'tps-christmas-mat-bundle', product: product %}
 
                 <div class="quantity-submit-row input-row {% if enable_dynamic_payment_button %}has-spb{% endif %}">
                   {% if block.settings.show_quantity_selector %}
