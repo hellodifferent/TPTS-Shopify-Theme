@@ -1,9 +1,32 @@
 {% doc %}
-  Cart gift selection. The element refreshes with the existing cart merge lifecycle.
+  Cart gift selection or confirmation note, refreshed with the cart merge lifecycle.
+  @param {boolean} [drawer] - Whether this is the drawer cart.
+  @param {boolean} [confirmation_only] - Render only the added-gift confirmation.
 {% enddoc %}
 {%- if settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' -%}
-  <tps-christmas-selector class="tps-christmas-cart" data-mode="cart" data-gifting-url="{{ settings.tps_christmas_url | default: '/pages/christmas-gifting' }}">
+  {%- liquid
+    assign gift_products = settings.tps_christmas_gifts | map: 'id'
+    assign eligible_sets = settings.tps_christmas_sets | map: 'id'
+    assign added_gift = false
+    assign has_set = false
+    for item in cart.items
+      if eligible_sets contains item.product_id
+        assign has_set = true
+      endif
+      if item.properties._tps_christmas_gift == '1'
+        assign added_gift = true
+      elsif item.final_line_price == 0 and gift_products contains item.product_id
+        assign added_gift = true
+      endif
+    endfor
+  -%}
+  {%- if confirmation_only -%}
+    {%- if added_gift -%}<p class="tps-cart-gift-confirmation">{% if has_set %}{{ 'tps_christmas.gift_cart_note' | t }}{% else %}{{ 'tps_christmas.gift_ineligible' | t }}{% endif %}</p>{%- endif -%}
+  {%- elsif drawer and added_gift -%}
+  {%- else -%}
+  <tps-christmas-selector class="tps-christmas-cart" data-mode="cart" data-drawer="{{ drawer | default: false }}" data-gifting-url="{{ settings.tps_christmas_url | default: '/pages/christmas-gifting' }}">
     {% render 'tps-christmas-data' %}
     <div data-christmas-ui></div>
   </tps-christmas-selector>
+  {%- endif -%}
 {%- endif -%}

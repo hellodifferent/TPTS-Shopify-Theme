@@ -203,3 +203,10 @@ body:has(.tps-cart-drawer[open]) #gorgias-chat-container {
   .tps-cart-drawer .tps-cart-payments { display: none; }
   .tps-cart-drawer .cart-item-upsells { margin-top: 24px; }
 }
+
+.tps-cart-drawer [data-merge="christmas-offers"]:empty,
+.tps-cart-drawer [data-merge="christmas-offers"]:has(> .tps-christmas-cart[hidden]),
+.tps-cart-gift-confirmation-slot:empty { display: none; }
+.tps-cart-gift-confirmation-slot { flex: 0 0 auto; padding: 10px var(--gutter-content, 24px) 12px; }
+.tps-cart-gift-confirmation { margin: 0; font-size: 12px; line-height: 1.5; color: #777; }
+.tps-christmas-cart[hidden] { display: none; }

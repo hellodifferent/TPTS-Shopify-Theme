@@ -98,7 +98,7 @@
           </div>
         </div>
 
-        <div class="cart-drawer__content-item" data-merge="christmas-offers">{% render 'tps-christmas-cart-offer' %}</div>
+        <div class="cart-drawer__content-item" data-merge="christmas-offers">{%- render 'tps-christmas-cart-offer', drawer: true -%}</div>
 
         {%- if section.settings.show_announcement and section.settings.announcement_position == 'below-items' -%}
           <div class="cart-drawer__content-item">
@@ -262,6 +262,8 @@
         {%- endif -%}
       </div>
     </div>
+
+    <div class="tps-cart-gift-confirmation-slot" data-merge="christmas-gift-confirmation">{%- render 'tps-christmas-cart-offer', drawer: true, confirmation_only: true -%}</div>
 
     <div class="cart-drawer__footer{% if cart.items == empty %} cart-drawer__footer--hidden{% endif %}" data-merge-attributes="footer-container">
       {%- if section.settings.show_announcement and section.settings.announcement_position == 'above-subtotal' -%}
