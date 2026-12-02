@@ -276,3 +276,5 @@ tps-christmas-selector.tps-christmas-cart .tps-christmas-product-gift .tps-chris
 @media (max-width: 767px) {
  .tps-christmas-cart .tps-christmas-product-gift .tps-christmas-gift-colours { padding-left: 8px; }
 }
+
+.tps-christmas-summary__savings { color: #8d0a07; }
