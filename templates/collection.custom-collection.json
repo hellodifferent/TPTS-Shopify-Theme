@@ -12,6 +12,11 @@
     "main": {
       "type": "main-collection",
       "settings": {
+        "show_additional_content": true,
+        "additional_content_background": "#f8f6f3",
+        "empty_collection": "",
+        "enable_small_collection_discovery": true,
+        "discovery_collection": "",
         "show_title": true,
         "show_image_behind_heading": true,
         "heading_image_height": "medium",
@@ -23,7 +28,7 @@
         "show_total": true,
         "enable_filtering": true,
         "collapse_tag_sidebar_by_default": true,
-        "collapse_filters_method": "over-12",
+        "collapse_filters_method": "over-6",
         "show_filter_counts": false,
         "filter_two_columns": false,
         "button_grid_filter_name": "Size,Taille,Größe",
