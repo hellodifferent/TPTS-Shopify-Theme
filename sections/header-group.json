@@ -14,23 +14,6 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "announcement_dmPENM": {
-          "type": "announcement",
-          "settings": {
-            "text": "Shop our New Christmas Gifting Bundles",
-            "link": "shopify://pages/christmas-bundles",
-            "show_countdown": false,
-            "hide_on_end": false,
-            "end_date": "",
-            "end_time": "",
-            "number_font": "base",
-            "countdown_separator": "box",
-            "use_custom_colors": false,
-            "bg_color": "#4a4a4a",
-            "bg_gradient": "",
-            "text_color": "#ffffff"
-          }
-        },
         "announcement_QtqcHc": {
           "type": "announcement",
           "settings": {
@@ -48,11 +31,10 @@
             "text_color": "#ffffff"
           }
         },
-        "announcement_FMgndB": {
+        "announcement_iKwrN4": {
           "type": "announcement",
-          "disabled": true,
           "settings": {
-            "text": "Sign up for a welcome gift on your first order!",
+            "text": "<strong>Christmas Delivery &nbsp;</strong>🎄 Order by 16th December",
             "link": "",
             "show_countdown": false,
             "hide_on_end": false,
@@ -70,6 +52,41 @@
           "type": "announcement",
           "settings": {
             "text": "<a href=\"/collections/all-products\" title=\"ALL PRODUCTS\">Shop original & award winning designs since <strong>2020&nbsp;</strong></a>",
+            "link": "",
+            "show_countdown": false,
+            "hide_on_end": false,
+            "end_date": "",
+            "end_time": "",
+            "number_font": "base",
+            "countdown_separator": "box",
+            "use_custom_colors": false,
+            "bg_color": "#4a4a4a",
+            "bg_gradient": "",
+            "text_color": "#ffffff"
+          }
+        },
+        "announcement_dmPENM": {
+          "type": "announcement",
+          "settings": {
+            "text": "Shop our New Christmas Gifting Bundles",
+            "link": "shopify://pages/christmas-bundles",
+            "show_countdown": false,
+            "hide_on_end": false,
+            "end_date": "",
+            "end_time": "",
+            "number_font": "base",
+            "countdown_separator": "box",
+            "use_custom_colors": false,
+            "bg_color": "#4a4a4a",
+            "bg_gradient": "",
+            "text_color": "#ffffff"
+          }
+        },
+        "announcement_FMgndB": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Sign up for a welcome gift on your first order!",
             "link": "",
             "show_countdown": false,
             "hide_on_end": false,
@@ -157,10 +174,11 @@
         }
       },
       "block_order": [
-        "announcement_dmPENM",
         "announcement_QtqcHc",
-        "announcement_FMgndB",
+        "announcement_iKwrN4",
         "announcement_8LKewf",
+        "announcement_dmPENM",
+        "announcement_FMgndB",
         "announcement_M3rrAb",
         "announcement_VnYXGq",
         "announcement_FgWN7h",
@@ -312,6 +330,7 @@
           "settings": {
             "enabled": true,
             "heading": "Shop by style",
+            "style_collections": [],
             "products": [],
             "collection": "best-sellers",
             "product_limit": 3,
