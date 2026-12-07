@@ -1,0 +1,18 @@
+{% doc %}
+  Displays collection rich text when Additional Content has been populated.
+  @param {collection} collection - Current collection.
+  @param {section} section - Collection section settings.
+{% enddoc %}
+{%- assign additional_content = collection.metafields.custom.additional_content -%}
+{%- if section.settings.show_additional_content != false and additional_content.type == 'rich_text_field' and additional_content.value != blank -%}
+  {%- capture content_markup -%}{{ additional_content | metafield_tag }}{%- endcapture -%}
+  {%- assign content_text = content_markup | strip_html | replace: '&nbsp;', ' ' | strip -%}
+  {%- if content_text != blank -%}
+    {{ 'tps-collection-additional-content.css' | asset_url | stylesheet_tag }}
+    <div class="container tps-collection-additional" style="--tps-collection-content-bg: {{ section.settings.additional_content_background | default: '#f8f6f3' | escape }};">
+      <div class="tps-collection-additional__panel">
+        <div class="rte tps-collection-additional__text">{{ content_markup }}</div>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

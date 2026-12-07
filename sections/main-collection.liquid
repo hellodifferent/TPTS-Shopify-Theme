@@ -362,6 +362,7 @@
       <div class="rte cf">{{ collection.description }}</div>
     </div>
   {% endif %}
+  {% render 'tps-collection-additional-content', collection: collection, section: section %}
 </div>
 
 
@@ -369,6 +370,23 @@
 {
   "name": "Collection pages",
   "settings": [
+    {
+      "type": "header",
+      "content": "Additional collection content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_additional_content",
+      "label": "Show additional content",
+      "default": true,
+      "info": "Appears below the products when the collection's Additional Content rich text metafield is filled in."
+    },
+    {
+      "type": "color",
+      "id": "additional_content_background",
+      "label": "Content background",
+      "default": "#f8f6f3"
+    },
     {
       "type": "collection",
       "id": "empty_collection",
