@@ -213,7 +213,13 @@
       "empty_shop_all": "Shop all",
       "empty_view_arrivals": "Shop New Arrivals",
       "discovery_heading": "A little more playtime to explore",
-      "discovery_text": "Still looking for their favourite? Here are a few more ideas for everyday adventures."
+      "discovery_text": "Still looking for their favourite? Here are a few more ideas for everyday adventures.",
+      "pit_navigation_label": "Ball pit styles",
+      "pit_nav_all": "All Ball Pits",
+      "pit_nav_boucle": "Bouclé",
+      "pit_nav_foldable": "Foldable",
+      "pit_nav_soft_play": "Soft Play",
+      "pit_nav_balls": "Balls"
     },
     "countdown": {
       "days_short": "Day",

@@ -1,7 +1,20 @@
 {{ 'playtime-favourites.css' | asset_url | stylesheet_tag }}
 {{ 'tps-collection-cards.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'playtime-favourites.js' | asset_url }}" defer></script>
-<div data-section-id="{{ section.id }}" {%- render 'animation-attrs', attrs: 'data-cc-animate' -%}>
+{%- liquid
+  assign ball_pit_handles = 'ball-pits,boucle-ball-pits,foldable-ball-pits,eco-leather-ball-pits,ball-pit-balls,soft-play-ball-pit-bundles' | split: ','
+  assign ball_pit_layout = false
+  if ball_pit_handles contains collection.handle and section.settings.enable_ball_pit_navigation != false
+    assign ball_pit_layout = true
+    assign description_text = collection.description | strip_html | strip
+    assign ball_pit_intro = description_text | split: '. ' | first
+    if description_text contains '. '
+      assign ball_pit_intro = ball_pit_intro | append: '.'
+    endif
+  endif
+-%}
+{%- if ball_pit_layout -%}{{ 'tps-ball-pit-collection.css' | asset_url | stylesheet_tag }}{%- endif -%}
+<div class="{% if ball_pit_layout %}tps-ball-pit-collection{% endif %}" data-section-id="{{ section.id }}" {%- render 'animation-attrs', attrs: 'data-cc-animate' -%}>
 {% paginate collection.products by section.settings.coll_num_per_page_int %}
 
 {%- liquid
@@ -21,7 +34,7 @@
 
 {%- liquid
   assign related_collections_count = 0
-  if section.settings.related_collections != empty
+  if section.settings.related_collections != empty and ball_pit_layout == false
     for loop_collection in section.settings.related_collections
       unless loop_collection.handle == collection.handle
         assign related_collections_count = related_collections_count | plus: 1
@@ -153,7 +166,7 @@
             {%- endif -%}
 
             {% if collection.description != blank and section.settings.coll_desc_pos == 'above' %}
-              <div class="text-overlay__rte rte cf align-center reading-width large-text">{{ collection.description }}</div>
+              <div class="text-overlay__rte rte cf align-center reading-width large-text">{% if ball_pit_layout %}{{ ball_pit_intro | escape }}{% else %}{{ collection.description }}{% endif %}</div>
             {% endif %}
 
             {%- if related_collections_count > 0 and section.settings.related_collections_style == 'buttons' -%}
@@ -183,7 +196,7 @@
         {%- endif -%}
 
         {% if collection.description != blank and section.settings.coll_desc_pos == 'above' %}
-          <div class="rte cf align-center reading-width">{{ collection.description }}</div>
+          <div class="rte cf align-center reading-width">{% if ball_pit_layout %}{{ ball_pit_intro | escape }}{% else %}{{ collection.description }}{% endif %}</div>
         {% endif %}
       </div>
     </div>
@@ -193,6 +206,8 @@
   {%- if related_collections_count > 0 and header_image_enabled and section.settings.related_collections_style != 'buttons' -%}
     {{ related_collection_html }}
   {%- endif -%}
+
+  {%- if ball_pit_layout -%}{% render 'tps-ball-pit-navigation', collection: collection %}{%- endif -%}
 
   <div class="container{% if settings.use_fullwidth_layout %} container--no-max{% endif %}{% if show_header == false %} lightly-spaced-row-above{% endif %}">
     <div class="utility-bar"{% if template.suffix == 'black-friday' %} id="black-friday-products" tabindex="-1"{% endif %} data-ajax-container data-ajax-scroll-to>
@@ -358,7 +373,7 @@
 
   {% endpaginate %}
 
-  {% if collection.description != blank and section.settings.coll_desc_pos == 'below' %}
+  {% if collection.description != blank and section.settings.coll_desc_pos == 'below' or collection.description != blank and ball_pit_layout and section.settings.coll_desc_pos == 'above' %}
     <div class="container container--reading-width fully-spaced-row" {%- render 'animation-attrs', attrs: 'data-cc-animate' -%}>
       <div class="rte cf">{{ collection.description }}</div>
     </div>
@@ -371,6 +386,13 @@
 {
   "name": "Collection pages",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_ball_pit_navigation",
+      "label": "Compact ball pit header and navigation",
+      "default": true,
+      "info": "Shows shared style links on Ball Pits, Boucle, Foldable, Soft Play and Balls collections, with a shorter intro. The full collection description appears below the products."
+    },
     {
       "type": "header",
       "content": "Additional collection content"

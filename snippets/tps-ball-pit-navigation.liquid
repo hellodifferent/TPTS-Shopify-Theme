@@ -1,0 +1,25 @@
+{% doc %}
+  Shared collection navigation for the ball pit range.
+  @param {collection} collection - Current collection for the active link.
+{% enddoc %}
+{%- assign handles = 'ball-pits,boucle-ball-pits,foldable-ball-pits,eco-leather-ball-pits,ball-pit-balls' | split: ',' -%}
+{%- assign label_keys = 'all,boucle,foldable,soft_play,balls' | split: ',' -%}
+<nav class="tps-pit-nav container" aria-label="{{ 'sections.collection.pit_navigation_label' | t | escape }}">
+  <ul class="tps-pit-nav__list" role="list">
+    {%- for handle in handles -%}
+      {%- assign destination = collections[handle] -%}
+      {%- if destination.url != blank -%}
+        {%- liquid
+          assign active = false
+          if collection.handle == handle
+            assign active = true
+          elsif collection.handle == 'soft-play-ball-pit-bundles' and handle == 'eco-leather-ball-pits'
+            assign active = true
+          endif
+          assign label_key = 'sections.collection.pit_nav_' | append: label_keys[forloop.index0]
+        -%}
+        <li><a class="tps-pit-nav__link" href="{{ destination.url }}"{% if active %} aria-current="page"{% endif %}>{{ label_key | t }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</nav>
