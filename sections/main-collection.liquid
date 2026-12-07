@@ -6,11 +6,6 @@
   assign ball_pit_layout = false
   if ball_pit_handles contains collection.handle and section.settings.enable_ball_pit_navigation != false
     assign ball_pit_layout = true
-    assign description_text = collection.description | strip_html | strip
-    assign ball_pit_intro = description_text | split: '. ' | first
-    if description_text contains '. '
-      assign ball_pit_intro = ball_pit_intro | append: '.'
-    endif
   endif
 -%}
 {%- if ball_pit_layout -%}{{ 'tps-ball-pit-collection.css' | asset_url | stylesheet_tag }}{%- endif -%}
@@ -166,7 +161,7 @@
             {%- endif -%}
 
             {% if collection.description != blank and section.settings.coll_desc_pos == 'above' %}
-              <div class="text-overlay__rte rte cf align-center reading-width large-text">{% if ball_pit_layout %}{{ ball_pit_intro | escape }}{% else %}{{ collection.description }}{% endif %}</div>
+              <div class="text-overlay__rte rte cf align-center reading-width large-text">{{ collection.description }}</div>
             {% endif %}
 
             {%- if related_collections_count > 0 and section.settings.related_collections_style == 'buttons' -%}
@@ -196,7 +191,7 @@
         {%- endif -%}
 
         {% if collection.description != blank and section.settings.coll_desc_pos == 'above' %}
-          <div class="rte cf align-center reading-width">{% if ball_pit_layout %}{{ ball_pit_intro | escape }}{% else %}{{ collection.description }}{% endif %}</div>
+          <div class="rte cf align-center reading-width">{{ collection.description }}</div>
         {% endif %}
       </div>
     </div>
@@ -373,7 +368,7 @@
 
   {% endpaginate %}
 
-  {% if collection.description != blank and section.settings.coll_desc_pos == 'below' or collection.description != blank and ball_pit_layout and section.settings.coll_desc_pos == 'above' %}
+  {% if collection.description != blank and section.settings.coll_desc_pos == 'below' %}
     <div class="container container--reading-width fully-spaced-row" {%- render 'animation-attrs', attrs: 'data-cc-animate' -%}>
       <div class="rte cf">{{ collection.description }}</div>
     </div>
@@ -391,7 +386,7 @@
       "id": "enable_ball_pit_navigation",
       "label": "Compact ball pit header and navigation",
       "default": true,
-      "info": "Shows shared style links on Ball Pits, Boucle, Foldable, Soft Play and Balls collections, with a shorter intro. The full collection description appears below the products."
+      "info": "Shows shared style links on Ball Pits, Boucle, Foldable, Soft Play and Balls collections, with a compact header."
     },
     {
       "type": "header",
