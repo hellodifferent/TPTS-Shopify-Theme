@@ -778,6 +778,34 @@
 
                 assign content = content | append: block.settings.custom_liquid
 
+                capture ball_details_markup
+                  echo product.metafields.custom._details | metafield_tag
+                endcapture
+                assign ball_details_markup = ball_details_markup | strip
+                assign details_heading = block.settings.title | strip | downcase
+                assign is_details_block = false
+                if details_heading == 'details'
+                  assign is_details_block = true
+                elsif ball_details_markup != blank and content contains ball_details_markup
+                  assign is_details_block = true
+                endif
+                if is_details_block
+                  unless content contains '7cm' or content contains '7 cm'
+                    capture included_ball_quantity
+                      render 'tps-ball-pit-bundle-quantity', product: product
+                    endcapture
+                    assign included_ball_quantity = included_ball_quantity | strip | plus: 0
+                    if included_ball_quantity > 0
+                      capture ball_size_details
+                        echo '<p>'
+                        echo 'tps_pit_selector.included_ball_details' | t: count: included_ball_quantity
+                        echo '</p>'
+                      endcapture
+                      assign content = content | append: ball_size_details
+                    endif
+                  endunless
+                endif
+
                 assign content_check = content | strip_html | strip
 
               -%}

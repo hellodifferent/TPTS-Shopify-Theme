@@ -1,0 +1,19 @@
+{% doc %}
+  Returns the included ball quantity for current ball pit bundles.
+  @param {product} product - Current product.
+{% enddoc %}
+{%- liquid
+  assign corner_ids = settings.tps_christmas_corner_options | map: 'id'
+  assign is_ball_bundle = false
+  if product.metafields.custom.ball_pit_only.value == false
+    assign is_ball_bundle = true
+  elsif corner_ids contains product.id and product.title contains ' Balls - '
+    assign is_ball_bundle = true
+  endif
+  if is_ball_bundle
+    assign quantity = product.title | split: ' + ' | last | split: ' ' | first | plus: 0
+    if quantity > 0
+      echo quantity
+    endif
+  endif
+-%}

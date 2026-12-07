@@ -81,6 +81,11 @@
     </nav>
     {%- if bundle_count > 0 -%}
       <h3 class="tps-pit-selector__mix-heading">{{ mix_heading | escape }}</h3>
+      {%- capture included_ball_quantity -%}{%- render 'tps-ball-pit-bundle-quantity', product: product -%}{%- endcapture -%}
+      {%- assign included_ball_quantity = included_ball_quantity | strip | plus: 0 -%}
+      {%- if included_ball_quantity > 0 -%}
+        <p class="tps-pit-selector__ball-size">{{ 'tps_pit_selector.included_ball_size' | t: count: included_ball_quantity }}</p>
+      {%- endif -%}
       <nav class="tps-pit-selector__mixes" aria-label="{{ mix_heading | escape }}">
         {%- for pairing in pairings -%}
           {%- liquid

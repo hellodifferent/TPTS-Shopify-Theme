@@ -633,7 +633,9 @@
     "add_balls_count_label": "Would you like to add {{ count }} balls?",
     "cloud_200_description": "100 white + 100 transparent balls",
     "ocean_200_description": "100 white + 100 blue balls",
-    "pink_200_description": "100 white + 100 pink balls"
+    "pink_200_description": "100 white + 100 pink balls",
+    "included_ball_size": "Includes {{ count }} × 7cm ball pit balls in your chosen mix.",
+    "included_ball_details": "Ball pit balls: {{ count }} included, each 7cm in diameter."
   },
   "tps_promos": {
     "show_promotion": "Show promotion {{ number }}",
