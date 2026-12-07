@@ -5,6 +5,7 @@
 {% paginate collection.products by section.settings.coll_num_per_page_int %}
 
 {%- liquid
+  assign collection_heading = collection.metafields.custom.h1_heading.value | strip | default: collection.title
   if section.settings.show_image_behind_heading and collection.image
     assign header_image_enabled = true
   else
@@ -148,7 +149,7 @@
         <div class="text-overlay__inner">
           <div class="text-overlay__text">
             {%- if section.settings.show_title -%}
-              <h1 class="text-overlay__title super-large-text">{{ collection.title | escape }}</h1>
+              <h1 class="text-overlay__title super-large-text">{{ collection_heading | escape }}</h1>
             {%- endif -%}
 
             {% if collection.description != blank and section.settings.coll_desc_pos == 'above' %}
@@ -178,7 +179,7 @@
     <div class="page-header page-header--with-upper-spacing">
       <div class="container">
         {%- if section.settings.show_title -%}
-          <h1 class="pagetitle h3">{{ collection.title | escape }}</h1>
+          <h1 class="pagetitle h3">{{ collection_heading | escape }}</h1>
         {%- endif -%}
 
         {% if collection.description != blank and section.settings.coll_desc_pos == 'above' %}
