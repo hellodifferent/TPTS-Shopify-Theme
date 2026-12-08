@@ -267,7 +267,7 @@
 [aria-pressed="true"] .tps-christmas-v2-list-marker {
   border-color: #fff;
   background: #fff;
-  box-shadow: inset 0 0 0 3px #8d0a07;
+
 }
 
 .tps-christmas-page--v2 .tps-christmas-v2-list-view .tps-christmas-v2-card {
@@ -281,4 +281,13 @@
 
 .tps-christmas-page--v2 .tps-christmas-v2-list-view .tps-christmas-v2-card .tps-christmas-list-price {
   justify-content: flex-start;
+}
+
+
+.tps-christmas-page--v2 .tps-christmas-v2-list-view > h2 {
+  color: #8d0a07;
+}
+
+.tps-christmas-page--v2 .tps-christmas-v2-list-view .tps-christmas-list-price {
+  margin-top: 3px;
 }

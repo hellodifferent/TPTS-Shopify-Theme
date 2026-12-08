@@ -191,8 +191,8 @@
             ${offers.map(([key, title, copy, action]) => `
               <button type="button" data-action="offer" data-focus="offer-${key}" value="${key}" aria-pressed="${!!this.offerInteracted && this.offer === key}">
                 ${listStyle ? '<span class="tps-christmas-v2-list-marker" aria-hidden="true"></span>' : ''}
-                <span class="tps-christmas-v2-card"><strong>${esc(title)}</strong><span class="tps-christmas-list-description">${esc(copy)}</span>
-                ${['corner', 'mini'].includes(key) ? this.fixedPrice(key) : ''}<span class="tps-christmas-v2-action">${esc(action)}</span></span>
+                <span class="tps-christmas-v2-card"><strong>${esc(listStyle ? s[`offer_${key}`] || title : title)}</strong><span class="tps-christmas-list-description">${esc(listStyle ? s[`offer_${key}_copy`] || copy : copy)}</span>
+                ${['corner', 'mini'].includes(key) ? this.fixedPrice(key) : ''}${listStyle ? '' : `<span class="tps-christmas-v2-action">${esc(action)}</span>`}</span>
               </button>`).join('')}
           </div>
           <p class="tps-christmas-v2-note">Free gift and 20% off are separate offers.</p>
