@@ -12,7 +12,7 @@
   </header>
   <div class="tps-christmas-content">
   <div class="tps-christmas-builder" id="ChristmasBuilder">
-    <tps-christmas-selector data-mode="builder"{% if section.settings.use_v2 %} data-layout="v2"{% endif %}>
+    <tps-christmas-selector data-mode="builder"{% if section.settings.use_v2 %} data-layout="v2" data-offer-style="{{ section.settings.offer_style | default: 'grid' | escape }}"{% endif %}>
       {% render 'tps-christmas-data' %}
 
       <div data-christmas-ui></div>
@@ -24,5 +24,5 @@
   </div>
 </section>
 {% schema %}
-{"name":"Christmas gifting","settings":[{"type":"checkbox","id":"use_v2","label":"Use v2 layout","default":false}],"presets":[{"name":"Christmas gifting"}]}
+{"name":"Christmas gifting","settings":[{"type":"checkbox","id":"use_v2","label":"Use v2 layout","default":false},{"type":"select","id":"offer_style","label":"V2 offer layout","default":"grid","options":[{"value":"grid","label":"Grid"},{"value":"list","label":"List"}]}],"presets":[{"name":"Christmas gifting"}]}
 {% endschema %}

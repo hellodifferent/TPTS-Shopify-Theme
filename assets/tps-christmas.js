@@ -53,7 +53,7 @@
       const options = { signal: this.controller.signal };
       this.mode = this.dataset.mode;
       this.count = 1;
-      this.offer = this.mode === 'builder' && this.dataset.layout === 'v2' ? 'one' : '';
+      this.offer = '';
       this.editingSet = true;
       this.miniIds = ['', ''];
       this.cornerHandle = '';
@@ -178,16 +178,19 @@
     offerList() {
       const s = this.config.strings;
       if (this.dataset?.layout === 'v2') {
+        const listStyle = this.dataset.offerStyle === 'list';
         const offers = [
           ['one', 'Free gift worth $120', 'Mini Play Blocks or a Quilted Play Mat with one eligible set.', 'Choose a set & gift'],
           ['two', '20% off two play sets', 'Mix and match styles and colours.', 'Choose two sets'],
           ['corner', s.corner, 'Soft play set + ball pit', 'Shop now'],
           ['mini', 'The Little Play Set', 'Mini Play Blocks + Quilted Play Mat', 'Choose your colours']
         ];
-        return `<section class="tps-christmas-list" data-offer-list tabindex="-1" aria-label="${esc(s.offer_list)}">
+        return `<section class="tps-christmas-list${listStyle ? ' tps-christmas-v2-list-view' : ''}" data-offer-list tabindex="-1" aria-label="${esc(s.offer_list)}">
+          ${listStyle ? `<h2>${esc(s.offer_list)}</h2><p>${esc(s.offer_prompt)}</p>` : ''}
           <div class="tps-christmas-offer-list" role="group" aria-label="${esc(s.offer_selection)}">
             ${offers.map(([key, title, copy, action]) => `
               <button type="button" data-action="offer" data-focus="offer-${key}" value="${key}" aria-pressed="${!!this.offerInteracted && this.offer === key}">
+                ${listStyle ? '<span class="tps-christmas-v2-list-marker" aria-hidden="true"></span>' : ''}
                 <span class="tps-christmas-v2-card"><strong>${esc(title)}</strong><span class="tps-christmas-list-description">${esc(copy)}</span>
                 ${['corner', 'mini'].includes(key) ? this.fixedPrice(key) : ''}<span class="tps-christmas-v2-action">${esc(action)}</span></span>
               </button>`).join('')}
