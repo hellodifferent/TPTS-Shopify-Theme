@@ -53,7 +53,7 @@
       const options = { signal: this.controller.signal };
       this.mode = this.dataset.mode;
       this.count = 1;
-      this.offer = '';
+      this.offer = this.mode === 'builder' && this.dataset.layout === 'v2' ? 'one' : '';
       this.editingSet = true;
       this.miniIds = ['', ''];
       this.cornerHandle = '';
@@ -175,6 +175,24 @@
     }
     offerList() {
       const s = this.config.strings;
+      if (this.dataset?.layout === 'v2') {
+        const offers = [
+          ['one', 'Free gift worth $120', 'Choose Mini Play Blocks or a Quilted Play Mat with one eligible set.'],
+          ['two', '20% off two play sets', 'Mix styles and colours. The saving applies to both sets.'],
+          ['corner', s.corner, 'Soft play set + ball pit'],
+          ['mini', 'The Little Play Set', 'Mini Play Blocks + Quilted Play Mat']
+        ];
+        return `<section class="tps-christmas-list" data-offer-list tabindex="-1" aria-label="${esc(s.offer_list)}">
+          <div class="tps-christmas-offer-list" role="group" aria-label="${esc(s.offer_selection)}">
+            ${offers.map(([key, title, copy]) => `
+              <button type="button" data-action="offer" data-focus="offer-${key}" value="${key}" aria-pressed="${this.offer === key}">
+                <span><strong>${esc(title)}</strong><span class="tps-christmas-list-description">${esc(copy)}</span>
+                ${['corner', 'mini'].includes(key) ? this.fixedPrice(key) : ''}</span>
+              </button>`).join('')}
+          </div>
+          <p class="tps-christmas-v2-note">Free gift and 20% off are separate offers.</p>
+        </section>`;
+      }
       return `<section class="tps-christmas-list" data-offer-list tabindex="-1" aria-label="${esc(s.offer_list)}"><h2>${esc(s.offer_list)}</h2><p>${esc(s.offer_prompt)}</p><div class="tps-christmas-offer-list" role="group" aria-label="${esc(s.offer_selection)}">${['one','two','corner','mini'].map((offer) => `<button type="button" data-action="offer" data-focus="offer-${offer}" value="${offer}" aria-pressed="${this.offer === offer}"><span class="tps-christmas-list-check" aria-hidden="true">${this.offer === offer ? '✓' : ''}</span><span><strong>${esc(s[`offer_${offer}`])}</strong>${['corner','mini'].includes(offer) ? this.fixedPrice(offer) : ''}<span class="tps-christmas-list-description">${esc(s[`offer_${offer}_copy`])}</span></span></button>`).join('')}</div></section>`;
     }
     selectedSets() {
