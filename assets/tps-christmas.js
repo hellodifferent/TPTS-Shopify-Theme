@@ -179,9 +179,9 @@
       const s = this.config.strings;
       if (this.dataset?.layout === 'v2') {
         const offers = [
-          ['one', 'Free gift worth $120', 'Choose Mini Play Blocks or a Quilted Play Mat with one eligible set.', 'Choose a set & gift'],
-          ['two', '20% off two play sets', 'Mix styles and colours. The saving applies to both sets.', 'Choose two sets'],
-          ['corner', s.corner, 'Soft play set + ball pit', 'Choose your setup'],
+          ['one', 'Free gift worth $120', 'Mini Play Blocks or a Quilted Play Mat with one eligible set.', 'Choose a set & gift'],
+          ['two', '20% off two play sets', 'Mix and match styles and colours.', 'Choose two sets'],
+          ['corner', s.corner, 'Soft play set + ball pit', 'Shop now'],
           ['mini', 'The Little Play Set', 'Mini Play Blocks + Quilted Play Mat', 'Choose your colours']
         ];
         return `<section class="tps-christmas-list" data-offer-list tabindex="-1" aria-label="${esc(s.offer_list)}">
@@ -381,8 +381,12 @@
         const slots = this.selections.slice(0, this.count).map((choice, index) => choice?.handle === product.handle ? index : -1).filter((index) => index >= 0);
         const name = this.familyTitle(group[0]);
         const variant = this.selectedVariant(product);
+        const colourChoices = this.colourChoices(group, product);
+        const colourPrompt = this.dataset?.layout === 'v2' && colourChoices.length > 1
+          ? '<span class="tps-christmas-v2-colour-prompt">Pick a colour</span>'
+          : '';
         return `<article class="tps-christmas-family-card" aria-label="${esc(name)}" data-selected="${slots.length > 0}" data-active="${isSelected}"><div class="tps-christmas-family-choice"><span class="tps-christmas-family-card__photo">${product.image ? `<img src="${esc(product.image)}" alt="${esc(product.title)}" width="300" height="320" loading="lazy">` : ''}${slots.length ? `<span class="tps-christmas-family-card__badges">${slots.map((index) => `<span>${esc(index ? s.second_short : s.first_short)}</span>`).join('')}</span>` : ''}</span><span class="tps-christmas-family-card__name">${esc(name)}</span><span class="tps-christmas-family-card__price price"><span class="price__current">${variant ? esc(variant.formattedPrice || this.money(variant.price)) : esc(s.sold_out)}</span></span></div>
-        <p class="tps-christmas-family-card__colour">${esc(this.colourName(product))}</p><div class="tps-christmas-swatches" role="group" aria-label="${esc(s.colour)}">${this.colourChoices(group, product).map((colour) => `<button type="button" class="tps-christmas-swatch" data-action="preview-colour" data-focus="preview-${esc(colour.handle)}" value="${esc(colour.handle)}" aria-label="${esc(this.colourName(colour))}" aria-pressed="${colour.handle === product.handle && (this.dataset?.layout !== 'v2' || isSelected || this.familyPreviews?.has(key))}">${this.swatch(colour)}</button>`).join('')}</div>${this.ballSetupPicker(group, product)}<button type="button" class="tps-christmas-family-card__select tps-christmas-text-button" data-action="set" data-focus="set-${esc(key)}" value="${esc(product.handle)}" aria-label="${esc(name)}: ${esc(s.add_set)}"${choices.length ? '' : ' disabled'}>${esc(s.add_set)}</button></article>`;
+        <p class="tps-christmas-family-card__colour">${colourPrompt}${esc(this.colourName(product))}</p><div class="tps-christmas-swatches" role="group" aria-label="${esc(s.colour)}">${colourChoices.map((colour) => `<button type="button" class="tps-christmas-swatch" data-action="preview-colour" data-focus="preview-${esc(colour.handle)}" value="${esc(colour.handle)}" aria-label="${esc(this.colourName(colour))}" aria-pressed="${colour.handle === product.handle && (this.dataset?.layout !== 'v2' || isSelected || this.familyPreviews?.has(key))}">${this.swatch(colour)}</button>`).join('')}</div>${this.ballSetupPicker(group, product)}<button type="button" class="tps-christmas-family-card__select tps-christmas-text-button" data-action="set" data-focus="set-${esc(key)}" value="${esc(product.handle)}" aria-label="${esc(name)}: ${esc(s.add_set)}"${choices.length ? '' : ' disabled'}>${esc(s.add_set)}</button></article>`;
       }).join('')}</div>`;
     }
     productGiftPicker(groups, selected) {

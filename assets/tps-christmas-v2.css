@@ -145,3 +145,42 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.tps-christmas-v2-colour-prompt {
+  display: block;
+  color: #171717;
+}
+
+@media (max-width: 767px) {
+  .tps-christmas-page--v2 .tps-christmas-content {
+    padding-inline: 12px;
+  }
+
+  .tps-christmas-page--v2 .tps-christmas-offer-list button {
+    padding: 16px 10px;
+  }
+
+  .tps-christmas-page--v2 .tps-christmas-slots {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .tps-christmas-page--v2 .tps-christmas-slot {
+    min-width: 0;
+    min-height: 48px;
+    overflow-wrap: anywhere;
+  }
+
+  .tps-christmas-page--v2 .tps-christmas-set-grid {
+    gap: 18px 12px;
+  }
+
+  .tps-christmas-page--v2 .tps-christmas-family-card__select {
+    min-height: 44px;
+  }
+
+  .tps-christmas-page--v2 .tps-christmas-ball-setup select {
+    max-width: 100%;
+  }
+}
