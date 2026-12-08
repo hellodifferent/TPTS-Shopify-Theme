@@ -21,11 +21,6 @@
   background: #fff;
 }
 
-.tps-christmas-page--v2 .tps-christmas-offer-list button[aria-pressed="true"] {
-  background: #fff;
-  box-shadow: none;
-}
-
 .tps-christmas-page--v2 .tps-christmas-offer-list strong {
   color: #8d0a07;
   font-size: clamp(16px, 2.5vw, 28px);
@@ -36,15 +31,39 @@
   font-size: clamp(12px, 1.6vw, 14px);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .tps-christmas-page--v2 .tps-christmas-offer-list button {
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .tps-christmas-page--v2 .tps-christmas-v2-card :is(strong, span, s) {
+    transition: color 220ms ease;
+  }
+}
+
 @media (hover: hover) {
-  .tps-christmas-page--v2 .tps-christmas-offer-list button:hover,
-  .tps-christmas-page--v2 .tps-christmas-offer-list button[aria-pressed="true"]:hover {
+  .tps-christmas-page--v2 .tps-christmas-offer-list button:hover {
     background: #8d0a07;
     color: #fff;
   }
+
   .tps-christmas-page--v2 .tps-christmas-offer-list button:hover :is(strong, span, s) {
-    color: inherit;
+    color: #fff;
   }
+}
+
+.tps-christmas-page--v2 .tps-christmas-offer-list button[aria-pressed="true"] {
+  background: #8d0a07;
+  color: #fff;
+}
+
+.tps-christmas-page--v2 .tps-christmas-offer-list button[aria-pressed="true"] :is(strong, span, s) {
+  color: #fff;
+}
+
+.tps-christmas-page--v2 .tps-christmas-family-card[data-selected="true"] {
+  background: #fff;
+  border-color: #8d0a07;
 }
 
 .tps-christmas-page--v2 .tps-christmas-v2-note {
@@ -89,11 +108,6 @@
 .tps-christmas-page--v2 .tps-christmas-offer-list button {
   align-items: stretch;
   padding: clamp(15px, 2.75vw, 27px) clamp(8px, 2.5vw, 24px);
-}
-
-.tps-christmas-page--v2 .tps-christmas-offer-list button[aria-pressed="true"] .tps-christmas-v2-action {
-  font-weight: 500;
-  text-decoration-thickness: 2px;
 }
 
 .tps-christmas-v2-card {
