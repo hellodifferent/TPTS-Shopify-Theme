@@ -12,7 +12,7 @@
     "main": {
       "type": "tps-christmas-gifting",
       "settings": {
-        "use_v2": true,
+        "use_v2": false,
         "offer_style": "list"
       }
     }
