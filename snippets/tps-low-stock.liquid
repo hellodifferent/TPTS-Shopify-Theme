@@ -6,5 +6,7 @@
 <div class="tps-low-stock" data-dynamic-variant-content="{{ dynamic_key }}" role="status" aria-live="polite" aria-atomic="true">
   {%- if current_variant.available and current_variant.inventory_management != blank and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity < 5 -%}
     <span class="tps-low-stock__tag">{{ 'products.inventory.only_x_remaining' | t: quantity: current_variant.inventory_quantity }}</span>
+  {%- elsif current_variant.available and current_variant.inventory_management != blank and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity < 10 -%}
+    <span class="tps-low-stock__tag">less than 10 left</span>
   {%- endif -%}
 </div>
