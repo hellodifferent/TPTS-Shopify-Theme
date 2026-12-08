@@ -1,0 +1,57 @@
+.tps-christmas-page--v2 .tps-christmas-list {
+  max-width: 1000px;
+  margin: 0 auto 32px;
+}
+
+.tps-christmas-page--v2 .tps-christmas-offer-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: #ded4c8;
+  border: 1px solid #ded4c8;
+}
+
+.tps-christmas-page--v2 .tps-christmas-offer-list button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 22px 12px;
+  text-align: center;
+  border: 0;
+  background: #fcfaf6;
+}
+
+.tps-christmas-page--v2 .tps-christmas-offer-list button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px #8d0a07;
+}
+
+.tps-christmas-page--v2 .tps-christmas-offer-list strong {
+  color: #8d0a07;
+  font-size: clamp(16px, 2.5vw, 28px);
+  line-height: 1.25;
+}
+
+.tps-christmas-page--v2 .tps-christmas-list-description {
+  font-size: clamp(12px, 1.6vw, 14px);
+}
+
+@media (hover: hover) {
+  .tps-christmas-page--v2 .tps-christmas-offer-list button:hover {
+    background: #8d0a07;
+    color: #fff;
+  }
+  .tps-christmas-page--v2 .tps-christmas-offer-list button:hover :is(strong, span, s) {
+    color: inherit;
+  }
+}
+
+.tps-christmas-page--v2 .tps-christmas-v2-note {
+  margin: 9px 0 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.tps-christmas-page--v2 .tps-christmas-offer-panel > header {
+  text-align: center;
+  margin-bottom: 20px;
+}

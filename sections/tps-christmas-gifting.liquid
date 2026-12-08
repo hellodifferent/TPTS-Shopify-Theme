@@ -1,5 +1,8 @@
 {{ 'tps-product-info-blocks.css' | asset_url | stylesheet_tag }}
-<section class="tps-christmas-page" aria-labelledby="ChristmasHeading-{{ section.id }}">
+{% if section.settings.use_v2 %}
+  {{ 'tps-christmas-v2.css' | asset_url | stylesheet_tag }}
+{% endif %}
+<section class="tps-christmas-page{% if section.settings.use_v2 %} tps-christmas-page--v2{% endif %}" aria-labelledby="ChristmasHeading-{{ section.id }}">
   <header class="tps-christmas-hero">
     <div class="tps-christmas-hero__copy">
       <h1 id="ChristmasHeading-{{ section.id }}">{{ 'tps_christmas.hero_title' | t }}</h1>
@@ -9,7 +12,7 @@
   </header>
   <div class="tps-christmas-content">
   <div class="tps-christmas-builder" id="ChristmasBuilder">
-    <tps-christmas-selector data-mode="builder">
+    <tps-christmas-selector data-mode="builder"{% if section.settings.use_v2 %} data-layout="v2"{% endif %}>
       {% render 'tps-christmas-data' %}
 
       <div data-christmas-ui></div>
@@ -21,5 +24,5 @@
   </div>
 </section>
 {% schema %}
-{"name":"Christmas gifting","settings":[],"presets":[{"name":"Christmas gifting"}]}
+{"name":"Christmas gifting","settings":[{"type":"checkbox","id":"use_v2","label":"Use v2 layout","default":false}],"presets":[{"name":"Christmas gifting"}]}
 {% endschema %}
