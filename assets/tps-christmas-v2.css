@@ -235,10 +235,6 @@
 }
 
 
-.tps-christmas-page--v2 .tps-christmas-v2-list-view button strong {
-  color: #8d0a07;
-}
-
 .tps-christmas-page--v2 .tps-christmas-v2-list-view .tps-christmas-list-price {
   margin-top: 4px;
 }
@@ -253,7 +249,7 @@
 }
 
 @media (hover: hover) {
-  .tps-christmas-page--v2 .tps-christmas-v2-list-view button:hover strong {
-    color: #fff;
+  .tps-christmas-page--v2 .tps-christmas-v2-list-view button:hover .tps-christmas-list-check {
+    border-color: #fff;
   }
 }
