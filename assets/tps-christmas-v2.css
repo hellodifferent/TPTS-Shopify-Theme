@@ -146,9 +146,10 @@
   text-underline-offset: 3px;
 }
 
-.tps-christmas-v2-colour-prompt {
-  display: block;
-  color: #171717;
+.tps-christmas-page--v2 .tps-christmas-family-card__select:disabled {
+  color: #777;
+  text-decoration: none;
+  cursor: default;
 }
 
 @media (max-width: 767px) {
