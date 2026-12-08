@@ -243,6 +243,10 @@
   margin-top: 4px;
 }
 
+.tps-christmas-page--v2 .tps-christmas-v2-list-view .tps-christmas-list-check {
+  border-color: #8d0a07;
+}
+
 .tps-christmas-page--v2 .tps-christmas-v2-list-view [aria-pressed="true"] .tps-christmas-list-check {
   border-color: #fff;
   background: #fff;
