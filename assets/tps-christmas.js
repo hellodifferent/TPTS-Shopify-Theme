@@ -177,17 +177,17 @@
       const s = this.config.strings;
       if (this.dataset?.layout === 'v2') {
         const offers = [
-          ['one', 'Free gift worth $120', 'Choose Mini Play Blocks or a Quilted Play Mat with one eligible set.'],
-          ['two', '20% off two play sets', 'Mix styles and colours. The saving applies to both sets.'],
-          ['corner', s.corner, 'Soft play set + ball pit'],
-          ['mini', 'The Little Play Set', 'Mini Play Blocks + Quilted Play Mat']
+          ['one', 'Free gift worth $120', 'Choose Mini Play Blocks or a Quilted Play Mat with one eligible set.', 'Choose a set & gift'],
+          ['two', '20% off two play sets', 'Mix styles and colours. The saving applies to both sets.', 'Choose two sets'],
+          ['corner', s.corner, 'Soft play set + ball pit', 'Choose your setup'],
+          ['mini', 'The Little Play Set', 'Mini Play Blocks + Quilted Play Mat', 'Choose your colours']
         ];
         return `<section class="tps-christmas-list" data-offer-list tabindex="-1" aria-label="${esc(s.offer_list)}">
           <div class="tps-christmas-offer-list" role="group" aria-label="${esc(s.offer_selection)}">
-            ${offers.map(([key, title, copy]) => `
+            ${offers.map(([key, title, copy, action]) => `
               <button type="button" data-action="offer" data-focus="offer-${key}" value="${key}" aria-pressed="${this.offer === key}">
-                <span><strong>${esc(title)}</strong><span class="tps-christmas-list-description">${esc(copy)}</span>
-                ${['corner', 'mini'].includes(key) ? this.fixedPrice(key) : ''}</span>
+                <span class="tps-christmas-v2-card"><strong>${esc(title)}</strong><span class="tps-christmas-list-description">${esc(copy)}</span>
+                ${['corner', 'mini'].includes(key) ? this.fixedPrice(key) : ''}<span class="tps-christmas-v2-action">${esc(action)}</span></span>
               </button>`).join('')}
           </div>
           <p class="tps-christmas-v2-note">Free gift and 20% off are separate offers.</p>
