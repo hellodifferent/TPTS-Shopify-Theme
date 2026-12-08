@@ -186,16 +186,16 @@
           ['mini', 'The Little Play Set', 'Mini Play Blocks + Quilted Play Mat', 'Choose your colours']
         ];
         return `<section class="tps-christmas-list${listStyle ? ' tps-christmas-v2-list-view' : ''}" data-offer-list tabindex="-1" aria-label="${esc(s.offer_list)}">
-          ${listStyle ? `<h2>${esc(s.offer_list)}</h2><p>${esc(s.offer_prompt)}</p>` : ''}
+          ${listStyle ? `<h2>${esc(s.offer_list)}</h2><p>A little extra for Christmas morning.</p>` : ''}
           <div class="tps-christmas-offer-list" role="group" aria-label="${esc(s.offer_selection)}">
             ${offers.map(([key, title, copy, action]) => `
               <button type="button" data-action="offer" data-focus="offer-${key}" value="${key}" aria-pressed="${!!this.offerInteracted && this.offer === key}">
-                ${listStyle ? '<span class="tps-christmas-v2-list-marker" aria-hidden="true"></span>' : ''}
-                <span class="tps-christmas-v2-card"><strong>${esc(listStyle ? s[`offer_${key}`] || title : title)}</strong><span class="tps-christmas-list-description">${esc(listStyle ? s[`offer_${key}_copy`] || copy : copy)}</span>
+                ${listStyle ? '<span class="tps-christmas-list-check" aria-hidden="true"></span>' : ''}
+                <span${listStyle ? '' : ' class="tps-christmas-v2-card"'}><strong>${esc(listStyle ? s[`offer_${key}`] || title : title)}</strong><span class="tps-christmas-list-description">${esc(listStyle ? s[`offer_${key}_copy`] || copy : copy)}</span>
                 ${['corner', 'mini'].includes(key) ? this.fixedPrice(key) : ''}${listStyle ? '' : `<span class="tps-christmas-v2-action">${esc(action)}</span>`}</span>
               </button>`).join('')}
           </div>
-          <p class="tps-christmas-v2-note">Free gift and 20% off are separate offers.</p>
+          ${listStyle ? '' : '<p class="tps-christmas-v2-note">Free gift and 20% off are separate offers.</p>'}
         </section>`;
       }
       return `<section class="tps-christmas-list" data-offer-list tabindex="-1" aria-label="${esc(s.offer_list)}"><h2>${esc(s.offer_list)}</h2><p>${esc(s.offer_prompt)}</p><div class="tps-christmas-offer-list" role="group" aria-label="${esc(s.offer_selection)}">${['one','two','corner','mini'].map((offer) => `<button type="button" data-action="offer" data-focus="offer-${offer}" value="${offer}" aria-pressed="${this.offer === offer}"><span class="tps-christmas-list-check" aria-hidden="true">${this.offer === offer ? '✓' : ''}</span><span><strong>${esc(s[`offer_${offer}`])}</strong>${['corner','mini'].includes(offer) ? this.fixedPrice(offer) : ''}<span class="tps-christmas-list-description">${esc(s[`offer_${offer}_copy`])}</span></span></button>`).join('')}</div></section>`;
