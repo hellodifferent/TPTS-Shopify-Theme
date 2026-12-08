@@ -304,7 +304,7 @@
       if (!/ball pit/i.test(current.title)) return '';
       const choices = group.filter((product) => available(product) && this.colourName(product) === this.colourName(current));
       const key = family(current);
-      return `<label class="tps-christmas-ball-setup"><span>${esc(this.config.strings.ball_setup)}</span><select data-field="ball-setup" data-focus="ball-setup-${esc(key)}" aria-label="${esc(this.familyTitle(current))}: ${esc(this.config.strings.ball_setup)}">${choices.map((product) => this.option(product.handle, this.ballSetupName(product), product.handle === current.handle)).join('')}</select></label>`;
+      return `<label class="tps-christmas-ball-setup"><span>${esc(this.config.strings.ball_setup)}</span><span class="tps-christmas-ball-setup__field"><select data-field="ball-setup" data-focus="ball-setup-${esc(key)}" aria-label="${esc(this.familyTitle(current))}: ${esc(this.config.strings.ball_setup)}">${choices.map((product) => this.option(product.handle, this.ballSetupName(product), product.handle === current.handle)).join('')}</select></span></label>`;
     }
     swatch(product) {
       const colour = this.colourName(product).toLowerCase();

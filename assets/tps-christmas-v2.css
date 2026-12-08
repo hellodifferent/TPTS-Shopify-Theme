@@ -185,3 +185,51 @@
     max-width: 100%;
   }
 }
+
+.tps-christmas-page--v2 .tps-christmas-ball-setup > span:first-child {
+  display: block;
+  color: #171717;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.tps-christmas-page--v2 .tps-christmas-ball-setup__field {
+  display: block;
+  position: relative;
+  color: #5c5c5c;
+}
+
+.tps-christmas-page--v2 .tps-christmas-ball-setup__field::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+.tps-christmas-page--v2 .tps-christmas-ball-setup select {
+  appearance: none;
+  min-height: 44px;
+  margin-top: 0;
+  padding: 10px 30px 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tps-christmas-page--v2 .tps-christmas-ball-setup select:hover {
+  border-color: #d2bca6;
+}
+
+.tps-christmas-page--v2 .tps-christmas-ball-setup select:focus-visible {
+  outline: 2px solid #8d7460;
+  outline-offset: 2px;
+}
