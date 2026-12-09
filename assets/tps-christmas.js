@@ -180,7 +180,7 @@
       if (this.dataset?.layout === 'v2') {
         const listStyle = this.dataset.offerStyle === 'list';
         const offers = [
-          ['one', 'Free gift worth $120', 'Mini Play Blocks or a Quilted Play Mat with one eligible set. Excludes Pink Blossom Blocks.', 'Choose a set & gift'],
+          ['one', 'Free gift worth $120', 'Mini Play Blocks or a Quilted Play Mat with one eligible set. *Excludes Pink Blossom Blocks.', 'Choose a set & gift'],
           ['two', '20% off two play sets', 'Mix and match styles and colours.', 'Choose two sets'],
           ['corner', s.corner, 'Soft play set + ball pit', 'Shop now'],
           ['mini', 'The Little Play Set', 'Mini Play Blocks + Quilted Play Mat', 'Choose your colours']
