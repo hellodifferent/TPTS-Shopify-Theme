@@ -359,6 +359,9 @@
         for_variant_picker: true,
         current_variant: current_variant
       %}
+      {%- if current_variant != blank and current_variant.available == false -%}
+        <span class="tps-low-stock__tag tps-sold-out-tag">{{ 'products.product.sold_out' | t }}</span>
+      {%- endif -%}
     </div>
     {%- if tps_stock_location == 'price' and block.id == tps_stock_block_id -%}
       {%- assign stock_dynamic_key = block.id | append: '-low-stock' -%}
