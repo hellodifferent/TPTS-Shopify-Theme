@@ -180,7 +180,7 @@
       if (this.dataset?.layout === 'v2') {
         const listStyle = this.dataset.offerStyle === 'list';
         const offers = [
-          ['one', 'Free gift worth $120', 'Mini Play Blocks or a Quilted Play Mat with one eligible set.', 'Choose a set & gift'],
+          ['one', 'Free gift worth $120', 'Mini Play Blocks or a Quilted Play Mat with one eligible set. Excludes Pink Blossom Blocks.', 'Choose a set & gift'],
           ['two', '20% off two play sets', 'Mix and match styles and colours.', 'Choose two sets'],
           ['corner', s.corner, 'Soft play set + ball pit', 'Shop now'],
           ['mini', 'The Little Play Set', 'Mini Play Blocks + Quilted Play Mat', 'Choose your colours']
@@ -207,7 +207,7 @@
     builderAmounts(products) {
       const amounts = ChristmasSelector.total(products.map((product) => this.selectedVariant(product).price));
       if (this.count === 2 || products.length > 1) return amounts;
-      const variants = this.config.gifts.flatMap((product) => product.variants).filter((variant) => variant.available);
+      const variants = this.freeGifts.flatMap((product) => product.variants).filter((variant) => variant.available);
       const gift = this.gift || variants.find((variant) => variant.id === this.state.gift?.variant_id);
       const giftValue = gift?.price ?? (variants.length ? Math.min(...variants.map((variant) => variant.price)) : 0);
       return { subtotal: amounts.subtotal + giftValue, saving: amounts.saving + giftValue, total: amounts.total };
@@ -271,7 +271,14 @@
       }
     }
     get state() { return ChristmasSelector.cartState(this.cart || { items: [] }, this.config); }
-    get gift() { return this.config.gifts.flatMap((product) => product.variants).find((variant) => String(variant.id) === this.giftId && variant.available); }
+    get freeGifts() {
+      return this.config.gifts.filter((product) => {
+        const name = `${product.handle || ''} ${product.title || ''}`.toLowerCase();
+        const blocks = name.includes('mini-play-blocks') || name.includes('mini play blocks');
+        return !(blocks && /pink[ -]blossom|limited[ -]edition/.test(name));
+      });
+    }
+    get gift() { return this.freeGifts.flatMap((product) => product.variants).find((variant) => String(variant.id) === this.giftId && variant.available); }
     change(event) {
       const field = event.target.dataset.field;
       if (field === 'ball-setup') { this.choose({ dataset: { action: 'preview-colour', focus: event.target.dataset.focus }, value: event.target.value }); return; }
@@ -342,7 +349,7 @@
         const product = this.sets.find((item) => item.handle === button.value && available(item));
         if (product) this.selections[Number(button.dataset.index)] = product;
       } else if (button.dataset.action === 'gift') {
-        const product = this.config.gifts.find((item) => item.variants.some((variant) => String(variant.id) === button.value && variant.available));
+        const product = this.freeGifts.find((item) => item.variants.some((variant) => String(variant.id) === button.value && variant.available));
         if (product) this.giftId = button.value;
       }
       const addedSet = button.dataset.action === 'set' && this.mode === 'builder';
@@ -405,7 +412,7 @@
     }
     giftPicker() {
       const s = this.config.strings;
-      const choices = this.config.gifts.filter(available);
+      const choices = this.freeGifts.filter(available);
       if (!choices.length) return `<p>${esc(s.empty_gifts)}</p>`;
       const selected = choices.find((product) => product.variants.some((variant) => String(variant.id) === this.giftId));
       const groups = [choices.filter((product) => product.handle.startsWith('mini-play-blocks')), choices.filter((product) => !product.handle.startsWith('mini-play-blocks'))].filter((group) => group.length);

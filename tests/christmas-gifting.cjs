@@ -498,3 +498,37 @@ test('mat bundle reads the live form variant and prevents duplicate submissions'
  const {element,requests}=matBundleHarness();element.matProduct.variants.push({id:503,price:12000,available:true});element.form.querySelector=()=>({value:'503'});
  await Promise.all([element.add(),element.add()]);assert.equal(requests.filter(r=>r.url.endsWith('/cart/add.js')).length,1);assert.equal(requests[1].body.items[0].id,503);
 });
+
+test('limited edition Pink Blossom Blocks are excluded only from free gift choices', () => {
+  const { element, config } = harness();
+  config.gifts = [
+    { handle: 'mini-play-blocks-white', title: 'Mini Play Blocks - White', variants: [{ id: 201, price: 12000, available: true }] },
+    { handle: 'mini-play-blocks-pink-blossom', title: 'Mini Play Blocks - Pink Blossom', variants: [{ id: 202, price: 12000, available: true }] },
+    { handle: 'mini-play-blocks-special-print', title: 'Mini Play Blocks - Limited Edition', variants: [{ id: 203, price: 12000, available: true }] },
+    { handle: 'play-mat-white', title: 'Quilted Play Mat - White', variants: [{ id: 204, price: 12000, available: true }] }
+  ];
+  assert.deepEqual(plain(element.freeGifts.map(p => p.handle)), ['mini-play-blocks-white', 'play-mat-white']);
+  element.giftId = '202';
+  assert.equal(element.gift, undefined);
+  assert.ok(element.miniChoices()[0].some(({ variant }) => variant.id === 202));
+  assert.ok(element.matBlockChoices().some(({ variant }) => variant.id === 202));
+});
+
+test('a stale Pink Blossom gift selection cannot be added as a free gift', async () => {
+  const { element, config, requests } = harness();
+  config.gifts[0].handle = 'mini-play-blocks-pink-blossom';
+  config.gifts[0].title = 'Mini Play Blocks - Pink Blossom';
+  await element.add();
+  assert.equal(requests.filter(request => request.url.endsWith('cart/add.js')).length, 0);
+});
+
+test('Pink Blossom remains available in the paid Blocks and Mat bundle', async () => {
+  const { element, config, requests } = harness();
+  config.gifts = [
+    { handle: 'mini-play-blocks-pink-blossom', variants: [{ id: 202, price: 12000, available: true }] },
+    { handle: 'play-mat-white', variants: [{ id: 204, price: 12000, available: true }] }
+  ];
+  element.offer = 'mini'; element.miniIds = ['202', '204'];
+  await element.add();
+  assert.deepEqual(plain(requests.find(request => request.url.endsWith('cart/add.js')).body.items), [{ id: 202, quantity: 1 }, { id: 204, quantity: 1 }]);
+});
