@@ -698,7 +698,7 @@
 
                 {% render 'playtime-pack-selector', product: product, form_id: product_form_id, exclude_mini: true %}
 
-                {% render 'tps-christmas-product-offer', product: product %}
+                {% render 'tps-christmas-product-offer', product: product, placement: 'before_buttons' %}
                 {% render 'tps-christmas-mat-bundle', product: product %}
 
                 <div class="quantity-submit-row input-row {% if enable_dynamic_payment_button %}has-spb{% endif %}">
@@ -746,6 +746,7 @@
                   {% endif %}
                 </div>
               {% endform %}
+              {% render 'tps-christmas-product-offer', product: product, placement: 'after_buttons' %}
               <div class="not-in-quickbuy">{% render 'tps-shipping-offer', placement: 'product' %}</div>
 
               {%- if block.settings.show_pickup_availability -%}

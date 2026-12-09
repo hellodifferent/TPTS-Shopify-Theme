@@ -1,6 +1,7 @@
 {% doc %}
   Visual Christmas gift preview beside a qualifying product's purchase controls.
   @param {product} product - Current product.
+  @param {string} [placement] - after_buttons for the standalone two-set offer.
 {% enddoc %}
 {%- liquid
   assign eligible_products = settings.tps_christmas_sets
@@ -33,6 +34,7 @@
   endfor
 -%}
 {%- if settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' and eligible_ids contains product.id and product.handle != 'boucle-soft-play-ball-pit-set' -%}
+  {%- unless placement == 'after_buttons' -%}
   {%- if blocks_gift or mat_gift -%}
     {%- assign gifting_url = settings.tps_christmas_url | default: '/pages/christmas-gifting' -%}
     <div class="tps-christmas-pdp not-in-quickbuy">
@@ -47,10 +49,13 @@
       {%- endif -%}
     </div>
   {%- endif -%}
+  {%- endunless -%}
 {%- elsif settings.tps_christmas_enabled and cart.currency.iso_code == 'AUD' and saving_ids contains product.id -%}
+  {%- if placement == 'after_buttons' -%}
   <div class="tps-christmas-pdp not-in-quickbuy">
     <h3 class="tps-christmas-pdp__heading">{{ 'tps_christmas.offer_two' | t }}</h3>
     <p class="tps-christmas-pdp__intro">{{ 'tps_christmas.offer_two_copy' | t }}</p>
     <a class="tps-christmas-pdp__bundle" href="{{ gifting_url }}?set={{ product.handle | url_encode }}&amp;sets=2#ChristmasBuilder">{{ 'tps_christmas.explore' | t }}</a>
   </div>
+  {%- endif -%}
 {%- endif -%}
