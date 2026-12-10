@@ -32,7 +32,7 @@
           <span class="tps-christmas-delivery__heading">{{ 'tps_christmas_delivery.cart_heading' | t }}</span>
           <span class="tps-christmas-delivery__cart-intro">{{ 'tps_christmas_delivery.cart_intro' | t }}</span>
         </summary>
-        <div class="tps-christmas-delivery__content">
+        <div class="tps-christmas-delivery__content" tabindex="0" role="region" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}">
           <p class="tps-christmas-delivery__intro">{{ 'tps_christmas_delivery.product_intro' | t }}</p>
           {{ order_dates }}
           {{ carrier_details }}
@@ -73,4 +73,5 @@
 .tps-christmas-delivery__cart-dropdown > summary::after { content: '+'; position: absolute; top: 0; right: 0; color: #66635f; font-size: 16px; }
 .tps-christmas-delivery__cart-dropdown[open] > summary::after { content: '-'; }
 .tps-christmas-delivery__cart-dropdown > summary > span { display: block; }
+.tps-christmas-delivery__cart-dropdown > .tps-christmas-delivery__content { max-height: 200px; overflow-y: auto; overscroll-behavior-y: contain; padding-right: 6px; }
 {% endstylesheet %}
