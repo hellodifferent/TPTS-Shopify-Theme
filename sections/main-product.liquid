@@ -749,6 +749,9 @@
                   {% endif %}
                 </div>
               {% endform %}
+              {%- unless product.gift_card? -%}
+                <div class="not-in-quickbuy">{% render 'tps-christmas-delivery', placement: 'product' %}</div>
+              {%- endunless -%}
               {% render 'tps-christmas-product-offer', product: product, placement: 'after_buttons' %}
               <div class="not-in-quickbuy">{% render 'tps-shipping-offer', placement: 'product' %}</div>
 

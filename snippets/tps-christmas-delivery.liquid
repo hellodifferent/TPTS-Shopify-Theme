@@ -1,0 +1,42 @@
+{% doc %}
+  Christmas road parcel delivery guidance for Australian customers.
+  @param {string} placement - Product or cart placement.
+{% enddoc %}
+{%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
+  <aside class="tps-christmas-delivery tps-christmas-delivery--{{ placement }}" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}">
+    <p class="tps-christmas-delivery__heading">{% if placement == 'cart' %}{{ 'tps_christmas_delivery.cart_heading' | t }}{% else %}{{ 'tps_christmas_delivery.product_heading' | t }}{% endif %}</p>
+    <p class="tps-christmas-delivery__intro">{% if placement == 'cart' %}{{ 'tps_christmas_delivery.cart_intro' | t }}{% else %}{{ 'tps_christmas_delivery.product_intro' | t }}{% endif %}</p>
+    <details class="tps-christmas-delivery__details">
+      <summary>{{ 'tps_christmas_delivery.details_label' | t }}</summary>
+      <div class="tps-christmas-delivery__content">
+        <p class="tps-christmas-delivery__service">{{ 'tps_christmas_delivery.service' | t }}</p>
+        <dl class="tps-christmas-delivery__dates">
+          <div><dt>{{ 'tps_christmas_delivery.early_destinations' | t }}</dt><dd>{{ 'tps_christmas_delivery.early_date' | t }}</dd></div>
+          <div><dt>{{ 'tps_christmas_delivery.other_destinations' | t }}</dt><dd>{{ 'tps_christmas_delivery.other_date' | t }}</dd></div>
+        </dl>
+        <p>{{ 'tps_christmas_delivery.packing_note' | t }}</p>
+        <p>{{ 'tps_christmas_delivery.regional_note' | t }}</p>
+        <p>{{ 'tps_christmas_delivery.carrier_note' | t }}</p>
+      </div>
+    </details>
+  </aside>
+{%- endif -%}
+
+{% stylesheet %}
+.tps-christmas-delivery { font-family: var(--base-font-family); font-size: 12px; font-weight: 400; line-height: 1.6; color: #66635f; }
+.tps-christmas-delivery p { margin: 0; }
+.tps-christmas-delivery--product { margin-top: 24px; padding: 16px 18px; border-radius: 3px; background: #f8f5f1; }
+.tps-christmas-delivery--cart { margin: 22px 0; }
+.tps-christmas-delivery .tps-christmas-delivery__heading { margin-bottom: 5px; color: #8d0a07; font-size: 13px; font-weight: 500; }
+.tps-christmas-delivery__details { margin-top: 8px; }
+.tps-christmas-delivery__details > summary { display: list-item; width: fit-content; padding: 2px 0; cursor: pointer; font-size: 12px; color: #66635f; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.tps-christmas-delivery__details > summary::-webkit-details-marker { display: none; }
+.tps-christmas-delivery__details > summary::after { content: ' +'; display: inline; }
+.tps-christmas-delivery__details[open] > summary::after { content: ' -'; }
+.tps-christmas-delivery__content { padding-top: 12px; }
+.tps-christmas-delivery__content p + p { margin-top: 8px; }
+.tps-christmas-delivery__service { font-weight: 500; }
+.tps-christmas-delivery__dates { margin: 8px 0 12px; }
+.tps-christmas-delivery__dates > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid #e4ddd6; }
+.tps-christmas-delivery__dates dt, .tps-christmas-delivery__dates dd { margin: 0; font-weight: 400; }
+{% endstylesheet %}

@@ -1950,6 +1950,13 @@
     "settings": [
       {
         "type": "checkbox",
+        "id": "tps_christmas_delivery_enabled",
+        "label": "Show Christmas delivery notices",
+        "default": true,
+        "info": "Shows 2026 TNT Standard Road Parcels guidance on Australian product pages and in the cart drawer. Turn off after Christmas."
+      },
+      {
+        "type": "checkbox",
         "id": "tps_christmas_enabled",
         "label": "Show Christmas offers",
         "default": false

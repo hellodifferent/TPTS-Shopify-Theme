@@ -814,6 +814,22 @@
     "mat_bundle_shipping": "With free shipping",
     "mat_bundle_add": "Add the bundle"
   },
+  "tps_christmas_delivery": {
+    "label": "Christmas delivery",
+    "product_heading": "Hoping for Christmas delivery?",
+    "cart_heading": "Shopping for Christmas?",
+    "product_intro": "Order early and allow 24-48 hours for packing, plus delivery time. Christmas delivery cannot be guaranteed.",
+    "cart_intro": "Delivery before Christmas cannot be guaranteed.",
+    "details_label": "View Christmas delivery dates",
+    "service": "Standard Road Parcels",
+    "early_destinations": "FNQ, NT, TAS & WA metro",
+    "early_date": "Wednesday 16 December 2026",
+    "other_destinations": "All other metro areas",
+    "other_date": "Monday 21 December 2026",
+    "packing_note": "These are TNT dispatch cutoffs, not order-by dates. Please place your order earlier to allow 24-48 hours for our warehouse to pick and pack it.",
+    "regional_note": "Regional and remote orders should be dispatched 1-2 business days earlier than these dates. Please also allow time for packing.",
+    "carrier_note": "These dates apply to Standard Road Parcels only. High freight volumes can cause delays, and Christmas delivery cannot be guaranteed."
+  },
   "tps_christmas_terms": {
     "title": "Christmas Gifting Offers: Terms and Conditions",
     "run_heading": "When the offers run",
@@ -827,7 +843,7 @@
     "little_heading": "The Little Play Set",
     "little_html": "<ul><li>Mini Play Blocks + Quilted Play Mat: $180 with free shipping (normally $240)</li></ul>",
     "good_heading": "Good to know",
-    "good_html": "<ul><li>Bundles are already discounted, so they aren't eligible for the free gift or the 20% off offer, or welcome discounts</li><li>Offers can't be used with other discount codes unless we say so</li><li>Offers apply to new orders only and can't be added to orders already placed</li><li>Free gifts have no cash value and can't be exchanged for cash or credit</li><li>If you return a play set that came with a free gift, please return the gift too, or its value ($120) may be deducted from your refund</li><li>Free shipping applies to orders over $250 and to the Little Play Set. Christmas delivery is guaranteed for orders placed by 15th of December within our delivery areas</li><li>Your rights under Australian Consumer Law are not affected</li><li>We may change or end these offers at any time</li></ul>",
+    "good_html": "<ul><li>Bundles are already discounted, so they aren't eligible for the free gift or the 20% off offer, or welcome discounts</li><li>Offers can't be used with other discount codes unless we say so</li><li>Offers apply to new orders only and can't be added to orders already placed</li><li>Free gifts have no cash value and can't be exchanged for cash or credit</li><li>If you return a play set that came with a free gift, please return the gift too, or its value ($120) may be deducted from your refund</li><li>Free shipping applies to orders over $250 and to the Little Play Set. Please order early for Christmas and allow time for warehouse packing and freight. Christmas delivery cannot be guaranteed</li><li>Your rights under Australian Consumer Law are not affected</li><li>We may change or end these offers at any time</li></ul>",
     "gift_collection_link": "Shop play sets eligible for a free gift",
     "saving_collection_link": "Shop play sets eligible for 20% off"
   }

@@ -353,6 +353,12 @@
         </terms-agreement>
       {% endif %}
 
+      <div data-merge="christmas-delivery">
+        {%- if cart.items != empty and cart.requires_shipping -%}
+          {% render 'tps-christmas-delivery', placement: 'cart' %}
+        {%- endif -%}
+      </div>
+
       <div class="checkout-buttons{% if cart.items == empty %} hidden{% endif %}" data-merge-attributes="checkout-buttons">
         {% if section.settings.enable_direct_cart %}
           <a href="{{ routes.root_url | append: '/checkout' | replace: '//', '/' }}" class="btn btn--large btn--wide">{{ 'cart.summary.checkout' | t }}</a>
