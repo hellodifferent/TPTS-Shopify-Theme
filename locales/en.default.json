@@ -817,9 +817,9 @@
   "tps_christmas_delivery": {
     "label": "Christmas delivery",
     "product_heading": "Hoping for Christmas delivery?",
-    "cart_heading": "Shopping for Christmas?",
+    "cart_heading": "Ordering for Christmas?",
     "product_intro": "Recommended order-by dates for Standard Road Parcels:",
-    "cart_intro": "Recommended order-by dates for Standard Road Parcels:",
+    "cart_intro": "We strongly recommend ordering this weekend. Earlier regional cutoffs apply.",
     "details_label": "Packing time and carrier cutoffs",
     "service": "Standard Road Parcels",
     "early_destinations": "FNQ, NT, TAS & WA metro",
