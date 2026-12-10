@@ -816,7 +816,8 @@
   },
   "tps_christmas_delivery": {
     "label": "Christmas delivery",
-    "product_heading": "Hoping for Christmas delivery?",
+    "product_heading": "Hoping for Christmas delivery? Only a few days left to order.",
+    "product_summary": "Order this weekend for the best chance. Earlier regional cutoffs apply.",
     "cart_heading": "Ordering for Christmas?",
     "product_intro": "Recommended order-by dates for Standard Road Parcels:",
     "cart_intro": "We strongly recommend ordering this weekend. Earlier regional cutoffs apply.",

@@ -26,27 +26,17 @@
       </div>
   {%- endcapture -%}
   <aside class="tps-christmas-delivery tps-christmas-delivery--{{ placement }}" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}">
-    {%- if placement == 'cart' -%}
-      <details class="tps-christmas-delivery__cart-dropdown">
+      <details class="tps-christmas-delivery__dropdown{% if placement == 'cart' %} tps-christmas-delivery__cart-dropdown{% endif %}">
         <summary>
-          <span class="tps-christmas-delivery__heading">{{ 'tps_christmas_delivery.cart_heading' | t }}</span>
-          <span class="tps-christmas-delivery__cart-intro">{{ 'tps_christmas_delivery.cart_intro' | t }}</span>
+          <span class="tps-christmas-delivery__heading">{% if placement == 'cart' %}{{ 'tps_christmas_delivery.cart_heading' | t }}{% else %}{{ 'tps_christmas_delivery.product_heading' | t }}{% endif %}</span>
+          <span>{% if placement == 'cart' %}{{ 'tps_christmas_delivery.cart_intro' | t }}{% else %}{{ 'tps_christmas_delivery.product_summary' | t }}{% endif %}</span>
         </summary>
-        <div class="tps-christmas-delivery__content" tabindex="0" role="region" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}">
+        <div class="tps-christmas-delivery__content"{% if placement == 'cart' %} tabindex="0" role="region" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}"{% endif %}>
           <p class="tps-christmas-delivery__intro">{{ 'tps_christmas_delivery.product_intro' | t }}</p>
           {{ order_dates }}
           {{ carrier_details }}
         </div>
       </details>
-    {%- else -%}
-      <p class="tps-christmas-delivery__heading">{{ 'tps_christmas_delivery.product_heading' | t }}</p>
-      <p class="tps-christmas-delivery__intro">{{ 'tps_christmas_delivery.product_intro' | t }}</p>
-      {{ order_dates }}
-      <details class="tps-christmas-delivery__details">
-        <summary>{{ 'tps_christmas_delivery.details_label' | t }}</summary>
-        {{ carrier_details }}
-      </details>
-    {%- endif -%}
   </aside>
 {%- endif -%}
 
@@ -56,11 +46,6 @@
 .tps-christmas-delivery--product { margin-top: 24px; padding: 16px 18px; border-radius: 3px; background: #f8f5f1; }
 .tps-christmas-delivery--cart { margin: 22px 0; }
 .tps-christmas-delivery .tps-christmas-delivery__heading { margin-bottom: 5px; color: #8d0a07; font-size: 13px; font-weight: 500; }
-.tps-christmas-delivery__details { margin-top: 8px; }
-.tps-christmas-delivery__details > summary { display: list-item; width: fit-content; padding: 2px 0; cursor: pointer; font-size: 12px; color: #66635f; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
-.tps-christmas-delivery__details > summary::-webkit-details-marker { display: none; }
-.tps-christmas-delivery__details > summary::after { content: ' +'; display: inline; }
-.tps-christmas-delivery__details[open] > summary::after { content: ' -'; }
 .tps-christmas-delivery__content { padding-top: 12px; }
 .tps-christmas-delivery__content p + p { margin-top: 8px; }
 .tps-christmas-delivery__service { font-weight: 500; }
@@ -68,10 +53,10 @@
 .tps-christmas-delivery__dates > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid #e4ddd6; }
 .tps-christmas-delivery__dates dt, .tps-christmas-delivery__dates dd { margin: 0; font-weight: 400; }
 .tps-christmas-delivery__order-dates dd { color: #8d0a07; font-weight: 500; }
-.tps-christmas-delivery__cart-dropdown > summary { display: block; position: relative; padding-right: 24px; cursor: pointer; list-style: none; }
-.tps-christmas-delivery__cart-dropdown > summary::-webkit-details-marker { display: none; }
-.tps-christmas-delivery__cart-dropdown > summary::after { content: '+'; position: absolute; top: 0; right: 0; color: #66635f; font-size: 16px; }
-.tps-christmas-delivery__cart-dropdown[open] > summary::after { content: '-'; }
-.tps-christmas-delivery__cart-dropdown > summary > span { display: block; }
+.tps-christmas-delivery__dropdown > summary { display: block; position: relative; padding-right: 24px; cursor: pointer; list-style: none; }
+.tps-christmas-delivery__dropdown > summary::-webkit-details-marker { display: none; }
+.tps-christmas-delivery__dropdown > summary::after { content: '+'; position: absolute; top: 0; right: 0; color: #66635f; font-size: 16px; }
+.tps-christmas-delivery__dropdown[open] > summary::after { content: '-'; }
+.tps-christmas-delivery__dropdown > summary > span { display: block; }
 .tps-christmas-delivery__cart-dropdown > .tps-christmas-delivery__content { max-height: 200px; overflow-y: auto; overscroll-behavior-y: contain; padding-right: 6px; }
 {% endstylesheet %}
