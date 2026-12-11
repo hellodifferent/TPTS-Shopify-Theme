@@ -65,8 +65,26 @@
             "text_color": "#ffffff"
           }
         },
+        "announcement_i6jPth": {
+          "type": "announcement",
+          "settings": {
+            "text": "<strong>Last Chance for Christmas Delivery &nbsp;</strong>🎄 Order by 16th December",
+            "link": "",
+            "show_countdown": false,
+            "hide_on_end": false,
+            "end_date": "",
+            "end_time": "",
+            "number_font": "base",
+            "countdown_separator": "box",
+            "use_custom_colors": false,
+            "bg_color": "#4a4a4a",
+            "bg_gradient": "",
+            "text_color": "#ffffff"
+          }
+        },
         "announcement_dmPENM": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Shop our New Christmas Gifting Bundles",
             "link": "shopify://pages/christmas-bundles",
@@ -177,6 +195,7 @@
         "announcement_QtqcHc",
         "announcement_iKwrN4",
         "announcement_8LKewf",
+        "announcement_i6jPth",
         "announcement_dmPENM",
         "announcement_FMgndB",
         "announcement_M3rrAb",
