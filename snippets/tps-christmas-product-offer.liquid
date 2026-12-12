@@ -19,12 +19,6 @@
   assign blocks_gift = nil
   assign mat_gift = nil
   for gift in settings.tps_christmas_gifts
-    assign gift_title = gift.title | downcase
-    if gift.handle contains 'mini-play-blocks'
-      if gift.handle contains 'pink-blossom' or gift_title contains 'pink blossom' or gift_title contains 'limited edition'
-        continue
-      endif
-    endif
     if gift.available
       assign gift_colour = gift.metafields.custom.swatch_name.value | default: gift.title | split: ' - ' | last
       if gift.handle contains 'mini-play-blocks'
