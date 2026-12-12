@@ -13,6 +13,12 @@
       "type": "main-collection",
       "disabled": true,
       "settings": {
+        "enable_ball_pit_navigation": true,
+        "show_additional_content": true,
+        "additional_content_background": "#f8f6f3",
+        "empty_collection": "",
+        "enable_small_collection_discovery": true,
+        "discovery_collection": "",
         "show_title": true,
         "show_image_behind_heading": true,
         "heading_image_height": "medium",
@@ -75,7 +81,7 @@
           "name": "Pastel",
           "settings": {
             "collection": "pastel-soft-play",
-            "image": "shopify://shop_images/The-Playtime-Store-Price-Drop-Mobile.png",
+            "image": "shopify://shop_images/Photo_2-6-2025_5_39_54_PM_112.jpg",
             "subheading": "",
             "button_label": "Shop Pastel"
           }
@@ -111,7 +117,10 @@
         "coll_text_position_under_mobile": false,
         "coll_thumb_text_align_x": "center",
         "coll_thumb_text_align_y": "center",
-        "coll_button_style": "primary"
+        "coll_button_style": "primary",
+        "custom_vertical_padding": false,
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     }
   },
