@@ -1,0 +1,23 @@
+{% doc %}
+  Colour swatch and name for a ball pack choice.
+  @param {product} product - Ball colour product.
+{% enddoc %}
+{%- liquid
+  assign colour_name = product.metafields.custom.swatch_name.value | default: product.title | remove: ' Ball Pit Balls - 100 Pack'
+  assign colour_key = colour_name | downcase
+  assign colour_hex = product.metafields.custom.swatch_colour.value
+  assign colour_image = product.metafields.custom.swatch_image.value
+  if colour_hex == blank
+    if colour_key contains 'pink'
+      assign colour_hex = '#f5c5e5'
+    elsif colour_key contains 'blue'
+      assign colour_hex = '#9bc8ed'
+    else
+      assign colour_hex = '#ffffff'
+    endif
+  endif
+-%}
+<span class="pt-pack__ball-colour" data-pack-colour-display>
+  <span class="pt-pack__ball-dot{% if colour_key contains 'transparent' %} pt-pack__ball-dot--transparent{% endif %}" aria-hidden="true"{% if colour_image %} style="background-image:url('{{ colour_image | image_url: width: 60 }}')"{% else %} style="background-color:{{ colour_hex | color_to_hex }}"{% endif %}></span>
+  <span>{{ colour_name | escape }}{% unless product.available %} - {{ 'products.product.sold_out' | t }}{% endunless %}</span>
+</span>

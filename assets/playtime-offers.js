@@ -77,7 +77,14 @@
       this.originalDisabled = this.button.disabled;
       this.abortController = new AbortController();
       const signal = this.abortController.signal;
-      this.addEventListener('change', () => this.updateSelection(), { signal });
+      this.addEventListener('change', event => {
+        this.updateSelection();
+        const picker = event.target.closest('.pt-pack__ball-picker');
+        if (picker && event.target.matches('input[data-pack-choice]')) {
+          picker.open = false;
+          picker.querySelector('summary').focus();
+        }
+      }, { signal });
       this.form.addEventListener('submit', event => {
         if (!this.requiresCustomAdd()) return;
         event.preventDefault();
@@ -121,12 +128,13 @@
     }
     requiresCustomAdd() {
       const count = this.selection();
-      return this.dataset.kind === 'mini' ? count === 2 : this.dataset.kind === 'balls' || count > 0;
+      return this.dataset.kind === 'mini' ? count === 2 : this.dataset.kind === 'balls' ? count > 1 : count > 0;
     }
     updateSelection() {
       const count = this.selection();
       this.querySelectorAll('[data-pack-colour]').forEach(label => {
-        label.hidden = this.dataset.kind === 'mini' ? count !== 2 : Number(label.dataset.packColour) > count;
+        label.hidden = this.dataset.kind === 'mini' ? count !== 2 : (this.dataset.kind === 'balls' && count === 1) || Number(label.dataset.packColour) > count;
+        if (label.hidden) label.querySelectorAll('details[open]').forEach(picker => { picker.open = false; });
       });
       const custom = this.requiresCustomAdd();
       const unavailable = Array.from(this.querySelectorAll('[data-pack-colour]')).some(group => {
@@ -142,6 +150,11 @@
           preview.hidden = !choice?.dataset.imageUrl;
           if (choice?.dataset.imageUrl) preview.src = choice.dataset.imageUrl;
         }
+      });
+      this.querySelectorAll('[data-pack-ball-summary]').forEach(summary => {
+        const choice = this.choiceFor(summary.dataset.packBallSummary);
+        const display = choice?.closest('label')?.querySelector('[data-pack-colour-display]');
+        if (display) summary.replaceChildren(display.cloneNode(true));
       });
       const previewOnly = custom && this.dataset.ready !== 'true';
       const baseUnavailable = this.dataset.kind === 'mini' && custom ? false : this.originalDisabled;

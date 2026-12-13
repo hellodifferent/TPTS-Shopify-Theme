@@ -124,13 +124,25 @@
       </fieldset>
       {%- endfor -%}
     {%- else -%}
+      {%- assign selected_ball = choices | where: 'id', product.id | first -%}
+      {%- if selected_ball == blank -%}
+        {%- assign selected_ball = choices | where: 'available', true | first | default: choices.first -%}
+      {%- endif -%}
       {%- for bag in (1..3) -%}
-        <label class="pt-pack__colour" data-pack-colour="{{ bag }}" hidden><span>{{ 'playtime.offers.bag_colour' | t: number: bag }}</span>
-          <select data-pack-choice="{{ bag }}">
-            {%- for choice in choices -%}<option value="{{ choice.selected_or_first_available_variant.id }}"{% if choice.id == product.id %} selected{% endif %}{% unless choice.available %} disabled{% endunless %}>{{ choice.title | remove: ' Balls - 100 Pack' | escape }}{% unless choice.available %} - {{ 'products.product.sold_out' | t }}{% endunless %}</option>
-            {%- else -%}<option value="">{{ 'playtime.offers.white' | t }}</option><option value="">{{ 'playtime.offers.transparent' | t }}</option><option value="">{{ 'playtime.offers.pink' | t }}</option><option value="">{{ 'playtime.offers.blue' | t }}</option>{%- endfor -%}
-          </select>
-        </label>
+        <fieldset class="pt-pack__colour pt-pack__ball-group" data-pack-colour="{{ bag }}" hidden>
+          <legend>{{ 'playtime.offers.bag_colour' | t: number: bag }}</legend>
+          <details class="pt-pack__ball-picker">
+            <summary><span data-pack-ball-summary="{{ bag }}">{% render 'playtime-ball-colour', product: selected_ball %}</span></summary>
+            <div class="pt-pack__ball-options">
+              {%- for choice in choices -%}
+                <label class="pt-pack__ball-option">
+                  <input type="radio" name="pt-ball-colour-{{ form_id }}-{{ bag }}" data-pack-choice="{{ bag }}" value="{{ choice.selected_or_first_available_variant.id }}"{% if choice.id == selected_ball.id %} checked{% endif %}{% unless choice.available %} disabled{% endunless %}>
+                  {% render 'playtime-ball-colour', product: choice %}
+                </label>
+              {%- endfor -%}
+            </div>
+          </details>
+        </fieldset>
       {%- endfor -%}
     {%- endif -%}
     {%- if kind == 'pit' -%}</details>{%- endif -%}
