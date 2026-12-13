@@ -25,11 +25,19 @@
         <p>{{ 'tps_christmas_delivery.carrier_note' | t }}</p>
       </div>
   {%- endcapture -%}
+  {%- if placement == 'cart' -%}
+    {{ 'tps-metro-delivery.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'tps-metro-delivery.js' | asset_url }}" defer></script>
+  {%- endif -%}
   <aside class="tps-christmas-delivery tps-christmas-delivery--{{ placement }}" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}">
       <details class="tps-christmas-delivery__dropdown{% if placement == 'cart' %} tps-christmas-delivery__cart-dropdown{% endif %}">
         <summary>
-          <span class="tps-christmas-delivery__heading">{% if placement == 'cart' %}{{ 'tps_christmas_delivery.cart_heading' | t }}{% else %}{{ 'tps_christmas_delivery.product_heading' | t }}{% endif %}</span>
-          <span>{% if placement == 'cart' %}{{ 'tps_christmas_delivery.cart_intro' | t }}{% else %}{{ 'tps_christmas_delivery.product_summary' | t }}{% endif %}</span>
+          {%- if placement == 'cart' -%}
+            {% render 'tps-metro-delivery', summary_only: true %}
+          {%- else -%}
+            <span class="tps-christmas-delivery__heading">{{ 'tps_christmas_delivery.product_heading' | t }}</span>
+            <span>{{ 'tps_christmas_delivery.product_summary' | t }}</span>
+          {%- endif -%}
         </summary>
         <div class="tps-christmas-delivery__content"{% if placement == 'cart' %} tabindex="0" role="region" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}"{% endif %}>
           <p class="tps-christmas-delivery__intro">{{ 'tps_christmas_delivery.product_intro' | t }}</p>

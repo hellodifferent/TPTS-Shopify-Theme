@@ -3,7 +3,7 @@
   class MetroDelivery extends HTMLElement {
     connectedCallback() {
       this.abort = new AbortController();
-      this.querySelector('button').addEventListener('click', () => {
+      this.querySelector('button')?.addEventListener('click', () => {
         const notice = this.closest('.section-main-product')?.querySelector('.tps-christmas-delivery--product');
         if (!notice) return;
         const details = notice.querySelector('details');

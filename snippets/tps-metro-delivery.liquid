@@ -1,5 +1,6 @@
 {% doc %}
-  Shared metro order-by note below static and sticky purchase buttons.
+  Shared metro order-by note for purchase buttons and the cart dropdown.
+  @param {boolean} [summary_only] - Render non-interactive text inside a cart summary.
 {% enddoc %}
 {%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
   {%- liquid
@@ -17,10 +18,7 @@
       assign metro_state = 'passed'
     endif
   -%}
-  {{ 'tps-metro-delivery.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'tps-metro-delivery.js' | asset_url }}" defer></script>
-  <tps-metro-delivery class="not-in-quickbuy">
-    <button type="button" class="tps-metro-delivery__button">
+  {%- capture messages -%}
       <span data-metro-state="early"{% unless metro_state == 'early' %} hidden{% endunless %}>
         <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_early_html' | t }}</span>
         <span class="tps-metro-delivery__areas">{{ 'tps_mobile_sticky.metro_early_areas' | t }}</span>
@@ -36,6 +34,16 @@
       <span data-metro-state="passed"{% unless metro_state == 'passed' %} hidden{% endunless %}>
         <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_passed' | t }}</span>
       </span>
-    </button>
+  {%- endcapture -%}
+  {%- unless summary_only -%}
+    {{ 'tps-metro-delivery.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'tps-metro-delivery.js' | asset_url }}" defer></script>
+  {%- endunless -%}
+  <tps-metro-delivery class="not-in-quickbuy{% if summary_only %} tps-metro-delivery--summary{% endif %}">
+    {%- if summary_only -%}
+      <span class="tps-metro-delivery__button">{{ messages }}</span>
+    {%- else -%}
+      <button type="button" class="tps-metro-delivery__button">{{ messages }}</button>
+    {%- endif -%}
   </tps-metro-delivery>
 {%- endif -%}

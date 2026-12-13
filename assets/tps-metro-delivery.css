@@ -4,3 +4,6 @@ tps-metro-delivery { display: block; margin-top: 7px; }
 .tps-metro-delivery__lead { display: block; color: #242321; font-size: 12px; }
 .tps-metro-delivery__lead strong { font-weight: 600; }
 .tps-metro-delivery__areas { display: block; margin-top: 2px; }
+.tps-metro-delivery--summary { margin-top: 0; }
+.tps-metro-delivery--summary .tps-metro-delivery__button { text-align: left; font-size: 12px; }
+.tps-metro-delivery--summary .tps-metro-delivery__lead { color: #8d0a07; font-size: 13px; margin-bottom: 5px; }
