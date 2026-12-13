@@ -62,7 +62,7 @@
       <div class="pt-pack__options{% unless kind == 'mini' %} pt-pack__options--balls{% endunless %}">
         {%- if kind == 'mini' -%}
           <label class="pt-pack__option">
-            <input type="radio" data-pack-size name="pt-pack-{{ form_id }}" value="1" checked>
+            <input type="radio" data-pack-size data-pack-price="{{ product.price }}" name="pt-pack-{{ form_id }}" value="1" checked>
             <span>
               <span class="pt-pack__name">{{ 'playtime.offers.six_blocks' | t }}</span>
               <span class="pt-pack__prices">
@@ -74,7 +74,7 @@
             </span>
           </label>
           <label class="pt-pack__option">
-            <input type="radio" data-pack-size name="pt-pack-{{ form_id }}" value="2">
+            <input type="radio" data-pack-size data-pack-price="{{ pair_price_cents }}" name="pt-pack-{{ form_id }}" value="2">
             <span>
               <span class="pt-pack__name">{{ 'playtime.offers.twelve_blocks' | t }}</span>
               <span class="pt-pack__prices">
@@ -95,7 +95,7 @@
             {%- assign price = bags | times: 3300 -%}
             {%- if bags == 1 -%}{%- assign price = 4500 -%}{%- endif -%}
             {%- assign pack_price = price | money_without_trailing_zeros -%}
-            <label class="pt-pack__option"><input type="radio" data-pack-size name="pt-pack-{{ form_id }}" value="{{ bags }}"{% if kind == 'balls' and bags == 1 %} checked{% endif %}><span><span class="pt-pack__name">{{ 'playtime.offers.ball_pack' | t: count: count }}</span><strong>{{ pack_price }}</strong></span></label>
+            <label class="pt-pack__option"><input type="radio" data-pack-size data-pack-price="{{ price }}" name="pt-pack-{{ form_id }}" value="{{ bags }}"{% if kind == 'balls' and bags == 1 %} checked{% endif %}><span><span class="pt-pack__name">{{ 'playtime.offers.ball_pack' | t: count: count }}</span><strong>{{ pack_price }}</strong></span></label>
           {%- endfor -%}
         {%- endif -%}
       </div>

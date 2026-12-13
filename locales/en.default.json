@@ -814,6 +814,11 @@
     "mat_bundle_shipping": "With free shipping",
     "mat_bundle_add": "Add the bundle"
   },
+  "tps_mobile_sticky": {
+    "metro_early": "Recommended metro order-by: 14 Dec (WA/NT/TAS/FNQ); 17 Dec elsewhere",
+    "metro_later": "Recommended metro order-by: 17 Dec. WA/NT/TAS/FNQ cutoff has passed.",
+    "metro_passed": "Christmas delivery is no longer guaranteed. View delivery details."
+  },
   "tps_christmas_delivery": {
     "label": "Christmas delivery",
     "product_heading": "Hoping for Christmas delivery? Only a few days left to order.",

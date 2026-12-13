@@ -1358,6 +1358,11 @@
 {%- if section.settings.enable_sticky_atc -%}
   {%- render 'sticky-atc', product: product, current_variant: current_variant -%}
 {%- endif -%}
+{%- if section.settings.tps_mobile_sticky_atc -%}
+  {%- unless product.gift_card? -%}
+    {% render 'tps-mobile-sticky-atc', product: product, current_variant: current_variant %}
+  {%- endunless -%}
+{%- endif -%}
 
 {% schema %}
 {
@@ -1399,6 +1404,13 @@
     {
       "type": "header",
       "content": "Sticky 'Add to cart'"
+    },
+    {
+      "type": "checkbox",
+      "id": "tps_mobile_sticky_atc",
+      "label": "Show compact mobile purchase bar",
+      "default": true,
+      "info": "Shows the main product purchase button and price after scrolling past it, with metro Christmas delivery guidance when enabled."
     },
     {
       "type": "paragraph",
