@@ -815,8 +815,10 @@
     "mat_bundle_add": "Add the bundle"
   },
   "tps_mobile_sticky": {
-    "metro_early": "Recommended metro order-by: 14 Dec (WA/NT/TAS/FNQ); 17 Dec elsewhere",
-    "metro_later": "Recommended metro order-by: 17 Dec. WA/NT/TAS/FNQ cutoff has passed.",
+    "metro_early_html": "Order by <strong>14 Dec</strong> for Christmas delivery*",
+    "metro_early_areas": "WA/NT/TAS/FNQ metro. Other metro areas: 17 Dec.",
+    "metro_later_html": "Order by <strong>17 Dec</strong> for Christmas delivery*",
+    "metro_later_areas": "Other metro areas only. WA/NT/TAS/FNQ cutoff has passed.",
     "metro_passed": "Christmas delivery is no longer guaranteed. View delivery details."
   },
   "tps_christmas_delivery": {

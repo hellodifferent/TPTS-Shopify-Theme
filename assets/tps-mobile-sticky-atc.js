@@ -64,7 +64,10 @@
       if (pack?.requiresCustomAdd()) cents = Number(pack.querySelector('[data-pack-size]:checked')?.dataset.packPrice);
       this.price.textContent = !main.disabled && Number.isFinite(cents) ? new Intl.NumberFormat('en-AU', { style: 'currency', currency: this.dataset.currency, currencyDisplay: 'narrowSymbol' }).format(cents * quantity / 100) : '';
       const delivery = this.querySelector('[data-sticky-delivery]');
-      if (delivery) delivery.textContent = this.dataset[MobileStickyAtc.metroState()];
+      if (delivery) {
+        const state = MobileStickyAtc.metroState();
+        delivery.querySelectorAll('[data-sticky-metro]').forEach(message => { message.hidden = message.dataset.stickyMetro !== state; });
+      }
       const header = document.querySelector('.pageheader--sticky');
       const top = header ? header.getBoundingClientRect().bottom : 0;
       this.hidden = !matchMedia('(max-width: 767px)').matches || main.getBoundingClientRect().bottom > top;

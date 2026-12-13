@@ -6,16 +6,25 @@
 {{ 'tps-mobile-sticky-atc.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'tps-mobile-sticky-atc.js' | asset_url }}" defer></script>
 <tps-mobile-sticky-atc class="not-in-quickbuy" hidden
-  data-currency="{{ cart.currency.iso_code }}"
-  data-metro-early="{{ 'tps_mobile_sticky.metro_early' | t | escape }}"
-  data-metro-later="{{ 'tps_mobile_sticky.metro_later' | t | escape }}"
-  data-metro-passed="{{ 'tps_mobile_sticky.metro_passed' | t | escape }}">
+  data-currency="{{ cart.currency.iso_code }}">
   <button type="button" class="btn btn--large add-to-cart" data-sticky-add{% unless current_variant.available %} disabled{% endunless %}>
     <span data-sticky-label>{% if current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.variant.no_stock' | t }}{% endif %}</span>
     <span data-sticky-price></span>
   </button>
   {%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
-    <button type="button" class="tps-mobile-sticky-atc__delivery" data-sticky-delivery>{{ 'tps_mobile_sticky.metro_early' | t }}</button>
+    <button type="button" class="tps-mobile-sticky-atc__delivery" data-sticky-delivery>
+      <span data-sticky-metro="metroEarly">
+        <span class="tps-mobile-sticky-atc__delivery-lead">{{ 'tps_mobile_sticky.metro_early_html' | t }}</span>
+        <span class="tps-mobile-sticky-atc__delivery-areas">{{ 'tps_mobile_sticky.metro_early_areas' | t }}</span>
+      </span>
+      <span data-sticky-metro="metroLater" hidden>
+        <span class="tps-mobile-sticky-atc__delivery-lead">{{ 'tps_mobile_sticky.metro_later_html' | t }}</span>
+        <span class="tps-mobile-sticky-atc__delivery-areas">{{ 'tps_mobile_sticky.metro_later_areas' | t }}</span>
+      </span>
+      <span data-sticky-metro="metroPassed" hidden>
+        <span class="tps-mobile-sticky-atc__delivery-lead">{{ 'tps_mobile_sticky.metro_passed' | t }}</span>
+      </span>
+    </button>
   {%- endif -%}
   <script type="application/json" data-sticky-variants>{
     {%- for variant in product.variants -%}

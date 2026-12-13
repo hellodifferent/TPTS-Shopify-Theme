@@ -39,6 +39,10 @@ tps-mobile-sticky-atc [data-sticky-price] { display: none; }
     text-transform: none;
     cursor: pointer;
   }
+  .tps-mobile-sticky-atc__delivery [hidden] { display: none; }
+  .tps-mobile-sticky-atc__delivery-lead { display: block; color: #242321; font-size: 12px; }
+  .tps-mobile-sticky-atc__delivery-lead strong { font-weight: 600; }
+  .tps-mobile-sticky-atc__delivery-areas { display: block; margin-top: 2px; }
   body:has(tps-mobile-sticky-atc:not([hidden])) { padding-bottom: var(--tps-mobile-sticky-height, 110px); }
   .section-main-product:has(tps-mobile-sticky-atc) .sticky-atc { display: none; }
   body:has(.drawer[open]) tps-mobile-sticky-atc { display: none; }
