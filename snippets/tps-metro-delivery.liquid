@@ -1,6 +1,7 @@
 {% doc %}
   Shared metro order-by note for the sticky purchase bar and delivery dropdowns.
   @param {boolean} [summary_only] - Render non-interactive text inside a delivery summary.
+  @param {boolean} [conversational] - Use fuller product-page area guidance.
 {% enddoc %}
 {%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
   {%- liquid
@@ -8,6 +9,12 @@
     assign today_start = '2026-12-14T00:00:00+11:00' | date: '%s' | plus: 0
     assign today_end = '2026-12-15T00:00:00+11:00' | date: '%s' | plus: 0
     assign later_end = '2026-12-18T00:00:00+11:00' | date: '%s' | plus: 0
+    assign early_areas_key = 'tps_mobile_sticky.metro_early_areas'
+    assign later_areas_key = 'tps_mobile_sticky.metro_later_areas'
+    if conversational
+      assign early_areas_key = 'tps_mobile_sticky.product_early_areas_html'
+      assign later_areas_key = 'tps_mobile_sticky.product_later_areas_html'
+    endif
     if now_timestamp < today_start
       assign metro_state = 'early'
     elsif now_timestamp < today_end
@@ -21,15 +28,15 @@
   {%- capture messages -%}
       <span data-metro-state="early"{% unless metro_state == 'early' %} hidden{% endunless %}>
         <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_early_html' | t }}</span>
-        <span class="tps-metro-delivery__areas">{{ 'tps_mobile_sticky.metro_early_areas' | t }}</span>
+        <span class="tps-metro-delivery__areas">{{ early_areas_key | t }}</span>
       </span>
       <span data-metro-state="today"{% unless metro_state == 'today' %} hidden{% endunless %}>
         <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_today_html' | t }}</span>
-        <span class="tps-metro-delivery__areas">{{ 'tps_mobile_sticky.metro_early_areas' | t }}</span>
+        <span class="tps-metro-delivery__areas">{{ early_areas_key | t }}</span>
       </span>
       <span data-metro-state="later"{% unless metro_state == 'later' %} hidden{% endunless %}>
         <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_later_html' | t }}</span>
-        <span class="tps-metro-delivery__areas">{{ 'tps_mobile_sticky.metro_later_areas' | t }}</span>
+        <span class="tps-metro-delivery__areas">{{ later_areas_key | t }}</span>
       </span>
       <span data-metro-state="passed"{% unless metro_state == 'passed' %} hidden{% endunless %}>
         <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_passed' | t }}</span>

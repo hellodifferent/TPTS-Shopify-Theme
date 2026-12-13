@@ -820,6 +820,8 @@
     "metro_early_areas": "*Metro areas only. WA, NT, TAS & FNQ: order by 14 Dec. Delivery isn’t guaranteed.",
     "metro_later_html": "Order by <strong>17 Dec</strong> for Christmas delivery*",
     "metro_later_areas": "*Metro areas only, excluding WA, NT, TAS & FNQ where the cutoff has passed. Delivery isn’t guaranteed.",
+    "product_early_areas_html": "*For metro delivery to WA, NT, TAS or FNQ, please place your order by <strong>14 December</strong>. Christmas delivery isn’t guaranteed.",
+    "product_later_areas_html": "*The <strong>14 December</strong> order-by date for WA, NT, TAS and FNQ metro areas has now passed. Christmas delivery isn’t guaranteed.",
     "metro_passed": "Christmas delivery is no longer guaranteed. View delivery details."
   },
   "tps_christmas_delivery": {

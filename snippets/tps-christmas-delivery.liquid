@@ -30,7 +30,9 @@
   <aside class="tps-christmas-delivery tps-christmas-delivery--{{ placement }}" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}">
       <details class="tps-christmas-delivery__dropdown{% if placement == 'cart' %} tps-christmas-delivery__cart-dropdown{% endif %}">
         <summary>
-          {% render 'tps-metro-delivery', summary_only: true %}
+          {%- assign conversational = false -%}
+          {%- if placement == 'product' -%}{%- assign conversational = true -%}{%- endif -%}
+          {% render 'tps-metro-delivery', summary_only: true, conversational: conversational %}
         </summary>
         <div class="tps-christmas-delivery__content"{% if placement == 'cart' %} tabindex="0" role="region" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}"{% endif %}>
           <p class="tps-christmas-delivery__intro">{{ 'tps_christmas_delivery.product_intro' | t }}</p>
