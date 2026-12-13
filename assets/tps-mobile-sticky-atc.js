@@ -24,13 +24,6 @@
         if (main && !main.disabled) main.click();
         this.schedule();
       }, options);
-      this.querySelector('[data-sticky-delivery]')?.addEventListener('click', () => {
-        const notice = this.section.querySelector('.tps-christmas-delivery--product');
-        if (!notice) return;
-        const details = notice.querySelector('details');
-        if (details) details.open = true;
-        notice.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
-      }, options);
       this.observer = new MutationObserver(this.schedule);
       const productForm = this.section.querySelector('product-form');
       if (productForm) this.observer.observe(productForm, { subtree: true, childList: true, attributes: true, attributeFilter: ['disabled', 'aria-busy'] });
@@ -45,12 +38,6 @@
       document.documentElement.style.removeProperty('--tps-mobile-sticky-height');
     }
     mainButton() { return this.section.querySelector('product-form form.js-product-form [name="add"]'); }
-    static metroState(date = new Date()) {
-      const parts = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
-      const part = type => parts.find(item => item.type === type).value;
-      const day = Number(`${part('year')}${part('month')}${part('day')}`);
-      return day <= 20261214 ? 'metroEarly' : day <= 20261217 ? 'metroLater' : 'metroPassed';
-    }
     sync() {
       const main = this.mainButton();
       if (!main) { this.hidden = true; return; }
@@ -63,11 +50,6 @@
       const pack = this.section.querySelector('playtime-pack-selector');
       if (pack?.requiresCustomAdd()) cents = Number(pack.querySelector('[data-pack-size]:checked')?.dataset.packPrice);
       this.price.textContent = !main.disabled && Number.isFinite(cents) ? new Intl.NumberFormat('en-AU', { style: 'currency', currency: this.dataset.currency, currencyDisplay: 'narrowSymbol' }).format(cents * quantity / 100) : '';
-      const delivery = this.querySelector('[data-sticky-delivery]');
-      if (delivery) {
-        const state = MobileStickyAtc.metroState();
-        delivery.querySelectorAll('[data-sticky-metro]').forEach(message => { message.hidden = message.dataset.stickyMetro !== state; });
-      }
       const header = document.querySelector('.pageheader--sticky');
       const top = header ? header.getBoundingClientRect().bottom : 0;
       this.hidden = !matchMedia('(max-width: 767px)').matches || main.getBoundingClientRect().bottom > top;

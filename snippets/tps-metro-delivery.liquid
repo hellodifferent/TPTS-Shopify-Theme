@@ -1,0 +1,41 @@
+{% doc %}
+  Shared metro order-by note below static and sticky purchase buttons.
+{% enddoc %}
+{%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
+  {%- liquid
+    assign now_timestamp = 'now' | date: '%s' | plus: 0
+    assign today_start = '2026-12-14T00:00:00+11:00' | date: '%s' | plus: 0
+    assign today_end = '2026-12-15T00:00:00+11:00' | date: '%s' | plus: 0
+    assign later_end = '2026-12-18T00:00:00+11:00' | date: '%s' | plus: 0
+    if now_timestamp < today_start
+      assign metro_state = 'early'
+    elsif now_timestamp < today_end
+      assign metro_state = 'today'
+    elsif now_timestamp < later_end
+      assign metro_state = 'later'
+    else
+      assign metro_state = 'passed'
+    endif
+  -%}
+  {{ 'tps-metro-delivery.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'tps-metro-delivery.js' | asset_url }}" defer></script>
+  <tps-metro-delivery class="not-in-quickbuy">
+    <button type="button" class="tps-metro-delivery__button">
+      <span data-metro-state="early"{% unless metro_state == 'early' %} hidden{% endunless %}>
+        <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_early_html' | t }}</span>
+        <span class="tps-metro-delivery__areas">{{ 'tps_mobile_sticky.metro_early_areas' | t }}</span>
+      </span>
+      <span data-metro-state="today"{% unless metro_state == 'today' %} hidden{% endunless %}>
+        <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_today_html' | t }}</span>
+        <span class="tps-metro-delivery__areas">{{ 'tps_mobile_sticky.metro_early_areas' | t }}</span>
+      </span>
+      <span data-metro-state="later"{% unless metro_state == 'later' %} hidden{% endunless %}>
+        <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_later_html' | t }}</span>
+        <span class="tps-metro-delivery__areas">{{ 'tps_mobile_sticky.metro_later_areas' | t }}</span>
+      </span>
+      <span data-metro-state="passed"{% unless metro_state == 'passed' %} hidden{% endunless %}>
+        <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_passed' | t }}</span>
+      </span>
+    </button>
+  </tps-metro-delivery>
+{%- endif -%}

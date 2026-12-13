@@ -11,21 +11,7 @@
     <span data-sticky-label>{% if current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.variant.no_stock' | t }}{% endif %}</span>
     <span data-sticky-price></span>
   </button>
-  {%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
-    <button type="button" class="tps-mobile-sticky-atc__delivery" data-sticky-delivery>
-      <span data-sticky-metro="metroEarly">
-        <span class="tps-mobile-sticky-atc__delivery-lead">{{ 'tps_mobile_sticky.metro_early_html' | t }}</span>
-        <span class="tps-mobile-sticky-atc__delivery-areas">{{ 'tps_mobile_sticky.metro_early_areas' | t }}</span>
-      </span>
-      <span data-sticky-metro="metroLater" hidden>
-        <span class="tps-mobile-sticky-atc__delivery-lead">{{ 'tps_mobile_sticky.metro_later_html' | t }}</span>
-        <span class="tps-mobile-sticky-atc__delivery-areas">{{ 'tps_mobile_sticky.metro_later_areas' | t }}</span>
-      </span>
-      <span data-sticky-metro="metroPassed" hidden>
-        <span class="tps-mobile-sticky-atc__delivery-lead">{{ 'tps_mobile_sticky.metro_passed' | t }}</span>
-      </span>
-    </button>
-  {%- endif -%}
+  {% render 'tps-metro-delivery' %}
   <script type="application/json" data-sticky-variants>{
     {%- for variant in product.variants -%}
       "{{ variant.id }}": {{ variant.price }}{% unless forloop.last %},{% endunless %}
