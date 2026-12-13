@@ -1,4 +1,5 @@
 tps-mobile-sticky-atc { display: none; }
+tps-mobile-sticky-atc [data-sticky-price] { display: none; }
 @media (max-width: 767px) {
   tps-mobile-sticky-atc:not([hidden]) {
     display: block;
