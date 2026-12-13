@@ -42,4 +42,5 @@ tps-mobile-sticky-atc { display: none; }
   .section-main-product:has(tps-mobile-sticky-atc) .sticky-atc { display: none; }
   body:has(.drawer[open]) tps-mobile-sticky-atc { display: none; }
   body:has(tps-mobile-sticky-atc:not([hidden])) #gorgias-chat-container #chat-button { bottom: calc(var(--tps-mobile-sticky-height, 110px) + 16px) !important; }
+  body:has(tps-mobile-sticky-atc:not([hidden])) [class^="omnisend-form-"][class*="-teaser omnisend-reset-"] { bottom: calc(var(--tps-mobile-sticky-height, 110px) + 12px) !important; }
 }
