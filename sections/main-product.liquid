@@ -731,9 +731,6 @@
                         {{- 'products.variant.no_stock' | t -}}
                       {%- endif -%}
                     </button>
-                    {%- unless product.gift_card? -%}
-                      {% render 'tps-metro-delivery' %}
-                    {%- endunless -%}
                     {% render 'notify-me' %}
                   </div>
 
