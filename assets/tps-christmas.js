@@ -468,11 +468,11 @@
         <button type="button" class="btn btn--primary tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.add : s.soon)}</button></section></div>` : ''}</div></section>`;
       } else {
         html = `${state.gift ? '' : `<h3>${esc(s.cart_heading)}</h3><p class="tps-christmas-cart-intro">${esc(s.cart_copy)}</p>`}${giftSection}
-        ${!state.gift && state.count ? `<button type="button" class="btn tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.gift_add : s.soon)}</button>` : ''}`;
+        ${!state.gift && state.count ? `<div class="tps-christmas-cart__actions"><button type="button" class="btn tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : this.config.ready ? s.gift_add : s.soon)}</button></div>` : ''}`;
       }
       this.ui.innerHTML = `${html}<p class="tps-christmas-status" role="status" aria-live="polite">${esc(this.message || '')}</p>`;
       if (this.mode === 'product') this.updateProductPayments();
-      if (focusKey) Array.from(this.ui.querySelectorAll('[data-focus]')).find((item) => item.dataset.focus === focusKey)?.focus();
+      if (focusKey) Array.from(this.ui.querySelectorAll('[data-focus]')).find((item) => item.dataset.focus === focusKey)?.focus({ preventScroll: this.mode === 'cart' && this.dataset?.drawer === 'true' });
       if (focusedField) this.ui.querySelector(`[data-field="${focusedField}"]${focusedIndex == null ? '' : `[data-index="${focusedIndex}"]`}${focusedField === 'count' ? `[value="${focusedValue}"]` : ''}`)?.focus();
     }
     updateProductPayments() {

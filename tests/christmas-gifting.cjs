@@ -534,3 +534,20 @@ test('Pink Blossom remains available in the paid Blocks and Mat bundle', async (
   await element.add();
   assert.deepEqual(plain(requests.find(request => request.url.endsWith('cart/add.js')).body.items), [{ id: 202, quantity: 1 }, { id: 204, quantity: 1 }]);
 });
+
+test('drawer gift action has a sticky wrapper and colour focus does not scroll the cart', () => {
+  const {element,Selector,context}=harness();
+  let focusOptions;
+  const focused={dataset:{focus:'gift-colour-201'}};
+  element.render=Selector.prototype.render;
+  element.mode='cart'; element.dataset={drawer:'true'};
+  element.cart={currency:'AUD',items:[{variant_id:101,quantity:1}]};
+  element.sets=element.config.sets;
+  element.giftPicker=()=>'<div>Gift choices</div>';
+  element.contains=value=>value===focused;
+  context.document.activeElement=focused;
+  element.ui={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[{dataset:{focus:'gift-colour-201'},focus:options=>{focusOptions=options;}}]};
+  element.render();
+  assert.match(element.ui.innerHTML,/<div class="tps-christmas-cart__actions"><button[^>]*data-action="add"/);
+  assert.deepEqual(plain(focusOptions),{preventScroll:true});
+});
