@@ -1,3 +1,16 @@
+:is(#main-nav, #proxy-nav, .mobile-navigation-drawer) .menu-promotion__image {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f8f6f2;
+}
+:is(#main-nav, #proxy-nav, .mobile-navigation-drawer) .menu-promotion__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
 @media (min-width: 768px) {
   #main-nav .tps-mega-panel {
     max-height: calc(100dvh - var(--theme-header-height, 180px) - 20px);
@@ -36,10 +49,6 @@
   #main-nav .tps-mega-panel .navigation__column:not(.navigation__column--promotion) > .navigation__link:first-child,
   #main-nav .tps-mega-panel .navigation__column-title { font-weight: 500; color: #171717; }
   #main-nav .tps-mega-panel .navigation__link:hover { text-decoration: underline; text-underline-offset: 4px; }
-  #main-nav .tps-mega-panel .menu-promotion__image { aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: #f8f6f2; }
-  #main-nav .tps-mega-panel .menu-promotion__image .rimage-outer-wrapper,
-  #main-nav .tps-mega-panel .menu-promotion__image .rimage-wrapper { width: 100%; height: 100%; max-width: none !important; padding-top: 0 !important; }
-  #main-nav .tps-mega-panel .menu-promotion__image img { width: 100%; height: 100%; object-fit: cover; }
   #main-nav .tps-mega-panel .menu-promotion__text { margin-top: 12px; font-size: 14px; line-height: 1.45; text-align: start; }
   #main-nav .tps-mega-panel .menu-promotion__link:hover .menu-promotion__text { text-decoration: underline; text-underline-offset: 4px; }
 }

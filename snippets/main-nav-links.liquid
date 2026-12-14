@@ -179,7 +179,7 @@
                               <a class="menu-promotion__link" href="{{ block.settings.link_url }}">
                             {%- endif -%}
                             <div class="menu-promotion__image">
-                              {%- render 'image' with block.settings.image, size_cols_desktop: 4, loading: 'manual' -%}
+                              {%- render 'image' with block.settings.image, size_cols_desktop: 4, custom_aspect_ratio: 1, loading: 'manual' -%}
                             </div>
                             {%- if block.settings.title != blank -%}
                               <div class="menu-promotion__text">{{ block.settings.title | escape }}</div>
@@ -201,7 +201,7 @@
                               <a class="menu-promotion__link" href="{{ block.settings.link_url }}">
                             {%- endif -%}
                             <div class="menu-promotion__image">
-                              {%- render 'image' with block.settings.image, size_cols_desktop: 4, loading: 'manual' -%}
+                              {%- render 'image' with block.settings.image, size_cols_desktop: 4, custom_aspect_ratio: 1, loading: 'manual' -%}
                             </div>
                             {%- if block.settings.title != blank -%}
                               <div class="menu-promotion__text">{{ block.settings.title | escape }}</div>
