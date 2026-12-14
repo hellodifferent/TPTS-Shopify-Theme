@@ -273,6 +273,7 @@ tps-christmas-selector .tps-christmas-gift-choice[aria-pressed="true"] { backgro
 .tps-christmas-cart .tps-christmas-gift-choices { margin-top: 0; }
 tps-christmas-selector.tps-christmas-cart .tps-christmas-product-gift .tps-christmas-gift-choice { width: 100%; border: 0; border-radius: 0; background: transparent; }
 .tps-christmas-cart .tps-christmas-product-gift .tps-christmas-gift-colours { margin: 0; padding: 0 8px 8px 58px; }
+.tps-christmas-cart .tps-christmas-product-gift .tps-christmas-gift-colours p { margin: 0; }
 @media (max-width: 767px) {
  .tps-christmas-cart .tps-christmas-product-gift .tps-christmas-gift-colours { padding-left: 8px; }
 }
