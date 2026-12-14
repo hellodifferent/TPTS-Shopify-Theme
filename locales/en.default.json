@@ -815,6 +815,7 @@
     "mat_bundle_add": "Add the bundle"
   },
   "tps_mobile_sticky": {
+    "cart_metro_heading_html": "Order by <strong>17 Dec</strong> for metro Christmas delivery*",
     "metro_today_html": "Order by <strong>17 Dec</strong> for Christmas delivery*",
     "metro_early_html": "Order by <strong>17 Dec</strong> for Christmas delivery*",
     "metro_early_areas": "*Metro areas only. WA, NT, TAS & FNQ: order by 14 Dec. Delivery isn’t guaranteed.",

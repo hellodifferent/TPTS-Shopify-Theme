@@ -7,3 +7,5 @@ tps-metro-delivery { display: block; margin-top: 7px; }
 .tps-metro-delivery--summary { margin-top: 0; }
 .tps-metro-delivery--summary .tps-metro-delivery__button { text-align: left; font-size: 12px; }
 .tps-metro-delivery--summary .tps-metro-delivery__lead { color: #8d0a07; font-size: 13px; margin-bottom: 5px; }
+.tps-christmas-delivery--cart .tps-metro-delivery__lead { margin-bottom: 0; }
+.tps-metro-delivery--areas { margin-bottom: 12px; }

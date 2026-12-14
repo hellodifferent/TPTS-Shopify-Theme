@@ -31,10 +31,15 @@
       <details class="tps-christmas-delivery__dropdown{% if placement == 'cart' %} tps-christmas-delivery__cart-dropdown{% endif %}">
         <summary>
           {%- assign conversational = false -%}
+          {%- assign metro_mode = '' -%}
           {%- if placement == 'product' -%}{%- assign conversational = true -%}{%- endif -%}
-          {% render 'tps-metro-delivery', summary_only: true, conversational: conversational %}
+          {%- if placement == 'cart' -%}{%- assign metro_mode = 'cart_heading' -%}{%- endif -%}
+          {% render 'tps-metro-delivery', summary_only: true, conversational: conversational, mode: metro_mode %}
         </summary>
         <div class="tps-christmas-delivery__content"{% if placement == 'cart' %} tabindex="0" role="region" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}"{% endif %}>
+          {%- if placement == 'cart' -%}
+            {% render 'tps-metro-delivery', summary_only: true, mode: 'areas' %}
+          {%- endif -%}
           <p class="tps-christmas-delivery__intro">{{ 'tps_christmas_delivery.product_intro' | t }}</p>
           {{ order_dates }}
           {{ carrier_details }}

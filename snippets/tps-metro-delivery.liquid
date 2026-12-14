@@ -2,6 +2,7 @@
   Shared metro order-by note for the sticky purchase bar and delivery dropdowns.
   @param {boolean} [summary_only] - Render non-interactive text inside a delivery summary.
   @param {boolean} [conversational] - Use fuller product-page area guidance.
+  @param {string} [mode] - cart_heading for compact cart text, or areas for qualifications only.
 {% enddoc %}
 {%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
   {%- liquid
@@ -27,16 +28,22 @@
   -%}
   {%- capture messages -%}
       <span data-metro-state="early"{% unless metro_state == 'early' %} hidden{% endunless %}>
-        <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_early_html' | t }}</span>
-        <span class="tps-metro-delivery__areas">{{ early_areas_key | t }}</span>
+        {%- unless mode == 'areas' -%}
+          <span class="tps-metro-delivery__lead">{% if mode == 'cart_heading' %}{{ 'tps_mobile_sticky.cart_metro_heading_html' | t }}{% else %}{{ 'tps_mobile_sticky.metro_early_html' | t }}{% endif %}</span>
+        {%- endunless -%}
+        {%- unless mode == 'cart_heading' -%}<span class="tps-metro-delivery__areas">{{ early_areas_key | t }}</span>{%- endunless -%}
       </span>
       <span data-metro-state="today"{% unless metro_state == 'today' %} hidden{% endunless %}>
-        <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_today_html' | t }}</span>
-        <span class="tps-metro-delivery__areas">{{ early_areas_key | t }}</span>
+        {%- unless mode == 'areas' -%}
+          <span class="tps-metro-delivery__lead">{% if mode == 'cart_heading' %}{{ 'tps_mobile_sticky.cart_metro_heading_html' | t }}{% else %}{{ 'tps_mobile_sticky.metro_today_html' | t }}{% endif %}</span>
+        {%- endunless -%}
+        {%- unless mode == 'cart_heading' -%}<span class="tps-metro-delivery__areas">{{ early_areas_key | t }}</span>{%- endunless -%}
       </span>
       <span data-metro-state="later"{% unless metro_state == 'later' %} hidden{% endunless %}>
-        <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_later_html' | t }}</span>
-        <span class="tps-metro-delivery__areas">{{ later_areas_key | t }}</span>
+        {%- unless mode == 'areas' -%}
+          <span class="tps-metro-delivery__lead">{% if mode == 'cart_heading' %}{{ 'tps_mobile_sticky.cart_metro_heading_html' | t }}{% else %}{{ 'tps_mobile_sticky.metro_later_html' | t }}{% endif %}</span>
+        {%- endunless -%}
+        {%- unless mode == 'cart_heading' -%}<span class="tps-metro-delivery__areas">{{ later_areas_key | t }}</span>{%- endunless -%}
       </span>
       <span data-metro-state="passed"{% unless metro_state == 'passed' %} hidden{% endunless %}>
         <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_passed' | t }}</span>
@@ -46,7 +53,7 @@
     {{ 'tps-metro-delivery.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'tps-metro-delivery.js' | asset_url }}" defer></script>
   {%- endunless -%}
-  <tps-metro-delivery class="not-in-quickbuy{% if summary_only %} tps-metro-delivery--summary{% endif %}">
+  <tps-metro-delivery class="not-in-quickbuy{% if summary_only %} tps-metro-delivery--summary{% endif %}{% if mode == 'areas' %} tps-metro-delivery--areas{% endif %}">
     {%- if summary_only -%}
       <span class="tps-metro-delivery__button">{{ messages }}</span>
     {%- else -%}
