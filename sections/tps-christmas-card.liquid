@@ -16,29 +16,40 @@
     {% if promo %}
       <h2 class="tps-card-offer">{{ 'products.christmas_card.heading' | t }}</h2>
       <p>{{ 'products.christmas_card.intro' | t }}</p>
+      {% assign card_prices = '' %}
+      <ul class="tps-card-offers">
+        {% for variant in product.variants %}
+          {% liquid
+            case variant.price
+              when 6000
+                assign pay = 5000
+              when 12000
+                assign pay = 10000
+              when 22500
+                assign pay = 20000
+              when 33000
+                assign pay = 30000
+              when 55000
+                assign pay = 50000
+              else
+                assign pay = variant.price
+            endcase
+            assign card_prices = card_prices | append: pay | append: ','
+          %}
+          {% if variant.available and pay < variant.price %}
+            {% assign value = variant.price | money_without_trailing_zeros %}
+            {% assign price = pay | money_without_trailing_zeros %}
+            <li>{{ 'products.christmas_card.offer' | t: value: value, price: price }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% assign offer_prices = card_prices | split: ',' %}
     {% endif %}
     {% form 'product', product, class: 'js-product-form' %}
       <fieldset>
         <legend>{{ 'products.christmas_card.value' | t }}</legend>
         <div class="tps-card-choices">
           {% for variant in product.variants %}
-            {% liquid
-              assign pay = variant.price
-              if promo
-                case variant.price
-                  when 6000
-                    assign pay = 5000
-                  when 12000
-                    assign pay = 10000
-                  when 22500
-                    assign pay = 20000
-                  when 33000
-                    assign pay = 30000
-                  when 55000
-                    assign pay = 50000
-                endcase
-              endif
-            %}
             <input class="opt-btn" id="Card-{{ section.id }}-{{ variant.id }}" type="radio" name="id" value="{{ variant.id }}" required {% if variant.id == chosen.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
             <label class="opt-label" for="Card-{{ section.id }}-{{ variant.id }}">
               {{ variant.price | money_without_trailing_zeros }}
@@ -47,6 +58,7 @@
               {% endunless %}
             </label>
             {% if promo and variant.available %}
+              {% assign pay = offer_prices[forloop.index0] | plus: 0 %}
               <span class="tps-card-pay" role="status">
                 {{ 'products.christmas_card.pay' | t }} <strong>{{ pay | money_without_trailing_zeros }}</strong>
                 {% assign face_value = variant.price | money_without_trailing_zeros %}
@@ -72,6 +84,8 @@
   .tps-card-info h1 { font-size: clamp(26px, 2.4vw, 34px); margin: 0 0 16px; }
   .tps-card-info h2 { font-size: 21px; margin: 24px 0 10px; }
   .tps-card-info p { margin: 6px 0; }
+  .tps-card-offers { margin: 12px 0 0; padding-inline-start: 1.3em; list-style: disc; }
+  .tps-card-offers li { margin: 0; line-height: 1.7; }
   .tps-card-info fieldset { margin: 20px 0 16px; padding: 0; border: 0; min-width: 0; }
   .tps-card-info legend { padding: 0; font-weight: 600; }
   .tps-card-info .tps-card-offer { color: #8d0a07; font-size: clamp(18px, 1.6vw, 22px); margin: 0 0 8px; }
