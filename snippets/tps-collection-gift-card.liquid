@@ -12,6 +12,7 @@
     <div>
       <h2 id="GiftBanner-{{ section.id }}">{{ 'products.christmas_card.heading' | t }}</h2>
       <p>{{ 'products.christmas_card.collection_intro' | t }}</p>
+      {% render 'tps-gift-card-offers', card: card %}
       <a class="btn" href="{{ card.url }}">{{ 'products.christmas_card.collection_link' | t }}</a>
     </div>
   </section>

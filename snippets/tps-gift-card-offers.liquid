@@ -1,0 +1,15 @@
+<ul class="tps-card-offers">
+  {% for variant in card.variants %}
+    {% liquid
+      capture pay
+        render 'tps-gift-card-price', value: variant.price
+      endcapture
+      assign pay = pay | plus: 0
+    %}
+    {% if variant.available and pay < variant.price %}
+      {% assign value = variant.price | money_without_trailing_zeros %}
+      {% assign price = pay | money_without_trailing_zeros %}
+      <li>{{ 'products.christmas_card.offer' | t: value: value, price: price }}</li>
+    {% endif %}
+  {% endfor %}
+</ul>

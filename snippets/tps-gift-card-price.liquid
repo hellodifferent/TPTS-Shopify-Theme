@@ -1,0 +1,17 @@
+{%- liquid
+case value
+  when 6000
+    assign pay = 5000
+  when 12000
+    assign pay = 10000
+  when 22500
+    assign pay = 20000
+  when 33000
+    assign pay = 30000
+  when 55000
+    assign pay = 50000
+  else
+    assign pay = value
+endcase
+echo pay
+-%}

@@ -24,34 +24,7 @@
     {% if promo %}
       <h2 class="tps-card-offer">{{ 'products.christmas_card.heading' | t }}</h2>
       <p>{{ 'products.christmas_card.intro' | t }}</p>
-      {% assign card_prices = '' %}
-      <ul class="tps-card-offers">
-        {% for variant in product.variants %}
-          {% liquid
-            case variant.price
-              when 6000
-                assign pay = 5000
-              when 12000
-                assign pay = 10000
-              when 22500
-                assign pay = 20000
-              when 33000
-                assign pay = 30000
-              when 55000
-                assign pay = 50000
-              else
-                assign pay = variant.price
-            endcase
-            assign card_prices = card_prices | append: pay | append: ','
-          %}
-          {% if variant.available and pay < variant.price %}
-            {% assign value = variant.price | money_without_trailing_zeros %}
-            {% assign price = pay | money_without_trailing_zeros %}
-            <li>{{ 'products.christmas_card.offer' | t: value: value, price: price }}</li>
-          {% endif %}
-        {% endfor %}
-      </ul>
-      {% assign offer_prices = card_prices | split: ',' %}
+      {% render 'tps-gift-card-offers', card: product %}
     {% endif %}
     {% form 'product', product, class: 'js-product-form' %}
       <fieldset>
@@ -66,9 +39,9 @@
               {% endunless %}
             </label>
             {% if promo and variant.available %}
-              {% assign pay = offer_prices[forloop.index0] | plus: 0 %}
+              {% capture pay %}{% render 'tps-gift-card-price', value: variant.price %}{% endcapture %}
               <span class="tps-card-pay" role="status">
-                {{ 'products.christmas_card.pay' | t }} {{ pay | money_without_trailing_zeros }}
+                {{ 'products.christmas_card.pay' | t }} {{ pay | plus: 0 | money_without_trailing_zeros }}
                 {% assign face_value = variant.price | money_without_trailing_zeros %}
                 {{ 'products.christmas_card.for_card' | t: value: face_value }}
               </span>
