@@ -97,9 +97,9 @@
   },
   "products": {
     "christmas_card": {
-      "heading": "A little extra playtime, on us! ♡",
+      "heading": "A little extra playtime, on us!",
       "intro": "Not quite sure what to put under the tree? Give them the joy of choosing their own playtime favourites, with a little extra from us this Christmas.",
-      "choose": "Choose your Digital Gift Card amount",
+      "for_card": "for a {{ value }} gift card.",
       "value": "Gift card value",
       "pay": "You pay",
       "how": "How it works",
