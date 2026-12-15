@@ -9,7 +9,7 @@
 %}
 <product-form class="container tps-card-page">
   {% if product.images.size > 0 %}
-    <div class="tps-card-gallery">
+    <div class="tps-card-gallery" role="region" aria-label="{{ product.title | escape }}" tabindex="0">
       {% for photo in product.images %}
         {% if forloop.first %}
           {{ photo | image_url: width: 1400 | image_tag: class: 'tps-card-photo', widths: '420,640,900,1100,1400', sizes: '(max-width: 767px) 90vw, 48vw', fetchpriority: 'high' }}
@@ -79,7 +79,21 @@
   .tps-card-choices :checked + label + .tps-card-pay { display: block; }
   .tps-card-info .btn { width: 100%; }
   @media (max-width: 767px) {
-    .tps-card-page { grid-template-columns: 1fr; gap: 20px; margin: 20px auto 40px; }
+    .tps-card-page { grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 20px auto 40px; }
+    .tps-card-gallery {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+    .tps-card-photo {
+      flex: 0 0 100%;
+      min-width: 0;
+      max-height: 48svh;
+      object-fit: contain;
+      scroll-snap-align: start;
+    }
     .tps-card-choices .opt-label { font-size: 13px; }
   }
 {% endstylesheet %}
