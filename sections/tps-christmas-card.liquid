@@ -91,6 +91,7 @@
   .tps-card-info .tps-card-offer { color: #8d0a07; font-size: clamp(18px, 1.6vw, 22px); margin: 0 0 8px; }
   .tps-card-choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px clamp(4px, 1vw, 10px); margin-top: 10px; position: relative; }
   .tps-card-choices .opt-label { min-width: 0; min-height: 44px; padding: 8px 0; margin: 0; }
+  .tps-card-choices .opt-btn:checked + .opt-label { border-color: #8d0a07; box-shadow: 0 0 0 1px #8d0a07; }
   .tps-card-choices :disabled + label { opacity: .5; text-decoration: line-through; cursor: default; }
   .tps-card-pay { display: none; order: 1; grid-column: 1 / -1; }
   .tps-card-choices :checked + label + .tps-card-pay { display: block; }

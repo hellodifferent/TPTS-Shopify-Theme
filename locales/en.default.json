@@ -100,7 +100,7 @@
       "offer": "Buy a {{ value }} Gift Card for {{ price }}",
       "heading": "A little extra playtime, on us!",
       "intro": "Not quite sure what to put under the tree? Give them the joy of choosing their own playtime favourites, with a little extra from us this Christmas.",
-      "for_card": "for a {{ value }} gift card.",
+      "for_card": "for a {{ value }} gift card",
       "value": "Gift card value",
       "pay": "You pay",
       "how": "How it works",
