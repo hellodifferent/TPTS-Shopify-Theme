@@ -1,0 +1,91 @@
+{% liquid
+  assign now_ts = 'now' | date: '%s' | plus: 0
+  assign end_ts = '2026-12-26T00:00:00+11:00' | date: '%s' | plus: 0
+  assign promo = false
+  if product.id == 10754910453941 and cart.currency.iso_code == 'AUD' and now_ts < end_ts
+    assign promo = true
+  endif
+  assign chosen = product.selected_or_first_available_variant
+%}
+<product-form class="container tps-card-page">
+  {% if product.featured_image %}
+    {{ product.featured_image | image_url: width: 1400 | image_tag: class: 'tps-card-photo', widths: '420,640,900,1100,1400', sizes: '(max-width: 767px) 90vw, 48vw', fetchpriority: 'high' }}
+  {% endif %}
+  <div class="tps-card-info">
+    {% if promo %}
+      <img src="{{ 'tps-christmas-wreath-bow.svg' | asset_url }}" width="112" height="40" alt="">
+      <p>{{ product.title | escape }}</p>
+      <h1>{{ 'products.christmas_card.heading' | t }}</h1>
+      <p>{{ 'products.christmas_card.intro' | t }}</p>
+    {% else %}
+      <h1>{{ product.title | escape }}</h1>
+    {% endif %}
+    {% form 'product', product, class: 'js-product-form' %}
+      <fieldset>
+        <legend>{{ 'products.christmas_card.choose' | t }}</legend>
+        {% if promo %}
+          <div class="tps-card-head"><span>{{ 'products.christmas_card.value' | t }}</span><span>{{ 'products.christmas_card.pay' | t }}</span></div>
+        {% endif %}
+        {% for variant in product.variants %}
+          {% liquid
+            assign pay = variant.price
+            if promo
+              case variant.price
+                when 6000
+                  assign pay = 5000
+                when 12000
+                  assign pay = 10000
+                when 22500
+                  assign pay = 20000
+                when 33000
+                  assign pay = 30000
+                when 55000
+                  assign pay = 50000
+              endcase
+            endif
+          %}
+          <label>
+            <input type="radio" name="id" value="{{ variant.id }}" required {% if variant.id == chosen.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+            <span>{{ variant.price | money_without_trailing_zeros }}</span>
+            {% unless variant.available %}
+              <span>{{ 'products.product.sold_out' | t }}</span>
+            {% elsif promo %}
+              <strong>{{ pay | money_without_trailing_zeros }}</strong>
+            {% endunless %}
+          </label>
+        {% endfor %}
+      </fieldset>
+      <div class="js-form-error" role="alert" hidden></div>
+      <button class="btn btn--large add-to-cart" type="submit" name="add" {% unless product.available %}disabled{% endunless %}>{{ 'products.product.add_to_cart' | t }}</button>
+    {% endform %}
+    <h2>{{ 'products.christmas_card.how' | t }}</h2>
+    {% if promo %}<p>{{ 'products.christmas_card.automatic' | t }}</p>{% endif %}
+    <p>{{ 'products.christmas_card.delivery' | t }}</p>
+    {% if promo %}<small>{{ 'products.christmas_card.expiry' | t }}</small>{% endif %}
+  </div>
+</product-form>
+{% stylesheet %}
+  .tps-card-page { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; max-width: 1240px; margin: 48px auto 72px; align-items: start; }
+  .tps-card-photo { width: 100%; height: auto; border-radius: 6px; }
+  .tps-card-info:only-child { grid-column: 1 / -1; max-width: 540px; margin: auto; }
+  .tps-card-info h1 { color: #8d0a07; font-size: clamp(28px, 3vw, 42px); margin: 10px 0 16px; }
+  .tps-card-info h2 { font-size: 21px; margin: 24px 0 10px; }
+  .tps-card-info p { margin: 6px 0; }
+  .tps-card-info fieldset { margin: 20px 0 16px; padding: 0; border: 0; min-width: 0; }
+  .tps-card-info legend { padding: 0; font-weight: 600; }
+  .tps-card-head { display: flex; justify-content: space-between; padding: 8px 14px 0; font-size: 12px; }
+  .tps-card-info label { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid #e1ddd6; border-radius: 4px; margin: 6px 0 0; cursor: pointer; }
+  .tps-card-info input { margin: 0; accent-color: #8d0a07; }
+  .tps-card-info label:has(:checked) { background: #fffaf6; border-color: #b99d82; }
+  .tps-card-info label span:first-of-type { flex: 1; }
+  .tps-card-info label strong { color: #8d0a07; }
+  .tps-card-info .btn { width: 100%; }
+  @media (max-width: 767px) {
+    .tps-card-page { grid-template-columns: 1fr; gap: 20px; margin: 20px auto 40px; }
+    .tps-card-photo { max-height: 30vh; object-fit: contain; }
+    .tps-card-info > img { display: none; }
+  }
+{% endstylesheet %}
+{% schema %}
+{"name":"Christmas gift card","settings":[]}
+{% endschema %}

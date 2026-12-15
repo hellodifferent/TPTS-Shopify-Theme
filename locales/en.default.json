@@ -96,6 +96,17 @@
     "view_details": "View details"
   },
   "products": {
+    "christmas_card": {
+      "heading": "A little extra playtime, on us! ♡",
+      "intro": "Not quite sure what to put under the tree? Give them the joy of choosing their own playtime favourites, with a little extra from us this Christmas.",
+      "choose": "Choose your Digital Gift Card amount",
+      "value": "Gift card value",
+      "pay": "You pay",
+      "how": "How it works",
+      "automatic": "Choose your amount and add it to your cart. Your discount applies automatically at checkout.",
+      "delivery": "We’ll email your Digital Gift Card straight to your inbox, ready to forward or print for someone special.",
+      "expiry": "Offer ends 25 December 2026 at 11:59pm AEDT."
+    },
     "product": {
       "add_to_cart": "Add to cart",
       "added_to_cart_with_link_html": "Added to your <a href=\"{{ cart_url }}\">Cart</a>",
