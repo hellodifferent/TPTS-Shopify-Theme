@@ -60,7 +60,7 @@
             {% if promo and variant.available %}
               {% assign pay = offer_prices[forloop.index0] | plus: 0 %}
               <span class="tps-card-pay" role="status">
-                {{ 'products.christmas_card.pay' | t }} <strong>{{ pay | money_without_trailing_zeros }}</strong>
+                {{ 'products.christmas_card.pay' | t }} {{ pay | money_without_trailing_zeros }}
                 {% assign face_value = variant.price | money_without_trailing_zeros %}
                 {{ 'products.christmas_card.for_card' | t: value: face_value }}
               </span>
