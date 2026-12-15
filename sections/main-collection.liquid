@@ -349,12 +349,6 @@
             -%}
           </playtime-favourites>
         {% endif %}
-        {% if section.settings.show_christmas_card %}
-          {% render 'tps-collection-gift-card', section: section %}
-        {% endif %}
-        {%- if section.settings.enable_small_collection_discovery and collection.products.size < 6 -%}
-          {%- render 'tps-collection-discovery', collection: collection, section: section -%}
-        {%- endif -%}
       </div>
     </filter-container>
   </div>
@@ -368,6 +362,17 @@
   </div>
 
   <div class="container pagination-row" data-ajax-container>{% render 'pagination-control', paginate: paginate %}</div>
+
+  <div class="container{% if settings.use_fullwidth_layout %} container--no-max{% endif %}" data-ajax-container>
+    <div class="playtime-favourites tps-collection-cards">
+      {% if section.settings.show_christmas_card %}
+        {% render 'tps-collection-gift-card', section: section %}
+      {% endif %}
+      {%- if section.settings.enable_small_collection_discovery and collection.products.size < 6 -%}
+        {%- render 'tps-collection-discovery', collection: collection, section: section -%}
+      {%- endif -%}
+    </div>
+  </div>
 
   {% endpaginate %}
 
