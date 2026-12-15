@@ -30,7 +30,7 @@
     {%- endif -%}
     <div data-state-visual>
       {%- if collection_actions -%}
-        {%- render 'tps-play-mat-card-badge', product: sibling -%}
+        {%- render 'tps-new-arrival-badge', product: sibling -%}
       {%- endif -%}
       {%- if sibling.featured_media.media_type == 'video' -%}
         {% render 'tps-card-video', media: sibling.featured_media, aspect_ratio: 1, columns: 4 %}

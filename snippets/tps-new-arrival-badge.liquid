@@ -1,0 +1,14 @@
+{% doc %}
+  @param {product} product - Product displayed on the page or selected on the card.
+  @param {boolean} [above_title] - Use the product title badge instead of the collection overlay.
+{% enddoc %}
+{%- case product.handle -%}
+  {%- when 'play-mat-white', 'play-mat-soft-blue', 'foam-boucle-ball-pit-beige',
+    'boucle-ball-pit-beige-200-balls-cloud-mix', 'boucle-ball-pit-beige-200-balls-ocean-mix',
+    'boucle-ball-pit-beige-200-balls-pink-blossom-mix' -%}
+    {%- if above_title -%}
+      <span class="tps-product-edition tps-product-edition--new-arrival">{{ 'tps_product_badges.new_arrival' | t }}</span>
+    {%- elsif request.page_type == 'collection' -%}
+      <span class="tps-collection-new-arrival">{{ 'tps_product_badges.new_arrival' | t }}</span>
+    {%- endif -%}
+{%- endcase -%}
