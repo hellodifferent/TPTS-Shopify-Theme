@@ -97,6 +97,8 @@
   },
   "products": {
     "christmas_card": {
+      "collection_intro": "Give them the joy of choosing their own playtime favourites. This Christmas, our Digital Gift Cards start at $50 for $60 to spend, with up to $50 extra on us.",
+      "collection_link": "Shop Christmas Gift Cards",
       "offer": "Buy a {{ value }} Gift Card for {{ price }}",
       "heading": "A little extra playtime, on us!",
       "intro": "Not quite sure what to put under the tree? Give them the joy of choosing their own playtime favourites, with a little extra from us this Christmas.",

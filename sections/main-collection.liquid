@@ -349,6 +349,9 @@
             -%}
           </playtime-favourites>
         {% endif %}
+        {% if section.settings.show_christmas_card %}
+          {% render 'tps-collection-gift-card', section: section %}
+        {% endif %}
         {%- if section.settings.enable_small_collection_discovery and collection.products.size < 6 -%}
           {%- render 'tps-collection-discovery', collection: collection, section: section -%}
         {%- endif -%}
@@ -410,6 +413,23 @@
       "id": "empty_collection",
       "label": "Empty collection recommendations",
       "info": "Shows up to 12 products when no products match. Uses New Arrivals when left blank."
+    },
+    {
+      "type": "header",
+      "content": "Christmas gift card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_christmas_card",
+      "label": "Show gift card promotion",
+      "default": true,
+      "info": "Shown in AUD until the Christmas offer ends on 25 December 2026."
+    },
+    {
+      "type": "image_picker",
+      "id": "gift_card_graphic",
+      "label": "Gift card graphic",
+      "info": "Defaults to the landscape image from the Christmas gift card product."
     },
     {
       "type": "header",

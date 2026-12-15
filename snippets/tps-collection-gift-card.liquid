@@ -1,0 +1,18 @@
+{% liquid
+  assign now_ts = 'now' | date: '%s' | plus: 0
+  assign end_ts = '2026-12-26T00:00:00+11:00' | date: '%s' | plus: 0
+  if cart.currency.iso_code == 'AUD' and now_ts < end_ts
+    assign card = all_products['the-playtime-store-christmas-gift-card']
+    assign graphic = section.settings.gift_card_graphic | default: card.images[1] | default: card.featured_image
+  endif
+%}
+{% if card.available and graphic != blank %}
+  <section class="tps-gift-banner" aria-labelledby="GiftBanner-{{ section.id }}">
+    {{ graphic | image_url: width: 960 | image_tag: widths: '280,420,560,720,960', sizes: '(max-width: 767px) 70vw, 360px', loading: 'lazy', alt: card.title }}
+    <div>
+      <h2 id="GiftBanner-{{ section.id }}">{{ 'products.christmas_card.heading' | t }}</h2>
+      <p>{{ 'products.christmas_card.collection_intro' | t }}</p>
+      <a class="btn" href="{{ card.url }}">{{ 'products.christmas_card.collection_link' | t }}</a>
+    </div>
+  </section>
+{% endif %}
