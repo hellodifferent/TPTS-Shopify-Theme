@@ -8,7 +8,7 @@
 %}
 {% if card.available and graphic != blank %}
   <section class="tps-gift-banner" aria-labelledby="GiftBanner-{{ section.id }}">
-    {{ graphic | image_url: width: 960 | image_tag: widths: '280,420,560,720,960', sizes: '(max-width: 767px) 70vw, 360px', loading: 'lazy', alt: card.title }}
+    {{ graphic | image_url: width: 960 | image_tag: widths: '320,440,640,880,960', sizes: '(max-width: 767px) min(85vw, 320px), 440px', loading: 'lazy', alt: card.title }}
     <div>
       <h2 id="GiftBanner-{{ section.id }}">{{ 'products.christmas_card.heading' | t }}</h2>
       <p>{{ 'products.christmas_card.collection_intro' | t }}</p>

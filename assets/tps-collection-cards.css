@@ -131,13 +131,13 @@
 
 .tps-gift-banner {
   display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 440px);
+  grid-template-columns: minmax(0, 440px) minmax(0, 440px);
   justify-content: center;
   align-items: center;
   gap: clamp(32px, 5vw, 80px);
   margin: clamp(32px, 4vw, 56px) 0 24px;
   padding: clamp(28px, 3vw, 48px);
-  background: #fffaf6;
+  background: #fff8f8;
   border-radius: 6px;
 }
 .tps-gift-banner img { display: block; width: 100%; height: auto; border: 1px solid #e1d5cc; border-radius: 5px; }
@@ -149,7 +149,7 @@
 .tps-gift-banner .btn:hover { background: #740806; border-color: #740806; }
 @media (max-width: 767px) {
   .tps-gift-banner { grid-template-columns: minmax(0, 440px); text-align: center; gap: 20px; padding: 24px 16px 28px; }
-  .tps-gift-banner img { width: min(85%, 260px); margin: auto; }
+  .tps-gift-banner img { width: min(100%, 320px); margin: auto; }
   .tps-gift-banner .tps-card-offers { margin-inline: auto; }
   .tps-gift-banner .btn { padding-inline: 14px; white-space: normal; }
 }
