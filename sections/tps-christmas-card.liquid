@@ -8,8 +8,16 @@
   assign chosen = product.selected_or_first_available_variant
 %}
 <product-form class="container tps-card-page">
-  {% if product.featured_image %}
-    {{ product.featured_image | image_url: width: 1400 | image_tag: class: 'tps-card-photo', widths: '420,640,900,1100,1400', sizes: '(max-width: 767px) 90vw, 48vw', fetchpriority: 'high' }}
+  {% if product.images.size > 0 %}
+    <div class="tps-card-gallery">
+      {% for photo in product.images %}
+        {% if forloop.first %}
+          {{ photo | image_url: width: 1400 | image_tag: class: 'tps-card-photo', widths: '420,640,900,1100,1400', sizes: '(max-width: 767px) 90vw, 48vw', fetchpriority: 'high' }}
+        {% else %}
+          {{ photo | image_url: width: 1400 | image_tag: class: 'tps-card-photo', widths: '420,640,900,1100,1400', sizes: '(max-width: 767px) 90vw, 48vw', loading: 'lazy' }}
+        {% endif %}
+      {% endfor %}
+    </div>
   {% endif %}
   <div class="tps-card-info">
     <h1 class="product-title">{{ product.title | escape }}</h1>
@@ -79,6 +87,7 @@
 </product-form>
 {% stylesheet %}
   .tps-card-page { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; max-width: 1240px; margin: 48px auto 72px; align-items: start; }
+  .tps-card-gallery { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 12px; }
   .tps-card-photo { width: 100%; height: auto; border-radius: 6px; }
   .tps-card-info:only-child { grid-column: 1 / -1; max-width: 540px; margin: auto; }
   .tps-card-info h1 { font-size: clamp(26px, 2.4vw, 34px); margin: 0 0 16px; }
@@ -98,7 +107,6 @@
   .tps-card-info .btn { width: 100%; }
   @media (max-width: 767px) {
     .tps-card-page { grid-template-columns: 1fr; gap: 20px; margin: 20px auto 40px; }
-    .tps-card-photo { max-height: 30vh; object-fit: contain; }
     .tps-card-choices .opt-label { font-size: 13px; }
   }
 {% endstylesheet %}
