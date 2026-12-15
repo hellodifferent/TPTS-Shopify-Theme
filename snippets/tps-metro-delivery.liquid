@@ -46,7 +46,7 @@
         {%- unless mode == 'cart_heading' -%}<span class="tps-metro-delivery__areas">{{ later_areas_key | t }}</span>{%- endunless -%}
       </span>
       <span data-metro-state="passed"{% unless metro_state == 'passed' %} hidden{% endunless %}>
-        <span class="tps-metro-delivery__lead">{{ 'tps_mobile_sticky.metro_passed' | t }}</span>
+        <span class="tps-metro-delivery__lead">{% if summary_only %}{{ 'tps_mobile_sticky.metro_passed' | t }}{% else %}{{ 'tps_mobile_sticky.delivery_details' | t }}{% endif %}</span>
       </span>
   {%- endcapture -%}
   {%- unless summary_only -%}

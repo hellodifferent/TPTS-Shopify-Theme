@@ -11,7 +11,7 @@
     <span data-sticky-label>{% if current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.variant.no_stock' | t }}{% endif %}</span>
     <span data-sticky-price></span>
   </button>
-  {% render 'tps-metro-delivery' %}
+  {% render 'tps-metro-delivery', mode: 'cart_heading' %}
   <script type="application/json" data-sticky-variants>{
     {%- for variant in product.variants -%}
       "{{ variant.id }}": {{ variant.price }}{% unless forloop.last %},{% endunless %}
