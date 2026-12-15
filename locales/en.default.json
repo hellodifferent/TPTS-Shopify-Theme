@@ -831,11 +831,11 @@
   },
   "tps_mobile_sticky": {
     "cart_metro_heading_html": "Order by <strong>17 Dec</strong> for metro Christmas delivery*",
-    "metro_today_html": "Order by <strong>17 Dec</strong> for Christmas delivery*",
-    "metro_early_html": "Order by <strong>17 Dec</strong> for Christmas delivery*",
-    "metro_early_areas": "*Metro areas only. WA, NT, TAS & FNQ: order by 14 Dec. Delivery isn’t guaranteed.",
-    "metro_later_html": "Order by <strong>17 Dec</strong> for Christmas delivery*",
-    "metro_later_areas": "*Metro areas only, excluding WA, NT, TAS & FNQ where the cutoff has passed. Delivery isn’t guaranteed.",
+    "metro_today_html": "Order by <strong>17 Dec</strong> for Christmas delivery to most metro areas*",
+    "metro_early_html": "Order by <strong>17 Dec</strong> for Christmas delivery to most metro areas*",
+    "metro_early_areas": "*For WA, NT, TAS & FNQ metro areas, order by 14 Dec. Delivery isn’t guaranteed.",
+    "metro_later_html": "Order by <strong>17 Dec</strong> for Christmas delivery to most metro areas*",
+    "metro_later_areas": "*The cut-off has passed for WA, NT, TAS & FNQ. Delivery isn’t guaranteed.",
     "product_early_areas_html": "*For metro delivery to WA, NT, TAS or FNQ, please place your order by <strong>14 December</strong>. Christmas delivery isn’t guaranteed.",
     "product_later_areas_html": "*The <strong>14 December</strong> order-by date for WA, NT, TAS and FNQ metro areas has now passed. Christmas delivery isn’t guaranteed.",
     "metro_passed": "Christmas delivery is no longer guaranteed. View delivery details."
