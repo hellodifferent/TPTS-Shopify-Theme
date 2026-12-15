@@ -470,6 +470,21 @@ function matBundleHarness(id=501) {
  Object.assign(element,{mode:'mat-bundle',giftId:'',miniIds:['203',''],matProduct:{handle:id===501?'play-mat-white':'play-mat-soft-blue',variants:[{id,price:12000,available:true}]},form:{querySelector:()=>({value:String(id)})}});
  return h;
 }
+test('mat bundle waits for an explicit Blocks colour before offering to add', async () => {
+  for (const id of [501, 502]) {
+    const {element, requests, config} = matBundleHarness(id);
+    config.strings.choose_colour = 'Choose your colour';
+    element.miniIds[0] = '';
+    const html = element.matBundle();
+    assert.match(html, /Choose your colour/);
+    assert.match(html, /\$240\.00/);
+    assert.doesNotMatch(html, /data-action="add"|aria-pressed="true"|Sold out/);
+    await element.add();
+    assert.equal(requests.length, 0);
+    element.miniIds[0] = '201';
+    assert.match(element.matBundle(), /data-action="add"/);
+  }
+});
 test('mat upsell adds one of the current mat and chosen Blocks colour as paid items',async()=>{
  for(const id of [501,502]){
   const {element,requests}=matBundleHarness(id);await element.add();

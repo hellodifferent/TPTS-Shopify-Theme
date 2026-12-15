@@ -81,9 +81,6 @@
       if (this.mode === 'mat-bundle') {
         this.form = this.closest('form');
         this.matProduct = JSON.parse(this.querySelector('[data-mat-bundle-product]').textContent);
-        const choices = this.matBlockChoices();
-        const initial = choices.find(({ product }) => this.colourName(product) === this.colourName(this.matProduct)) || (this.matProduct.handle === 'play-mat-soft-blue' && choices.find(({ product }) => product.handle === 'mini-play-blocks-pastel')) || choices[0];
-        this.miniIds[0] = initial ? String(initial.variant.id) : '';
         document.addEventListener('on:variant:change', (event) => { if (event.detail?.form === this.form) this.render(); }, options);
       }
       this.addEventListener('change', (event) => this.change(event), options);
@@ -246,9 +243,11 @@
       const choices = this.matBlockChoices();
       const selected = choices.find(({ variant }) => String(variant.id) === this.miniIds[0]);
       const mat = this.currentMatVariant();
-      const original = (mat?.price || 0) + (selected?.variant.price || 0);
+      const preview = selected || choices[0];
+      const original = (mat?.price || 0) + (preview?.variant.price || 0);
       const canAdd = !!this.cart && !this.busy && !!mat?.available && !!selected;
-      return `<h3 class="tps-christmas-pdp__heading">${esc(s.mat_bundle_heading)}</h3><p class="tps-christmas-pdp__intro">${esc(s.mat_bundle_copy)}</p><div class="tps-mat-bundle-price"><div class="price"><div class="price__default"><span class="price__current">${esc(this.money(18000))}</span>${original > 18000 ? `<s class="tps-christmas-original">${esc(this.money(original))}</s>` : ''}</div></div><span>${esc(s.mat_bundle_shipping)}</span></div><div class="tps-christmas-product-gift" data-selected="true"><div class="tps-mat-bundle-product">${selected?.product.image ? `<img src="${esc(selected.product.image)}" alt="" width="44" height="48">` : ''}<span>${esc(s.mini_blocks)}</span></div><div class="tps-christmas-gift-colours"><p>${esc(s.colour)} <span>${esc(selected ? this.colourName(selected.product) : s.sold_out)}</span></p><div class="tps-christmas-swatches" role="group" aria-label="${esc(s.mini_blocks)}: ${esc(s.colour)}">${choices.map(({ product, variant }) => `<button type="button" class="tps-christmas-swatch" data-action="mat-block-colour" data-focus="mat-block-${variant.id}" value="${variant.id}" aria-label="${esc(this.colourName(product))}" aria-pressed="${variant.id === selected?.variant.id}">${this.swatch(product)}</button>`).join('')}</div></div></div><button type="button" class="btn btn--primary tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : !mat?.available || !selected ? s.sold_out : s.mat_bundle_add)}</button>`;
+      const action = selected ? `<button type="button" class="btn btn--primary tps-christmas-button" data-action="add"${canAdd ? '' : ' disabled'}>${esc(this.busy ? s.adding : !mat?.available ? s.sold_out : s.mat_bundle_add)}</button>` : '';
+      return `<h3 class="tps-christmas-pdp__heading">${esc(s.mat_bundle_heading)}</h3><p class="tps-christmas-pdp__intro">${esc(s.mat_bundle_copy)}</p><div class="tps-mat-bundle-price"><div class="price"><div class="price__default"><span class="price__current">${esc(this.money(18000))}</span>${original > 18000 ? `<s class="tps-christmas-original">${esc(this.money(original))}</s>` : ''}</div></div><span>${esc(s.mat_bundle_shipping)}</span></div><div class="tps-christmas-product-gift" data-selected="${!!selected}"><div class="tps-mat-bundle-product">${preview?.product.image ? `<img src="${esc(preview.product.image)}" alt="" width="44" height="48">` : ''}<span>${esc(s.mini_blocks)}</span></div><div class="tps-christmas-gift-colours"><p>${selected ? `${esc(s.colour)} <span>${esc(this.colourName(selected.product))}</span>` : esc(choices.length ? s.choose_colour : s.sold_out)}</p><div class="tps-christmas-swatches" role="group" aria-label="${esc(s.mini_blocks)}: ${esc(s.colour)}">${choices.map(({ product, variant }) => `<button type="button" class="tps-christmas-swatch" data-action="mat-block-colour" data-focus="mat-block-${variant.id}" value="${variant.id}" aria-label="${esc(this.colourName(product))}" aria-pressed="${variant.id === selected?.variant.id}">${this.swatch(product)}</button>`).join('')}</div></div></div>${action}`;
     }
     async addMatBundle() {
       const selected = this.matBlockChoices().find(({ variant }) => String(variant.id) === this.miniIds[0]);
