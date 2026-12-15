@@ -254,6 +254,7 @@
       "slide": "Slide"
     },
     "playtime_favourites": {
+      "shop_all": "Shop all",
       "heading": "Meet your next playtime favourite",
       "colours": "Colours for {{ product }}",
       "view_colour": "View {{ colour }}",

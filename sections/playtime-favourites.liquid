@@ -17,6 +17,9 @@
   {{ 'playtime-favourites.css' | asset_url | stylesheet_tag }}
   {{ 'tps-collection-cards.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'playtime-favourites.js' | asset_url }}" defer></script>
+  {%- capture shop_all_button -%}
+    <a class="btn" href="{{ collections['all-products'].url | default: routes.all_products_collection_url }}">{{ 'sections.playtime_favourites.shop_all' | t }}</a>
+  {%- endcapture -%}
   <section class="playtime-favourites pf-featured"{% if section.settings.heading != blank %} aria-labelledby="PlaytimeFavourites-{{ section.id }}"{% endif %} style="--pf-background: {{ section.settings.background }};">
     <div class="container">
       {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.description != blank -%}
@@ -24,6 +27,9 @@
         {%- if section.settings.eyebrow != blank -%}<p class="pf-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
         {%- if section.settings.heading != blank -%}<h2 id="PlaytimeFavourites-{{ section.id }}">{{ section.settings.heading | escape }}</h2>{%- endif -%}
         {%- if section.settings.description != blank -%}<div class="pf-intro rte">{{ section.settings.description }}</div>{%- endif -%}
+        {% if section.settings.shop_all_desktop %}
+          <div class="pf-shop-all desktop-only">{{ shop_all_button }}</div>
+        {% endif %}
       </header>
       {%- endif -%}
       <playtime-favourites class="pf-grid">
@@ -86,6 +92,9 @@
           {%- endif -%}
         {%- endfor -%}
       </playtime-favourites>
+      {% if section.settings.shop_all_mobile %}
+        <div class="pf-shop-all mobile-only">{{ shop_all_button }}</div>
+      {% endif %}
     </div>
   </section>
 {%- endif -%}
@@ -119,6 +128,18 @@
       "id": "description",
       "label": "Description",
       "default": "<p>Find your favourite style. Get ready for everyday adventures.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "shop_all_desktop",
+      "label": "Show Shop all below the description on desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "shop_all_mobile",
+      "label": "Show Shop all below the grid on mobile",
+      "default": false
     },
     {
       "type": "checkbox",
