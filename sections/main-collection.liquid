@@ -365,6 +365,9 @@
 
   <div class="container{% if settings.use_fullwidth_layout %} container--no-max{% endif %}" data-ajax-container>
     <div class="playtime-favourites tps-collection-cards">
+      {% if collection.products.size > 0 %}
+        {% render 'tps-au-shopping', collection: collection %}
+      {% endif %}
       {% if section.settings.show_christmas_card %}
         {% render 'tps-collection-gift-card', section: section %}
       {% endif %}

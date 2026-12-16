@@ -10,6 +10,9 @@
     <div class="tps-nz-unavailable__intro">
       <h1>{{ 'tps_nz_unavailable.catalog_title' | t }}</h1>
       <p>{{ 'tps_nz_unavailable.catalog_message' | t }}</p>
+      {% if request.path contains '/collections/' %}
+        {% render 'tps-au-shopping', empty_results: true %}
+      {% endif %}
     </div>
     {%- if section.settings.nz_alternatives != blank -%}
       <h2>{{ 'templates.404.nz_unavailable.alternatives' | t }}</h2>

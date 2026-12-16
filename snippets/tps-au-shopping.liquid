@@ -1,0 +1,27 @@
+{% doc %}
+  @param {collection} [collection] - A populated collection to check against the AU and NZ catalogue comparison.
+  @param {boolean} [empty_results] - Show alongside NZ empty results regardless of collection.
+{% enddoc %}
+{%- liquid
+  assign storefront_host = request.host | remove_first: 'www.'
+  assign show_au_link = false
+  if localization.country.iso_code == 'NZ' or storefront_host == 'theplaytimestore.co.nz'
+    assign mixed_collections = '1-3-year-old,20-of-collections,25-off-collection,3-5,all,all-but-sale,all-excluding-bundles,all-excluding-bundles-and-clearance,all-products,all-products-excluding-bundles-clearance-pre-order,ball-pits,beige-soft-play,best-sellers,best-sellers-nov-25,bf-sale-25-30-off,black-friday,boucle-range,christmas-bundle-soft-play-sets,christmas-bundle-soft-play-sets-bundle-save-20-copy,coming-soon,coming-soon-archived,developmental-collection,favourites,in-stock,leather,leather-popups,new,new-arrivals,new-limited-edition-collection,on-sale,pastel-soft-play,pink-blossom-soft-play,play-sets,sale,soft-play-all,soft-play-ball-pit-bundles,soft-play-collection,soft-play-for-main-page,soft-play-sets,test,warehouse-clearance,white-soft-play,wooden,wooden-play,wooden-products-for-main-page' | split: ','
+    if empty_results or mixed_collections contains collection.handle
+      assign show_au_link = true
+    endif
+  endif
+-%}
+{% if show_au_link %}
+  <aside class="tps-au-shopping{% if empty_results %} tps-au-shopping--inline{% endif %}">
+    <h2 class="h4">{{ 'tps_nz_unavailable.au_heading' | t }}</h2>
+    <p><a href="https://www.theplaytimestore.com.au/collections/all-products?country=AU">{{ 'tps_nz_unavailable.au_link' | t }}</a> {{ 'tps_nz_unavailable.au_delivery' | t }}</p>
+  </aside>
+{% endif %}
+{% stylesheet %}
+  .tps-au-shopping { margin: 32px auto 0; padding: 24px 18px; background: #f7f5f1; text-align: center; border-radius: 8px; }
+  .tps-au-shopping.tps-au-shopping--inline { max-width: 520px; margin-top: 24px; padding: 20px 0 0; background: transparent; border-radius: 0; border-top: 1px solid #ded8d1; }
+  .tps-au-shopping h2.h4 { font-size: 20px; line-height: 1.3; margin: 0 0 6px; }
+  .tps-au-shopping p { font-size: 14px; line-height: 1.6; margin: 0 auto; }
+  .tps-au-shopping a { color: #6b5140; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+{% endstylesheet %}

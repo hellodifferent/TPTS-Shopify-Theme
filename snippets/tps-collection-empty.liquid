@@ -38,6 +38,7 @@
         <a class="btn btn--primary" href="{{ recovery_collection.url }}">{{ 'sections.collection.empty_view_arrivals' | t }}</a>
       {%- endunless -%}
     {%- endif -%}
+    {% render 'tps-au-shopping', empty_results: true %}
   </div>
   {%- if recovery_collection.products.size > 0 and hide_recovery != true -%}
     <section class="tps-collection-empty__arrivals" aria-label="{{ 'sections.collection.empty_view_arrivals' | t | escape }}">
