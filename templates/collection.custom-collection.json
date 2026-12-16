@@ -12,9 +12,11 @@
     "main": {
       "type": "main-collection",
       "settings": {
+        "enable_ball_pit_navigation": true,
         "show_additional_content": true,
         "additional_content_background": "#f8f6f3",
         "empty_collection": "",
+        "show_christmas_card": true,
         "enable_small_collection_discovery": true,
         "discovery_collection": "",
         "show_title": true,
@@ -22,7 +24,7 @@
         "heading_image_height": "medium",
         "overlay_style": "shadow",
         "coll_desc_pos": "above",
-        "coll_num_per_page_int": 32,
+        "coll_num_per_page_int": 50,
         "grid": 4,
         "show_vendor": false,
         "show_total": true,
