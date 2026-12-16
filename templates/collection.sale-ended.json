@@ -1,0 +1,106 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "blocks": {
+        "title": {
+          "type": "heading",
+          "settings": {
+            "title": "Oops, this sale has ended!",
+            "use_h1": true
+          }
+        },
+        "intro": {
+          "type": "text",
+          "settings": {
+            "text": "<p>You can still shop our full range of soft play sets, ball pits and more, or discover a few of our playtime favourites below.</p>",
+            "enlarge_text": false
+          }
+        },
+        "shop": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop all",
+            "button_link": "shopify://collections/all-products",
+            "button_style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "intro",
+        "shop"
+      ],
+      "settings": {
+        "height": "small",
+        "text_alignment": "center",
+        "full_width": false,
+        "color_scheme": "default",
+        "custom_vertical_padding": true,
+        "padding_top": 64,
+        "padding_bottom": 48
+      }
+    },
+    "favourites": {
+      "type": "playtime-favourites",
+      "blocks": {
+        "blocks": {
+          "type": "product",
+          "settings": {
+            "product": "mini-play-blocks-pink-blossom",
+            "title": "Mini Play Blocks",
+            "description": "Stack, build & play"
+          }
+        },
+        "mini": {
+          "type": "product",
+          "settings": {
+            "product": "explorer",
+            "title": "Explorer",
+            "description": "Climb, crawl, balance & explore"
+          }
+        },
+        "ballpit": {
+          "type": "product",
+          "settings": {
+            "product": "soft-play-ball-pit-beige",
+            "title": "Soft Play Ball Pits",
+            "description": "Their own little happy place"
+          }
+        },
+        "product_67FYML": {
+          "type": "product",
+          "settings": {
+            "product": "wave-climb-white",
+            "title": "Wave & Climb",
+            "description": "Inspired by rolling waves"
+          }
+        }
+      },
+      "block_order": [
+        "blocks",
+        "mini",
+        "ballpit",
+        "product_67FYML"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Meet your next playtime favourite",
+        "description": "",
+        "shop_all_desktop": false,
+        "show_price": true,
+        "show_badge": true,
+        "sold_out_label": "Restocking soon",
+        "background": "#fffaf6",
+        "custom_vertical_padding": true,
+        "padding_top": 40,
+        "padding_bottom": 48,
+        "shop_all_mobile": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "favourites"
+  ]
+}
