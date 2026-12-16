@@ -13,9 +13,17 @@
       <h2 class="h3" id="HolidayShipping-{{ section.id }}">Christmas &amp; New Year shipping</h2>
       {% if current_time < christmas_close %}
         <p>We’ll keep dispatching orders right up until midday on Christmas Eve. You’re still very welcome to order, but we can’t guarantee delivery in time for Christmas.</p>
+
+        <h3 class="h5">Christmas order-by dates for Australia</h3>
+        <p>For the best chance of Christmas delivery with Standard Parcel Post, please order by close of business on the date for your area.</p>
+        <dl>
+          <div><dt>Northern Territory</dt><dd>Tuesday 15 December</dd></div>
+          <div><dt>Western Australia</dt><dd>Thursday 17 December</dd></div>
+          <div><dt>All other Australian destinations</dt><dd>Friday 18 December</dd></div>
+        </dl>
       {% endif %}
-      <p>Our online store stays open throughout the holidays. Please allow 24-48 hours for us to pick and pack your order, plus delivery time. Orders placed during a closure will be processed when our team returns.</p>
       <h3 class="h5">Brisbane warehouse hours</h3>
+      <p>Our online store stays open throughout the holidays. Please allow 24-48 hours for us to pick and pack your order, plus delivery time. Orders placed during a closure will be processed when our team returns.</p>
       <dl>
         <div><dt>Thursday 24 December</dt><dd>Closing at midday</dd></div>
         <div><dt>Friday 25 December</dt><dd>Closed</dd></div>
@@ -24,19 +32,6 @@
         <div><dt>Friday 1 January</dt><dd>Closed</dd></div>
       </dl>
       <small>All times are Brisbane time (AEST).</small>
-      {% if current_time < christmas_close %}
-        <details>
-          <summary>Christmas order-by dates for Australia</summary>
-          <p>These are recommended dates for TNT Standard Road Parcels. They allow two business days for packing and an extra two business days for regional and remote deliveries.</p>
-          <dl>
-            <div><dt>WA, NT, Tasmania &amp; Far North Queensland (metro)</dt><dd>14 December</dd></div>
-            <div><dt>All other metro areas</dt><dd>17 December</dd></div>
-            <div><dt>WA, NT, Tasmania &amp; Far North Queensland (regional or remote)</dt><dd>10 December</dd></div>
-            <div><dt>All other regional or remote areas</dt><dd>15 December</dd></div>
-          </dl>
-          <p>TNT’s recommended metro dispatch cut-offs are 16 December for WA, NT, Tasmania and Far North Queensland, and 21 December for all other metro areas. Peak freight volumes may cause delays.</p>
-        </details>
-      {% endif %}
     </section>
   {% endif %}
 </div>
@@ -50,7 +45,7 @@
   .tps-holiday-shipping h2 { color: #8b0b06; margin: 0 0 14px; }
   .tps-holiday-shipping h3 { margin: 24px 0 8px; }
   .tps-holiday-shipping p { margin: 12px 0 0; }
-  .tps-holiday-shipping dl { margin: 0 0 8px; }
+  .tps-holiday-shipping dl { margin: 8px 0; }
   .tps-holiday-shipping dl > div {
     display: flex;
     flex-wrap: wrap;
@@ -61,7 +56,6 @@
   }
   .tps-holiday-shipping dt { flex: 1 1 10em; }
   .tps-holiday-shipping dd { margin: 0; font-weight: 500; }
-  .tps-holiday-shipping summary { margin-top: 18px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 {% endstylesheet %}
 
 {% schema %}
