@@ -1,3 +1,4 @@
+{%- assign footer_policy_links = '' -%}
 {% if section.blocks != blank %}
   <div class="container container--no-max section-footer__row-container">
     <div class="section-footer__row section-footer__row--blocks" data-num-blocks="{{ section.blocks.size }}">
@@ -22,6 +23,13 @@
                     {% if block.settings.menu != blank %}
                       <ul class="section-footer__menu-block__menu" {{ block.shopify_attributes }}>
                         {% for link in linklists[block.settings.menu].links %}
+                          {%- if link.url contains '/policies/terms-of-service' or link.url contains '/policies/privacy-policy' -%}
+                            {%- capture footer_policy_links -%}
+                              {{ footer_policy_links }}
+                              <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+                            {%- endcapture -%}
+                            {%- continue -%}
+                          {%- endif -%}
                           <li>
                               {{- link.title | link_to: link.url -}}
                           </li>
@@ -189,14 +197,23 @@
         {%- assign copyright_year = 'now' | date: '%Y' -%}
         <span class="copy">{{ 'sections.footer.copyright_html' | t: year: copyright_year, shop_url: routes.root_url, shop_name: shop.name }}</span>
 
-        {% if section.settings.show_powered_by %}
-          {{ powered_by_link }}
+        {% if footer_policy_links != blank %}
+          <span class="section-footer__policy-links">{{ footer_policy_links }}</span>
         {% endif %}
 
       </div>
     </div>
   </div>
 </div>
+
+{% stylesheet %}
+  .section-footer__policy-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+  }
+{% endstylesheet %}
 
 {% javascript %}
   customElements.whenDefined('details-disclosure').then(() => {
@@ -251,12 +268,6 @@
       "id": "lower_menu",
       "label": "Lower footer menu",
       "info": "This menu won't show dropdown items"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_powered_by",
-      "label": "Show 'Powered by Shopify'",
-      "default": true
     },
     {
       "type": "header",
