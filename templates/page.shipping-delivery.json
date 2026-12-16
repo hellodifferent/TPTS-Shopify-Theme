@@ -27,6 +27,12 @@
         "padding_bottom": 40
       }
     },
+    "shipping_header": {
+      "type": "tps-shipping-header",
+      "settings": {
+        "show_holiday_notice": true
+      }
+    },
     "main": {
       "type": "main-page",
       "settings": {
@@ -109,12 +115,6 @@
         "custom_vertical_padding": false,
         "padding_top": 40,
         "padding_bottom": 40
-      }
-    },
-    "shipping_header": {
-      "type": "tps-shipping-header",
-      "settings": {
-        "show_holiday_notice": true
       }
     }
   },
