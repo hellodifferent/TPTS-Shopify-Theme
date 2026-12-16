@@ -1,0 +1,127 @@
+{
+  "sections": {
+    "rich_text_ajq9qJ": {
+      "type": "rich-text",
+      "blocks": {
+        "text_AHqRjK": {
+          "type": "text",
+          "settings": {
+            "text": "{{ page.content }}",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "text_AHqRjK"
+      ],
+      "disabled": true,
+      "name": "Rich text",
+      "settings": {
+        "height": "small",
+        "text_alignment": "center",
+        "full_width": false,
+        "color_scheme": "default",
+        "background_color": "",
+        "custom_vertical_padding": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_page_title": false,
+        "full_width": false
+      }
+    },
+    "collection_list_Tyr4Vk": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_JbLkQ6": {
+          "type": "collection",
+          "settings": {
+            "collection": "wooden",
+            "image": "shopify://shop_images/Screenshot_2025-02-11_at_12.12.00.png",
+            "subheading": "",
+            "button_label": ""
+          }
+        },
+        "collection_6Ecnye": {
+          "type": "collection",
+          "settings": {
+            "collection": "ball-pits",
+            "image": "shopify://shop_images/Photo_1-11-2023_3_33_01_AM_2.jpg",
+            "subheading": "",
+            "button_label": ""
+          }
+        },
+        "collection_63LFfm": {
+          "type": "collection",
+          "settings": {
+            "collection": "soft-play-sets",
+            "image": "shopify://shop_images/Photo_3-2-2025_8_49_42_AM_147.jpg",
+            "subheading": "",
+            "button_label": ""
+          }
+        },
+        "collection_XYa6Ut": {
+          "type": "collection",
+          "settings": {
+            "collection": "mini-step-slide",
+            "image": "shopify://shop_images/The_Playtime_Store_-_Toddler-19.jpg",
+            "subheading": "",
+            "button_label": ""
+          }
+        },
+        "collection_3QQB98": {
+          "type": "collection",
+          "settings": {
+            "collection": "boucle-range",
+            "image": "shopify://shop_images/Playtimestore_3976.jpg",
+            "subheading": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_JbLkQ6",
+        "collection_6Ecnye",
+        "collection_63LFfm",
+        "collection_XYa6Ut",
+        "collection_3QQB98"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "title": "Shop By Category",
+        "enable_carousel": true,
+        "grid": 5,
+        "color_scheme": "default",
+        "full_width": true,
+        "coll_grid_image_shape": "square",
+        "coll_grid_image_position": "center center",
+        "coll_thumb_mob_per_row": "2",
+        "coll_grid_show_count": false,
+        "coll_text_position": "below",
+        "coll_text_position_under_mobile": true,
+        "coll_thumb_text_align_x": "center",
+        "coll_thumb_text_align_y": "center",
+        "coll_button_style": "primary",
+        "custom_vertical_padding": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "shipping_header": {
+      "type": "tps-shipping-header",
+      "settings": {
+        "show_holiday_notice": true
+      }
+    }
+  },
+  "order": [
+    "rich_text_ajq9qJ",
+    "shipping_header",
+    "main",
+    "collection_list_Tyr4Vk"
+  ]
+}
