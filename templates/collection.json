@@ -18,7 +18,7 @@
         "heading_image_height": "medium",
         "overlay_style": "shadow",
         "coll_desc_pos": "above",
-        "coll_num_per_page_int": 50,
+        "coll_num_per_page_int": 100,
         "grid": 4,
         "show_vendor": false,
         "show_total": false,
