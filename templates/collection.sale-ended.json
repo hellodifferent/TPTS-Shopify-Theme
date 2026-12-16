@@ -21,7 +21,7 @@
           "type": "button",
           "settings": {
             "button_label": "Shop all",
-            "button_link": "shopify://collections/all-products",
+            "button_link": "shopify://collections/favourites",
             "button_style": "primary"
           }
         }
