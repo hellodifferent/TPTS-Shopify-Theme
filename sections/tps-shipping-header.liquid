@@ -12,16 +12,7 @@
     <section class="tps-holiday-shipping" aria-labelledby="HolidayShipping-{{ section.id }}">
       <h2 class="h3" id="HolidayShipping-{{ section.id }}">Christmas &amp; New Year shipping</h2>
       {% if current_time < christmas_close %}
-        <p>We’ll keep dispatching orders right up until midday on Christmas Eve. You’re still very welcome to order, but we can’t guarantee delivery in time for Christmas.</p>
-
-        <h3 class="h5">Christmas order-by dates for Australia</h3>
-        <p>For the best chance of Christmas delivery, we recommend ordering by the date for your area.</p>
-        <dl>
-          <div><dt>WA, NT, Tasmania &amp; Far North Queensland (metro)</dt><dd>Monday 14 December</dd></div>
-          <div><dt>All other metro areas</dt><dd>By midnight on Thursday 17 December</dd></div>
-          <div><dt>WA, NT, Tasmania &amp; Far North Queensland (regional or remote)</dt><dd>Thursday 10 December</dd></div>
-          <div><dt>All other regional or remote areas</dt><dd>Tuesday 15 December</dd></div>
-        </dl>
+        <p>We’ll keep dispatching orders until midday on Christmas Eve. Our recommended order-by dates have passed, so we can’t guarantee delivery before Christmas.</p>
       {% endif %}
       <h3 class="h5">Brisbane warehouse hours</h3>
       <p>Our online store stays open throughout the holidays. Please allow 24-48 hours for us to pick and pack your order, plus delivery time. Orders placed during a closure will be processed when our team returns.</p>
@@ -67,7 +58,7 @@
       "type": "checkbox",
       "id": "show_holiday_notice",
       "label": "Show Christmas shipping notice",
-      "info": "Christmas dates hide at midday on 24 December 2026. Warehouse hours hide on 2 January 2027, Brisbane time.",
+      "info": "The Christmas delivery update hides at midday on 24 December 2026. Warehouse hours hide on 2 January 2027, Brisbane time.",
       "default": true
     }
   ]
