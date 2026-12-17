@@ -4,7 +4,9 @@
   @param {boolean} [conversational] - Use fuller product-page area guidance.
   @param {string} [mode] - cart_heading for compact cart text, or areas for qualifications only.
 {% enddoc %}
-{%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
+{%- assign delivery_now = 'now' | date: '%s' | plus: 0 -%}
+{%- assign delivery_end = '2026-12-26T00:00:00+11:00' | date: '%s' | plus: 0 -%}
+{%- if delivery_now < delivery_end and settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
   {%- liquid
     assign now_timestamp = 'now' | date: '%s' | plus: 0
     assign today_start = '2026-12-14T00:00:00+11:00' | date: '%s' | plus: 0
