@@ -1,93 +1,32 @@
 {% doc %}
-  Christmas road parcel delivery guidance for Australian customers.
+  Christmas delivery guidance for Australian customers.
   @param {string} placement - Product or cart placement.
 {% enddoc %}
-{%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' -%}
-  {%- if placement == 'cart' -%}
-    {%- capture order_dates -%}
-      <dl class="tps-christmas-delivery__dates tps-christmas-delivery__order-dates">
-        <div><dt>{{ 'tps_christmas_delivery.early_destinations' | t }}</dt><dd>{{ 'tps_christmas_delivery.early_order_date' | t }}</dd></div>
-        <div><dt>{{ 'tps_christmas_delivery.other_destinations' | t }}</dt><dd>{{ 'tps_christmas_delivery.other_order_date' | t }}</dd></div>
-        <div><dt>{{ 'tps_christmas_delivery.early_regional_destinations' | t }}</dt><dd>{{ 'tps_christmas_delivery.early_regional_order_date' | t }}</dd></div>
-        <div><dt>{{ 'tps_christmas_delivery.other_regional_destinations' | t }}</dt><dd>{{ 'tps_christmas_delivery.other_regional_order_date' | t }}</dd></div>
-      </dl>
-      <p>{{ 'tps_christmas_delivery.no_guarantee' | t }}</p>
-    {%- endcapture -%}
-    {%- capture carrier_details -%}
+{%- liquid
+  assign now_ts = 'now' | date: '%s' | plus: 0
+  assign offer_end = '2026-12-26T00:00:00+11:00' | date: '%s' | plus: 0
+-%}
+{%- if settings.tps_christmas_delivery_enabled and localization.country.iso_code == 'AU' and now_ts < offer_end -%}
+  {%- assign update = 'Christmas Delivery Update' -%}
+  {%- capture message -%}<p>We’re still packing and dispatching orders as quickly as possible! Our recommended order-by dates have passed, so we can’t guarantee delivery before Christmas.</p>{%- endcapture -%}
+  <aside class="tps-christmas-delivery tps-christmas-delivery--{{ placement }}" aria-label="{{ update }}">
+    {% if placement == 'product' %}
+      <p class="tps-christmas-delivery__heading"><strong>{{ update }}</strong></p>
+      {{ message }}
+      {% assign card = all_products['the-playtime-store-christmas-gift-card'] %}
+      {% if card.available and cart.currency.iso_code == 'AUD' %}
         <div class="tps-christmas-delivery__content">
-          <p class="tps-christmas-delivery__service">{{ 'tps_christmas_delivery.service' | t }}</p>
-          <p>{{ 'tps_christmas_delivery.dispatch_heading' | t }}</p>
-          <dl class="tps-christmas-delivery__dates">
-            <div><dt>{{ 'tps_christmas_delivery.early_destinations' | t }}</dt><dd>{{ 'tps_christmas_delivery.early_date' | t }}</dd></div>
-            <div><dt>{{ 'tps_christmas_delivery.other_destinations' | t }}</dt><dd>{{ 'tps_christmas_delivery.other_date' | t }}</dd></div>
-          </dl>
-          <p>{{ 'tps_christmas_delivery.packing_note' | t }}</p>
-          <p>{{ 'tps_christmas_delivery.regional_note' | t }}</p>
-          <p>{{ 'tps_christmas_delivery.carrier_note' | t }}</p>
+          <p><strong>Looking for a little extra under the Christmas tree?</strong></p>
+          <p>Our Digital Gift Cards are delivered straight to your inbox. For a limited time, enjoy up to $50 in extra gift card value!</p>
+          <p><a href="{{ card.url }}">Shop Digital Gift Cards <span aria-hidden="true">→</span></a></p>
         </div>
-    {%- endcapture -%}
-  {%- endif -%}
-  {{ 'tps-metro-delivery.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'tps-metro-delivery.js' | asset_url }}" defer></script>
-  <aside class="tps-christmas-delivery tps-christmas-delivery--{{ placement }}" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}">
-    {%- if placement == 'product' -%}
-      {%- liquid
-        assign now_ts = 'now' | date: '%s' | plus: 0
-        assign cutoff = '2026-12-18T00:00:00+11:00' | date: '%s' | plus: 0
-        assign christmas = '2026-12-25T00:00:00+11:00' | date: '%s' | plus: 0
-        assign offer_end = '2026-12-26T00:00:00+11:00' | date: '%s' | plus: 0
-        assign card = all_products['the-playtime-store-christmas-gift-card']
-      -%}
-      <tps-metro-delivery class="tps-metro-delivery--summary">
-        <details class="tps-christmas-delivery__dropdown">
-          <summary>
-            <span class="tps-metro-delivery__button">
-              <span data-metro-state="later"{% if now_ts >= cutoff %} hidden{% endif %}>
-                <span class="tps-metro-delivery__lead">Order by <strong>midnight tonight</strong> for Christmas delivery to most metro areas*</span>
-                <span class="tps-metro-delivery__areas">*Our recommended order-by dates for WA, NT, TAS and FNQ, as well as all regional and remote areas, have now passed.</span>
-              </span>
-              <span data-metro-state="passed"{% if now_ts < cutoff %} hidden{% endif %}>
-                <span class="tps-metro-delivery__lead">Our recommended Christmas order-by dates have passed</span>
-              </span>
-            </span>
-          </summary>
-          <div class="tps-christmas-delivery__content">
-            <p><strong>Recommended Christmas order-by dates</strong></p>
-            <dl class="tps-christmas-delivery__dates tps-christmas-delivery__order-dates">
-              <div><dt>FNQ, NT, TAS &amp; WA metro</dt><dd><s>Mon 14 Dec</s></dd></div>
-              <div><dt>All other metro areas</dt><dd>
-                <span data-metro-state="later"{% if now_ts >= cutoff %} hidden{% endif %}>Midnight, Thu 17 Dec</span>
-                <s data-metro-state="passed"{% if now_ts < cutoff %} hidden{% endif %}>Midnight, Thu 17 Dec</s>
-              </dd></div>
-              <div><dt>FNQ, NT, TAS &amp; WA regional/remote</dt><dd><s>Thu 10 Dec</s></dd></div>
-              <div><dt>All other regional/remote areas</dt><dd><s>Tue 15 Dec</s></dd></div>
-            </dl>
-            <p>These dates are a guide for standard shipping. Please order as early as possible. Christmas delivery can’t be guaranteed.</p>
-            {% if now_ts < christmas %}
-              <p><strong>Last-minute Christmas orders</strong></p>
-              <p>Still hoping for delivery before Christmas? Express shipping may be available depending on your location and the items you’re ordering. <a href="{{ pages['contact-us'].url }}">Get in touch</a> with your postcode and the items you have in mind so we can check your options.</p>
-            {% endif %}
-            {% if now_ts < offer_end and card.available and cart.currency.iso_code == 'AUD' %}
-              <p>Need a gift by email? <a href="{{ card.url }}">Shop Christmas Gift Cards</a> and give up to $50 extra on us.</p>
-            {% endif %}
-          </div>
-        </details>
-      </tps-metro-delivery>
-    {%- else -%}
-      <details class="tps-christmas-delivery__dropdown{% if placement == 'cart' %} tps-christmas-delivery__cart-dropdown{% endif %}">
-        <summary>
-          {% render 'tps-metro-delivery', summary_only: true, mode: 'cart_heading' %}
-        </summary>
-        <div class="tps-christmas-delivery__content"{% if placement == 'cart' %} tabindex="0" role="region" aria-label="{{ 'tps_christmas_delivery.label' | t | escape }}"{% endif %}>
-          {%- if placement == 'cart' -%}
-            {% render 'tps-metro-delivery', summary_only: true, mode: 'areas' %}
-          {%- endif -%}
-          <p class="tps-christmas-delivery__intro">{{ 'tps_christmas_delivery.product_intro' | t }}</p>
-          {{ order_dates }}
-          {{ carrier_details }}
-        </div>
+      {% endif %}
+    {% else %}
+      <details class="tps-christmas-delivery__dropdown tps-christmas-delivery__cart-dropdown">
+        <summary class="tps-christmas-delivery__heading">{{ update }}</summary>
+        <div class="tps-christmas-delivery__content" tabindex="0" role="region" aria-label="{{ update }}">{{ message }}</div>
       </details>
-    {%- endif -%}
+    {% endif %}
   </aside>
 {%- endif -%}
 
@@ -99,17 +38,11 @@
 .tps-christmas-delivery .tps-christmas-delivery__heading { margin-bottom: 5px; color: #8d0a07; font-size: 13px; font-weight: 500; }
 .tps-christmas-delivery__content { padding-top: 12px; }
 .tps-christmas-delivery__content p + p { margin-top: 8px; }
-.tps-christmas-delivery__service { font-weight: 500; }
-.tps-christmas-delivery__dates { margin: 8px 0 12px; }
-.tps-christmas-delivery__dates > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid #e4ddd6; }
-.tps-christmas-delivery__dates dt, .tps-christmas-delivery__dates dd { margin: 0; font-weight: 400; }
-.tps-christmas-delivery__order-dates dd { color: #8d0a07; font-weight: 500; }
 .tps-christmas-delivery__dropdown > summary { display: block; position: relative; padding-right: 24px; cursor: pointer; list-style: none; }
 .tps-christmas-delivery__dropdown > summary::-webkit-details-marker { display: none; }
 .tps-christmas-delivery__dropdown > summary::after { content: '+'; position: absolute; top: 0; right: 0; color: #66635f; font-size: 16px; }
 .tps-christmas-delivery__dropdown[open] > summary::after { content: '-'; }
 .tps-christmas-delivery__dropdown > summary > span { display: block; }
 .tps-christmas-delivery__cart-dropdown > .tps-christmas-delivery__content { max-height: 200px; overflow-y: auto; overscroll-behavior-y: contain; padding-right: 6px; }
-.tps-christmas-delivery--product .tps-christmas-delivery__dates s { color: #66635f; }
 .tps-christmas-delivery--product .tps-christmas-delivery__content a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 {% endstylesheet %}
