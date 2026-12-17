@@ -33,6 +33,7 @@
         },
         "announcement_iKwrN4": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "<strong>Christmas Metro Delivery </strong>🎄 Order by 17 Dec*",
             "link": "",
@@ -67,6 +68,7 @@
         },
         "announcement_i6jPth": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "<strong>Don't Miss Christmas Delivery Cut-Offs ✨</strong>",
             "link": "",
