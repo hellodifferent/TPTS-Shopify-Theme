@@ -750,55 +750,81 @@ body {
   line-height: var(--base-line-height);
 }
 
-.header {
-  padding-top: 16px;
-  text-align: center;
-}
-
-.header__store-name {
-  display: block;
-  margin-bottom: 0.5em;
-  color: rgb(var(--heading-color));
-}
-
-.cc-gift-card {
-  display: flex;
-  flex-direction: column;
+body { margin: 0; padding: 0; background: #fff; }
+.issued-card, .issued-card * { box-sizing: border-box; }
+.issued-card {
+  max-width: 1140px;
+  min-height: 100svh;
+  margin: auto;
+  padding: 48px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(330px, 1fr);
   align-items: center;
-  padding-bottom: 2em;
+  gap: clamp(36px, 6vw, 88px);
+  font: 400 15px/1.55 var(--base-font-family, sans-serif);
+  color: #5e5956;
 }
-
-.gift-card__image {
-  width: 400px;
+.issued-card__art img {
+  display: block;
+  width: 100%;
   height: auto;
+  border-radius: 8px;
+  border: 1px solid #eadbd6;
 }
-
-.gift-card__qr-code {
-  margin: 3em 0 2em;
+.issued-card__details { text-align: center; min-width: 0; }
+.issued-card p { margin: 0; }
+.issued-card h1, .issued-card .issued-card__balance {
+  font: 400 clamp(32px, 3.4vw, 44px)/1.25 Prata, var(--heading-font-family, Georgia), serif;
+  margin: 0 0 10px;
+  color: #221f1c;
+  letter-spacing: normal;
+  text-transform: none;
 }
-
-.gift-card__info {
-  width: 100%;
-  text-align: center;
+.issued-card .issued-card__balance { color: #8d0a07; font-size: 27px; margin-bottom: 4px; }
+.issued-card .issued-card__help { margin-top: 22px; }
+.issued-card__code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 12px;
+  padding: 0 14px;
+  border: 1px solid #e5d9d2;
+  border-radius: 4px;
+  background: #fffaf6;
 }
-
-.gift-card__number {
-  width: 100%;
-  max-width: 16em;
-  padding: 0.5em;
+.issued-card__code input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
   border: 0;
-  background: none;
-  font-size: 1.4em;
-  text-align: center;
+  height: 50px;
+  background: transparent;
+  color: #29231f;
+  font: 500 16px var(--base-font-family, sans-serif);
+  letter-spacing: .04em;
 }
-
-.gift-card__btns > .btn {
-  min-width: 6em;
-  margin: 2em 4px 0;
+.issued-card button { min-height: 44px; color: #653e34; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.issued-card .btn { width: 100%; padding: 16px; background: #8d0a07; color: white; border: none; border-radius: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.issued-card .btn:hover { background: #710905; }
+.issued-card__extras { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 26px; }
+.issued-card__actions { display: grid; justify-items: center; }
+.issued-card__actions img { display: block; }
+.issued-card .gift-card__qr-code { margin: 0; padding: 12px; background: white; }
+.issued-card .gift-card__qr-code:empty { display: none; }
+@media (max-width: 800px) {
+  .issued-card { max-width: 510px; min-height: 0; grid-template-columns: 100%; padding: 24px 20px 32px; gap: 26px; }
+  .issued-card__extras { margin-top: 16px; gap: 10px; }
 }
-
+@media (max-width: 370px) {
+  .issued-card__code { padding: 0 8px; }
+  .issued-card__code input { letter-spacing: 0; font-size: 14px; }
+  .issued-card__extras { flex-wrap: wrap; }
+}
 @media print {
-  .gift-card__btns {
-    display: none;
-  }
+  .issued-card { display: block; padding: 0; min-height: 0; break-inside: avoid; }
+  .issued-card__art { width: 110mm; margin: 0 auto 6mm; }
+  .issued-card .btn, .issued-card button, .issued-card__actions { display: none; }
+  .issued-card__code { border: 0; margin: 0; }
+  .issued-card__code input { text-align: center; }
+  .issued-card__extras { margin: 0; }
 }
