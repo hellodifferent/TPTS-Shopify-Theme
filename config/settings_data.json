@@ -1005,6 +1005,12 @@
         "settings": {
           "show_powered_by": true
         }
+      },
+      "main-gift-card": {
+        "type": "main-gift-card",
+        "settings": {
+          "image": "shopify://shop_images/TPSGiftCard.png"
+        }
       }
     },
     "content_for_index": [],
