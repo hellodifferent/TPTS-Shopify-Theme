@@ -657,9 +657,12 @@
       "soft-play-ball-pit-pink-blossom"
     ],
     "tps_shipping_offer_enabled": false,
-    "tps_christmas_enabled": true,
-    "tps_christmas_checkout_ready": true,
+    "tps_christmas_delivery_enabled": false,
+    "tps_christmas_enabled": false,
+    "tps_christmas_checkout_ready": false,
     "tps_christmas_url": "/pages/christmas-bundles",
+    "tps_christmas_gift_collection": "christmas-bundle-soft-play-sets-bundle-save-20-copy",
+    "tps_christmas_collection": "christmas-bundle-soft-play-sets",
     "tps_christmas_sets": [
       "boucle-soft-play-set",
       "wave-climb-white",
@@ -690,6 +693,12 @@
       "play-mat-soft-blue"
     ],
     "tps_christmas_corner": "boucle-soft-play-ball-pit-set",
+    "tps_christmas_corner_options": [
+      "boucle-soft-play-ball-pit-set",
+      "boucle-soft-play-ball-pit-set-white-ball-mix",
+      "boucle-soft-play-ball-pit-set-blue-ball-mix",
+      "boucle-soft-play-ball-pit-set-200-pink-ball-mix"
+    ],
     "sections": {
       "announcement-bar": {
         "type": "announcement-bar",
@@ -1060,15 +1069,7 @@
         "disabled": false,
         "settings": {}
       }
-    },
-    "tps_christmas_corner_options": [
-      "boucle-soft-play-ball-pit-set",
-      "boucle-soft-play-ball-pit-set-white-ball-mix",
-      "boucle-soft-play-ball-pit-set-blue-ball-mix",
-      "boucle-soft-play-ball-pit-set-200-pink-ball-mix"
-    ],
-    "tps_christmas_collection": "christmas-bundle-soft-play-sets",
-    "tps_christmas_gift_collection": "christmas-bundle-soft-play-sets-bundle-save-20-copy"
+    }
   },
   "platform_customizations": {
     "custom_css": [
