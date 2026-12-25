@@ -96,6 +96,7 @@
         },
         "tps_mini_sets": {
           "type": "tps_mini_sets",
+          "disabled": true,
           "settings": {}
         },
         "tps_ball_pit_setup": {
