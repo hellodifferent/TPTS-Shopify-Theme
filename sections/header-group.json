@@ -14,6 +14,23 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_YiFjhU": {
+          "type": "announcement",
+          "settings": {
+            "text": "<strong>Boxing Day Sale ✨ up to 20% Off&nbsp;</strong>",
+            "link": "",
+            "show_countdown": false,
+            "hide_on_end": false,
+            "end_date": "",
+            "end_time": "",
+            "number_font": "base",
+            "countdown_separator": "box",
+            "use_custom_colors": false,
+            "bg_color": "#4a4a4a",
+            "bg_gradient": "",
+            "text_color": "#ffffff"
+          }
+        },
         "announcement_QtqcHc": {
           "type": "announcement",
           "settings": {
@@ -49,10 +66,10 @@
             "text_color": "#ffffff"
           }
         },
-        "announcement_8LKewf": {
+        "announcement_i6jPth": {
           "type": "announcement",
           "settings": {
-            "text": "<a href=\"/collections/all-products\" title=\"ALL PRODUCTS\">Shop original & award winning designs since <strong>2020&nbsp;</strong></a>",
+            "text": "<strong>Boxing Day Sale ✨ up to 20% Off&nbsp;</strong>",
             "link": "",
             "show_countdown": false,
             "hide_on_end": false,
@@ -66,11 +83,10 @@
             "text_color": "#ffffff"
           }
         },
-        "announcement_i6jPth": {
+        "announcement_8LKewf": {
           "type": "announcement",
-          "disabled": true,
           "settings": {
-            "text": "<strong>Don't Miss Christmas Delivery Cut-Offs ✨</strong>",
+            "text": "<a href=\"/collections/all-products\" title=\"ALL PRODUCTS\">Shop original & award winning designs since <strong>2020&nbsp;</strong></a>",
             "link": "",
             "show_countdown": false,
             "hide_on_end": false,
@@ -194,10 +210,11 @@
         }
       },
       "block_order": [
+        "announcement_YiFjhU",
         "announcement_QtqcHc",
         "announcement_iKwrN4",
-        "announcement_8LKewf",
         "announcement_i6jPth",
+        "announcement_8LKewf",
         "announcement_dmPENM",
         "announcement_FMgndB",
         "announcement_M3rrAb",
