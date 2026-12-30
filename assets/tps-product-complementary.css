@@ -4,6 +4,7 @@
   margin: 0;
   font-family: var(--heading-font-family);
   font-weight: var(--heading-font-weight);
+  letter-spacing: var(--heading-font-letter-spacing);
   font-size: 20px;
   line-height: 1.25;
 }
