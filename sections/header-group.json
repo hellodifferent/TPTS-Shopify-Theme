@@ -17,7 +17,9 @@
         "announcement_YiFjhU": {
           "type": "announcement",
           "settings": {
-            "text": "<strong>Boxing Day Sale ✨ up to 20% Off&nbsp;</strong>",
+            "text": "<strong>Up to 20% off · Ends Sunday at midnight</strong>",
+            "boxing_sale": true,
+            "sunday_text": "<strong>Last day for up to 20% off</strong>",
             "link": "",
             "show_countdown": false,
             "hide_on_end": false,
@@ -69,7 +71,9 @@
         "announcement_i6jPth": {
           "type": "announcement",
           "settings": {
-            "text": "<strong>Boxing Day Sale ✨ up to 20% Off&nbsp;</strong>",
+            "text": "<strong>Up to 20% off · Ends Sunday at midnight</strong>",
+            "boxing_sale": true,
+            "sunday_text": "<strong>Last day for up to 20% off</strong>",
             "link": "",
             "show_countdown": false,
             "hide_on_end": false,
