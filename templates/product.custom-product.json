@@ -155,10 +155,10 @@
             "transition_speed": 7,
             "corner_styling": "round",
             "text_color": "#3c3a38",
-            "card_color": "#ffffff",
-            "stars_color": "#d2bca6",
-            "arrows_color": "#e5dfd8",
-            "arrows_background_color": ""
+            "card_color": "#f9f7f3",
+            "stars_color": "#9c765c",
+            "arrows_color": "#706356",
+            "arrows_background_color": "#f9f7f3"
           }
         },
         "tps_product_benefits": {
@@ -496,7 +496,6 @@
         "tps_castle_stock_test",
         "buy_buttons_6Ukibb",
         "tps_delivery_links",
-        "judge_me_reviews_review_snippet_widget_aJajHM",
         "tps_product_benefits",
         "tps_benefits_step_slide",
         "tps_benefits_explorer",
@@ -522,6 +521,7 @@
         "7724e8aa-e0b4-47e4-ae8e-efd5ab746965",
         "accordion_PEyq34",
         "65a87f77-6a2f-4d19-bbd0-d6d80c0a487b",
+        "judge_me_reviews_review_snippet_widget_aJajHM",
         "tps_complementary_products"
       ],
       "custom_css": [
