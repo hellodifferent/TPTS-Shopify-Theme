@@ -135,11 +135,11 @@
             "hide-arrows-mobile": false,
             "font-size": 14,
             "show-border": false,
-            "border-radius": 16,
-            "background-color": "",
+            "border-radius": 8,
+            "background-color": "#f9f7f3",
             "text-color": "",
             "name-color": "",
-            "rating-icon-color": "",
+            "rating-icon-color": "#9c765c",
             "border-color": "",
             "shadow-color": "",
             "product_selection": ""
@@ -314,7 +314,6 @@
         "vendor",
         "divider",
         "tps_delivery_links_ktjq7d",
-        "loox_reviews_loox_snippets_widget_wdPRf7",
         "tps_social_media",
         "description",
         "divider_rBbeCm",
@@ -327,6 +326,7 @@
         "0308c122-cde7-4593-b354-f30739551e27",
         "7724e8aa-e0b4-47e4-ae8e-efd5ab746965",
         "65a87f77-6a2f-4d19-bbd0-d6d80c0a487b",
+        "loox_reviews_loox_snippets_widget_wdPRf7",
         "tps_complementary_products"
       ],
       "custom_css": [
