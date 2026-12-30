@@ -64,12 +64,14 @@
           <div class="announcement-bar__announcements">
             {%- for block in section.blocks -%}
               {%- liquid
-                assign boxing_sale = false
-                if block.settings.text contains 'Boxing Day Sale' and block.settings.text contains '20%'
+                assign announcement_copy = block.settings.text
+                if block.settings.boxing_sale
                   if sale_day > 20270103
                     continue
                   endif
-                  assign boxing_sale = true
+                  if sale_day == 20270103 and block.settings.sunday_text != blank
+                    assign announcement_copy = block.settings.sunday_text
+                  endif
                 endif
                 if block.settings.show_countdown or block.settings.hide_on_end
                   assign now = "now" | date: '%Y-%m-%dT%H:%M'
@@ -108,16 +110,16 @@
                   {%- capture announcement_links -%}
                     {{- announcement_links -}}
                     <a class="announcement-bar__block-link" data-announcement-link="{{ block.id }}" href="{{ block.settings.link | escape }}"{% if first_announcement_found %} hidden{% endif %}>
-                      <span class="visually-hidden">{{ block.settings.text | strip_html | escape }}</span>
+                      <span class="visually-hidden">{{ announcement_copy | strip_html | escape }}</span>
                     </a>
                   {%- endcapture -%}
                 {%- endif -%}
                 {%- assign first_announcement_found = true -%}
                 <div class="announcement__text">
-                  {% if boxing_sale %}
-                    <strong data-boxing-deadline>{% if sale_day == 20270103 %}Last day for up to 20% off{% else %}Up to 20% off · Ends Sunday at midnight{% endif %}</strong>
+                  {% if block.settings.boxing_sale %}
+                    <span data-boxing-deadline="{{ block.settings.sunday_text | escape }}">{{ announcement_copy }}</span>
                   {% else %}
-                    {{ block.settings.text }}
+                    {{ announcement_copy }}
                   {% endif %}
 
                   {% if block.settings.show_countdown and end_date > now %}
@@ -171,7 +173,8 @@
         const now = Date.now();
         if (now < sunday) return;
         document.querySelectorAll('[data-boxing-deadline]').forEach(el => {
-          el.textContent = now < end ? 'Last day for up to 20% off' : 'Shop our playtime favourites';
+          if (now >= end) el.textContent = 'Shop our playtime favourites';
+          else if (el.dataset.boxingDeadline) el.innerHTML = el.dataset.boxingDeadline;
         });
         document.querySelectorAll('.tps-product-price-offers .tps-product-sale-ends').forEach(el => {
           if (now >= end) el.remove();
@@ -273,6 +276,18 @@
           "id": "text",
           "label": "Text",
           "default": "Announce <a href=\"#\">something</a> here"
+        },
+        {
+          "type": "checkbox",
+          "id": "boxing_sale",
+          "label": "End after Sunday 3 January 2027",
+          "default": false
+        },
+        {
+          "type": "inline_richtext",
+          "id": "sunday_text",
+          "label": "Final Sunday text",
+          "info": "Optional. Leave blank to keep the regular text on 3 January."
         },
         {
           "type": "url",
