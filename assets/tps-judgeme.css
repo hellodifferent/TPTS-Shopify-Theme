@@ -7,6 +7,10 @@
   border: 1px solid #d2bca6 !important;
 }
 
+.template-product .jdgm-rev-snippet-widget-v2__inner .jdgm-rev-snippet-card {
+  border: 0 !important;
+}
+
 .template-product .jdgm-preview-badge {
   cursor: pointer;
 }
