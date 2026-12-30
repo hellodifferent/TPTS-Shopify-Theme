@@ -1,6 +1,12 @@
-.tps-complementary { display: block; margin-top: 24px; padding: 16px; background: #f9f7f3; border-radius: 8px; }
+.tps-complementary { display: block; margin-top: 24px; padding: 16px; background: #fff; }
 .tps-complementary__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.tps-complementary__heading h2 { font-size: 14px; line-height: 1.4; }
+.tps-complementary .tps-complementary__heading h2 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-weight: var(--heading-font-weight);
+  font-size: 20px;
+  line-height: 1.25;
+}
 .tps-complementary__grid { gap: 16px; margin: 0; padding: 0; list-style: none; grid-template-columns: minmax(0, 1fr); }
 .tps-complementary .product-grid--carousel { grid-template-columns: none; grid-auto-columns: 100%; }
 .tps-complementary .tps-complementary__item { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; column-gap: 16px; min-width: 0; }
