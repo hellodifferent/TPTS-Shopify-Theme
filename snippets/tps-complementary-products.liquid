@@ -5,6 +5,9 @@
   @param {string} section_id - Section identifier for unique forms.
 {% enddoc %}
 {%- assign complementary_products = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value -%}
+{%- if complementary_products == blank and product.handle contains 'mini-play-blocks' -%}
+  {%- assign complementary_products = collections['play-mats'].products | where: 'available', true -%}
+{%- endif -%}
 {%- if complementary_products != blank -%}
   {{ 'tps-product-complementary.css' | asset_url | stylesheet_tag }}
   {%- liquid
