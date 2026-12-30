@@ -342,6 +342,13 @@
     data-dynamic-variant-content="{{ block.id }}-price"
   >
     {%- liquid
+      assign sale_day = 'now' | date: '%Y%m%d' | plus: 0
+      assign sale_deadline = ''
+      if sale_day == 20270103
+        assign sale_deadline = 'Sale ends tonight'
+      elsif sale_day < 20270103
+        assign sale_deadline = 'Sale ends Sunday'
+      endif
       assign afterpay_variant = current_variant | default: product.selected_or_first_available_variant
       assign afterpay_amount = afterpay_variant.price | divided_by: 100.0
       assign afterpay_sku = afterpay_variant.sku | default: afterpay_variant.id
@@ -357,6 +364,7 @@
         product: product,
         show_currency_code: settings.product_currency_code_enabled,
         for_variant_picker: true,
+        sale_ends_label: sale_deadline,
         current_variant: current_variant
       %}
       {%- if current_variant != blank and current_variant.available == false -%}
@@ -1363,6 +1371,26 @@
     {% render 'tps-mobile-sticky-atc', product: product, current_variant: current_variant %}
   {%- endunless -%}
 {%- endif -%}
+
+{% style %}
+  .tps-product-price-offers .tps-product-sale-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 5px;
+  }
+  .tps-product-price-offers .tps-product-sale-ends {
+    display: inline-block;
+    margin-inline-start: 8px;
+    padding: 4px 8px;
+    background: #fff8f8;
+    color: #8d0a07;
+    border-radius: 4px;
+    font: 400 12px/1.35 var(--base-font-family);
+    letter-spacing: normal;
+    white-space: nowrap;
+  }
+{% endstyle %}
 
 {% schema %}
 {
