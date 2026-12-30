@@ -1,6 +1,7 @@
 
 {% if section.blocks.size > 0 or section.settings.enable_language_selector or section.settings.enable_country_selector or section.settings.menu != blank %}
   {%- liquid
+    assign sale_day = 'now' | date: '%Y%m%d' | plus: 0
     assign announcement_links = ''
     assign first_announcement_found = false
     assign longest_announcement = 0
@@ -63,6 +64,13 @@
           <div class="announcement-bar__announcements">
             {%- for block in section.blocks -%}
               {%- liquid
+                assign boxing_sale = false
+                if block.settings.text contains 'Boxing Day Sale' and block.settings.text contains '20%'
+                  if sale_day > 20270103
+                    continue
+                  endif
+                  assign boxing_sale = true
+                endif
                 if block.settings.show_countdown or block.settings.hide_on_end
                   assign now = "now" | date: '%Y-%m-%dT%H:%M'
                   if block.settings.end_date != blank
@@ -106,7 +114,11 @@
                 {%- endif -%}
                 {%- assign first_announcement_found = true -%}
                 <div class="announcement__text">
-                  {{ block.settings.text }}
+                  {% if boxing_sale %}
+                    <strong data-boxing-deadline>{% if sale_day == 20270103 %}Last day for up to 20% off{% else %}Up to 20% off · Ends Sunday at midnight{% endif %}</strong>
+                  {% else %}
+                    {{ block.settings.text }}
+                  {% endif %}
 
                   {% if block.settings.show_countdown and end_date > now %}
                     <script src="{{ 'countdown-timer.js' | asset_url }}" defer></script>
@@ -149,6 +161,32 @@
   </announcement-bar>
 {%- endif -%}
 
+
+{% if sale_day <= 20270103 %}
+  <script>
+    (() => {
+      const sunday = Date.parse('2027-01-03T00:00:00+11:00');
+      const end = Date.parse('2027-01-04T00:00:00+11:00');
+      function refreshSale() {
+        const now = Date.now();
+        if (now < sunday) return;
+        document.querySelectorAll('[data-boxing-deadline]').forEach(el => {
+          el.textContent = now < end ? 'Last day for up to 20% off' : 'Shop our playtime favourites';
+        });
+        document.querySelectorAll('.tps-product-price-offers .tps-product-sale-ends').forEach(el => {
+          if (now >= end) el.remove();
+          else el.textContent = 'Sale ends tonight';
+        });
+      }
+      window.addEventListener('pageshow', refreshSale);
+      document.addEventListener('visibilitychange', refreshSale);
+      [sunday, end].forEach(time => {
+        const delay = time - Date.now();
+        if (delay > 0) setTimeout(refreshSale, delay);
+      });
+    })();
+  </script>
+{% endif %}
 
 {% schema %}
 {
