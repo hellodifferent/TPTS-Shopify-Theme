@@ -324,3 +324,34 @@
 @media (prefers-reduced-motion: reduce) {
   .jdgm-modal__content .jdgm-modal__container.tps-floating-reviews__shell { animation: none; }
 }
+
+/* The review track adds 10px above and below the card. Allow 14px for a 24px gap. */
+.template-product .product-form > div > .product-description {
+  margin-block: 24px;
+}
+
+.template-product .product-form > div:has(+ div .jdgm-rev-snippet-card) > .product-description {
+  margin-bottom: 14px;
+}
+
+.template-product .product-form .jdgm-review-snippet-widget-v2:has(.jdgm-rev-snippet-card) {
+  padding-bottom: 14px;
+}
+
+.template-product .product-form .product-info-accordion:has(~ .tps-complementary) .disclosure {
+  margin-bottom: 0;
+}
+
+.template-product .product-form .tps-complementary {
+  margin-top: 24px;
+  padding-top: 0;
+}
+
+.template-product .jdgm-rev-snippet-card__rating .jm-cluster {
+  gap: 4px !important;
+}
+
+.template-product .jdgm-rev-snippet-card__rating .jm-star-rating__font-icon {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
