@@ -11,6 +11,26 @@
   border: 0 !important;
 }
 
+.template-product .jdgm-rev-snippet-widget-v2__arrow > svg {
+  display: none !important;
+}
+
+.template-product .jdgm-rev-snippet-widget-v2__arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: translate(-65%, -50%) rotate(45deg);
+}
+
+.template-product .jdgm-rev-snippet-widget-v2__arrow--prev::before {
+  transform: translate(-35%, -50%) rotate(-135deg);
+}
+
 .template-product .jdgm-preview-badge {
   cursor: pointer;
 }
