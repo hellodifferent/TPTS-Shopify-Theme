@@ -275,8 +275,8 @@ filter-container .variant .price .price-label--sold-out {
 }
 }
 
-/* Product details and review carousel (10px inset above and below of the track). */
-.template-product .product-form .product-description {
+/* The review track adds 10px above and below the card. Allow 14px for a 24px gap. */
+.template-product .product-form > div > .product-description {
   margin-block: 24px;
 }
 
